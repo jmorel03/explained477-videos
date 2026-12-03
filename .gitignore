@@ -2,3 +2,4 @@ tools/tts/
 tools/__pycache__/
 *.mp4
 *.wav
+tools/tts
