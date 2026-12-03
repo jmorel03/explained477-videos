@@ -13,6 +13,8 @@
 | 07 | Why Ctrl+Alt+Delete exists (David Bradley, IBM) | episodes/ep07_ctrl_alt_delete.json |
 | 08 | Why the save icon is a floppy disk | episodes/ep08_save_icon_floppy.json |
 | 09 | Why keyboards have bumps on F and J | episodes/ep09_keyboard_bumps.json |
+| 10 | How a PC works, part 1 (PSU, motherboard, CPU, cooler, RAM) | episodes/ep10_how_a_pc_works_part1.json |
+| 11 | How a PC works, part 2 (storage, GPU, opening a game) | episodes/ep11_how_a_pc_works_part2.json |
 
 ## Ideas (check facts before using)
 

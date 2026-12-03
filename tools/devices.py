@@ -481,5 +481,114 @@ def keyboard(P, t, sc):
     out["combo"] = (c[0], d[1], d[2], c[3])
     return out
 
+def _dot_along(P, pts, f, col=CY, r=7):
+    segs = list(zip(pts, pts[1:])); L = [math.dist(a, b) for a, b in segs]; d = f * sum(L)
+    for (a, b), l in zip(segs, L):
+        if d <= l:
+            g = d / l if l else 0; P.circle(a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g, r, fill=col, outline=None); return
+        d -= l
+
+def motherboard(P, t, sc):
+    P.rect(120, 80, 880, 920, fill=(8, 38, 24), outline=GREEN, w=6, r=10)
+    traces = [[(600, 300), (650, 300), (660, 310)], [(480, 420), (480, 520), (470, 560)], [(660, 700), (560, 700), (540, 685)],
+              [(360, 300), (240, 300), (230, 260)], [(720, 640), (720, 600), (700, 590)], [(850, 610), (800, 610), (780, 620)]]
+    for tr in traces: P.line(tr, fill=(30, 120, 70), w=4)
+    for k, tr in enumerate(traces): _dot_along(P, tr, (t * 0.9 + k * 0.21) % 1)
+    P.rect(135, 110, 235, 440, fill=FILL2, outline=METAL, w=4, r=4)
+    for k in range(6): P.rect(155, 130 + k * 50, 215, 165 + k * 50, fill=(30, 40, 50), outline=METAL, w=2, r=3)
+    P.rect(360, 180, 600, 420, fill=FILL2, outline=GREEN, w=5, r=8)
+    P.rect(400, 220, 560, 380, fill=(30, 34, 50), outline=CY, w=4, r=6)
+    P.text(480, 300, "CPU", 34, fill=CY)
+    for i in range(4):
+        x = 660 + i * 38
+        P.rect(x, 140, x + 22, 480, fill=FILL2, outline=CY, w=3, r=3)
+    P.rect(820, 520, 868, 710, fill=FILL2, outline=YEL, w=4, r=4)
+    for k in range(10): P.rect(830, 530 + k * 17, 858, 542 + k * 17, fill=(70, 60, 20), outline=None)
+    for y in (560, 790):
+        P.rect(200, y, 760, y + 32, fill=FILL2, outline=GREEN, w=4, r=3)
+        P.line([(215, y + 16), (745, y + 16)], fill=(40, 110, 70), w=3)
+    P.rect(220, 650, 540, 715, fill=FILL2, outline=CY, w=4, r=6)
+    for k in range(3): P.rect(250 + k * 90, 665, 320 + k * 90, 700, fill=(30, 50, 70), outline=None)
+    P.text(380, 735, "M.2", 22, fill=CY)
+    P.rect(610, 640, 740, 760, fill=FILL2, outline=METAL, w=4, r=8)
+    for k in range(5): P.line([(625, 660 + k * 22), (725, 660 + k * 22)], fill=METAL, w=2)
+    P.rect(280, 860, 350, 905, fill=(30, 34, 50), outline=YEL, w=3, r=3)
+    P.text(315, 882, "BIOS", 14, fill=YEL)
+    P.circle(430, 880, 20, fill=(40, 40, 40), outline=METAL, w=3)
+    return {"socket": (350, 170, 610, 430), "ram_slots": (645, 130, 825, 490), "pcie": (190, 545, 770, 605),
+            "m2": (205, 635, 555, 750), "chipset": (600, 630, 750, 770), "io": (125, 100, 245, 450),
+            "power": (805, 505, 880, 720), "bios": (265, 845, 365, 915), "board": (120, 80, 880, 920)}
+
+def gpu(P, t, sc):
+    P.rect(80, 300, 880, 700, fill=(8, 38, 24) if sc.get("open") else FILL, outline=METAL, w=6, r=16)
+    P.rect(880, 270, 925, 760, fill=FILL2, outline=METAL, w=4, r=4)
+    for k in range(3): P.rect(890, 320 + k * 70, 915, 365 + k * 70, fill=DARK, outline=CY, w=3, r=3)
+    P.rect(890, 560, 915, 620, fill=DARK, outline=YEL, w=3, r=3)
+    P.rect(260, 700, 720, 740, fill=FILL2, outline=None)
+    for i in range(36): P.rect(268 + i * 12.6, 705, 276 + i * 12.6, 740, fill=YEL, outline=None)
+    if sc.get("open"):
+        for pos in [(170, 330), (290, 330), (590, 330), (710, 330), (170, 600), (290, 600), (590, 600), (710, 600)]:
+            P.rect(pos[0], pos[1], pos[0] + 90, pos[1] + 60, fill=(30, 34, 50), outline=CY, w=3, r=4)
+        P.rect(390, 380, 610, 620, fill=(30, 34, 50), outline=GREEN, w=5, r=6)
+        n = 12
+        for r in range(n):
+            for c in range(n):
+                on = blink(t, 2.2, (r * 7 + c * 3) * 0.037)
+                x = 402 + c * 17.5; y = 392 + r * 18.5
+                P.rect(x, y, x + 13, y + 14, fill=GREEN if on else (25, 70, 45), outline=None)
+    else:
+        P.rect(100, 320, 860, 680, fill=FILL2, outline=(60, 110, 90), w=3, r=12)
+        for cx in (290, 670):
+            P.circle(cx, 500, 150, fill=DARK, outline=METAL, w=4)
+            fan(P, cx, 500, 135, t * 10 + cx)
+        P.text(480, 655, sc.get("gpu_label", "GPU"), 26, fill=GREEN)
+    return {"fans": (120, 330, 840, 670), "core": (380, 370, 620, 630), "vram": (160, 320, 400, 400),
+            "ports": (870, 300, 935, 640), "fingers": (250, 690, 730, 750), "card": (70, 260, 940, 760)}
+
+def cooler(P, t, sc):
+    P.rect(400, 850, 600, 900, fill=(8, 48, 28), outline=GREEN, w=4, r=4)
+    P.text(500, 875, "CPU", 20, fill=GREEN)
+    P.rect(392, 838, 608, 850, fill=(190, 190, 190), outline=None)
+    P.rect(370, 770, 630, 838, fill=(120, 80, 50), outline=METAL, w=4, r=4)
+    for x in (420, 470, 530, 580):
+        P.line([(x, 790), (x, 730), (x + (x - 500) * 1.4, 680), (x + (x - 500) * 1.4, 180)], fill=(200, 120, 60), w=10)
+    for k in range(27): P.line([(240, 190 + k * 19), (760, 190 + k * 19)], fill=METAL, w=3)
+    P.circle(500, 445, 170, fill=DARK, outline=CY, w=5)
+    fan(P, 500, 445, 155, t * 12, col=CY)
+    for k in range(5):
+        f = (t * 0.7 + k * 0.2) % 1
+        y = 160 - f * 120; a = 1 - f
+        col = (int(255 * a), int(110 * a), int(60 * a))
+        P.line([(300 + k * 100 + 15 * math.sin(y / 15 + j), y - j * 12) for j in range(5)], fill=col, w=5)
+    return {"fins": (230, 170, 770, 710), "fan": (320, 265, 680, 625), "base": (360, 760, 640, 910),
+            "paste": (380, 820, 620, 870), "heat": (250, 20, 760, 200), "cooler": (220, 20, 780, 910)}
+
+FLOW_BOXES = {"storage": (90, 110, 450, 300, "STORAGE", "SSD / HDD"), "ram": (550, 110, 910, 300, "RAM", "SHORT-TERM"),
+              "cpu": (550, 420, 910, 610, "CPU", "THE BRAIN"), "gpu": (90, 420, 450, 610, "GPU", "GRAPHICS"),
+              "screen": (290, 730, 710, 920, "SCREEN", "YOUR EYES")}
+FLOW_ORDER = ["storage", "ram", "cpu", "gpu", "screen"]
+
+def flow(P, t, sc):
+    hl = sc.get("hl", [])
+    ctr = {k: ((v[0] + v[2]) / 2, (v[1] + v[3]) / 2) for k, v in FLOW_BOXES.items()}
+    for a, b in zip(FLOW_ORDER, FLOW_ORDER[1:]):
+        on = a in hl and b in hl
+        P.line([ctr[a], ctr[b]], fill=YEL if on else (40, 90, 60), w=8 if on else 3)
+    for k, (x0, y0, x1, y1, name, sub) in FLOW_BOXES.items():
+        on = k in hl
+        P.rect(x0, y0, x1, y1, fill=FILL2 if on else FILL, outline=YEL if on else (50, 110, 75), w=6 if on else 3, r=14)
+        P.text((x0 + x1) / 2, (y0 + y1) / 2 - 22, name, 44, fill=YEL if on else (70, 140, 100))
+        P.text((x0 + x1) / 2, (y0 + y1) / 2 + 32, sub, 22, fill=WHITE if on else (60, 110, 85))
+    ports = {("storage", "ram"): [(450, 205), (550, 205)], ("ram", "cpu"): [(730, 300), (730, 420)],
+             ("cpu", "gpu"): [(550, 515), (450, 515)], ("gpu", "screen"): [(340, 610), (430, 730)]}
+    legs = [ports[(a, b)] for a, b in zip(FLOW_ORDER, FLOW_ORDER[1:]) if a in hl and b in hl]
+    for j in range(len(legs) * 2):
+        f = (t * 0.9 + j / 2) % 1; leg = legs[j // 2]
+        _dot_along(P, leg, f, col=CY, r=13)
+    out = {k: (v[0] - 20, v[1] - 20, v[2] + 20, v[3] + 20) for k, v in FLOW_BOXES.items()}
+    out["all"] = (60, 80, 940, 940)
+    return out
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
-                                    usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text]}
+                                    usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
+                                    motherboard, gpu, cooler, flow]}
