@@ -1,0 +1,33 @@
+# Topics
+
+## Made
+
+| Ep | Topic | File |
+|---|---|---|
+| 01 | Why the main drive is called C: | episodes/ep01_why_c_drive.json |
+| 02 | One CPU tick vs the speed of light (6 cm at 5 GHz) | episodes/ep02_cpu_vs_light.json |
+| 03 | The first computer bug was a real moth (Harvard Mark II, 1947) | episodes/ep03_first_computer_bug.json |
+| 04 | Why a 1 TB drive shows 931 GB | episodes/ep04_missing_storage.json |
+| 05 | Why RAM forgets everything without power (DRAM refresh) | episodes/ep05_why_ram_forgets.json |
+| 06 | What your PC does after you press power (PSU, POST, boot loader) | episodes/ep06_power_button.json |
+
+## Ideas (check facts before using)
+
+- Why the save icon is a floppy disk
+- Why Ctrl+Alt+Delete exists (David Bradley, IBM)
+- The first computer mouse was made of wood (Douglas Engelbart)
+- Why keyboards have bumps on F and J
+- What really happens when you delete a file
+- The Y2K bug, and the year 2038 problem
+- Why computers count in binary
+- Why SSDs are so much faster than hard drives
+- What thermal paste actually does
+- CPU vs GPU: why games need a graphics card
+- Why a PC needs a power supply instead of just a plug (AC vs DC)
+- Bits vs bytes, and why internet speed uses bits
+- Why QR codes still work when part of them is damaged
+- The first webcam watched a coffee pot (Cambridge, 1991)
+- Why junk email is called spam
+- Why browser cookies are called cookies
+- How a CPU fits billions of transistors
+- Why Wi-Fi has 2.4 GHz and 5 GHz bands

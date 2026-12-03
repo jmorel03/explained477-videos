@@ -1,0 +1,30 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "scenes": [
+    {"draw": "power_button", "cam": ["wide", "icon"], "show": "PRESS",
+     "say": "You press the power button. Here's everything your computer does in the next few seconds."},
+    {"draw": "psu", "cam": ["wide", "fan"], "show": "STEP 1: PSU", "sub": "12V  5V  3.3V",
+     "say": "First, the power supply wakes up. It converts the power from your wall into the steady, low voltages your parts need."},
+    {"draw": "psu", "cam": ["cables"], "labels": {"cables": "POWER GOOD"}, "show": "POWER GOOD",
+     "say": "Once those voltages are stable, it sends a signal to the motherboard that's literally called power good."},
+    {"draw": "cpu_chip", "cam": ["wide", "die"], "show": "STEP 2: CPU", "sub": "WAKES UP KNOWING NOTHING",
+     "say": "That lets the CPU start running. But it wakes up knowing nothing. No Windows. No files. Nothing at all."},
+    {"draw": "cpu_chip", "chip_label": "UEFI", "cam": ["pins", "wide"], "show": "BIOS / UEFI",
+     "say": "So it runs a small program stored on a chip on the motherboard, called the BIOS, or on modern PCs, UEFI."},
+    {"draw": "pc_tower", "cam": ["ram", "gpu", "drives"], "show": "STEP 3: POST", "sub": "POWER ON SELF TEST",
+     "say": "That firmware runs a quick self check called POST. Is there memory? A graphics card? Something to boot from?"},
+    {"draw": "error_window", "msg": "BEEP  BEEP  BEEP", "title": "POST FAILED", "fx": "shake", "show": "BEEP CODES",
+     "say": "If something's wrong, a lot of PCs will literally beep at you in a code, or flash a light, to tell you what failed."},
+    {"draw": "ssd", "label": "BOOT LOADER", "cam": ["wide", "label"], "show": "STEP 4: BOOT LOADER",
+     "say": "If everything checks out, it finds your boot drive and starts the boot loader. A small program that knows how to start your operating system."},
+    {"draw": "monitor", "screen": "LOADING KERNEL...\nDRIVERS...\nSERVICES...", "cam": ["wide", "screen"], "show": "STEP 5: KERNEL",
+     "say": "The boot loader loads the core of the operating system, called the kernel, into memory. Then come the drivers and background services."},
+    {"draw": "monitor", "screen": "\n   WELCOME", "cam": ["wide", "screen"], "show": "WELCOME",
+     "say": "And finally, your login screen appears. All of that usually happens in just a few seconds."},
+    {"draw": "big_text", "big": "BOOT", "sub": "FROM \"BOOTSTRAPS\"",
+     "say": "And it's called booting because of the old saying, pulling yourself up by your own bootstraps. Your computer starts itself from almost nothing."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}

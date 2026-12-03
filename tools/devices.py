@@ -1,0 +1,455 @@
+"""Animated vector drawings of computer hardware in a neon-blueprint style.
+Each device draws into a 1000x1000 model space via Pen and returns {part: (x0,y0,x1,y1)} for camera focus.
+Signature: fn(P, t, sc) where t is scene-local seconds and sc is the scene dict (for screen text etc.)."""
+import math
+from PIL import ImageDraw, ImageFont
+
+GREEN = (80, 255, 140); FILL = (10, 28, 20); FILL2 = (18, 46, 34); YEL = (255, 222, 70)
+CY = (90, 220, 255); RED = (255, 80, 80); METAL = (150, 175, 165); DARK = (4, 14, 10); WHITE = (235, 245, 238)
+MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+_fonts = {}
+def font(sz):
+    sz = max(6, int(sz))
+    if sz not in _fonts: _fonts[sz] = ImageFont.truetype(MONO, sz)
+    return _fonts[sz]
+
+class Pen:
+    def __init__(self, img, cx, cy, z, ox, oy):
+        self.d = ImageDraw.Draw(img); self.cx, self.cy, self.z, self.ox, self.oy = cx, cy, z, ox, oy
+    def p(self, x, y): return (self.ox + (x - self.cx) * self.z, self.oy + (y - self.cy) * self.z)
+    def w(self, w): return max(1, int(round(w * self.z)))
+    def rect(self, x0, y0, x1, y1, fill=None, outline=GREEN, w=4, r=0):
+        a, b = self.p(x0, y0), self.p(x1, y1)
+        self.d.rounded_rectangle([a, b], radius=r * self.z, fill=fill, outline=outline, width=self.w(w) if outline else 0)
+    def circle(self, x, y, r, fill=None, outline=GREEN, w=4):
+        a, b = self.p(x - r, y - r), self.p(x + r, y + r)
+        self.d.ellipse([a, b], fill=fill, outline=outline, width=self.w(w) if outline else 0)
+    def line(self, pts, fill=GREEN, w=4):
+        self.d.line([self.p(*q) for q in pts], fill=fill, width=self.w(w), joint="curve")
+    def poly(self, pts, fill=None, outline=GREEN, w=3):
+        self.d.polygon([self.p(*q) for q in pts], fill=fill, outline=outline, width=self.w(w))
+    def text(self, x, y, s, size, fill=GREEN, anchor="mm"):
+        self.d.text(self.p(x, y), s, font=font(size * self.z), fill=fill, anchor=anchor)
+    def dashed_rect(self, x0, y0, x1, y1, fill=YEL, w=5, dash=24):
+        for (a, b) in [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))]:
+            L = math.dist(a, b); n = max(1, int(L / dash))
+            for i in range(0, n, 2):
+                f0, f1 = i / n, min(1, (i + 1) / n)
+                self.line([(a[0] + (b[0] - a[0]) * f0, a[1] + (b[1] - a[1]) * f0),
+                           (a[0] + (b[0] - a[0]) * f1, a[1] + (b[1] - a[1]) * f1)], fill=fill, w=w)
+
+def fan(P, x, y, r, ang, n=7, col=GREEN):
+    P.circle(x, y, r, fill=DARK, outline=col, w=4)
+    for i in range(n):
+        a = ang + i * 2 * math.pi / n
+        pts = [(x + r * 0.22 * math.cos(a), y + r * 0.22 * math.sin(a)),
+               (x + r * 0.9 * math.cos(a + 0.25), y + r * 0.9 * math.sin(a + 0.25)),
+               (x + r * 0.9 * math.cos(a + 0.6), y + r * 0.9 * math.sin(a + 0.6)),
+               (x + r * 0.22 * math.cos(a + 0.55), y + r * 0.22 * math.sin(a + 0.55))]
+        P.poly(pts, fill=FILL2, outline=col, w=2)
+    P.circle(x, y, r * 0.22, fill=FILL2, outline=col, w=3)
+
+def blink(t, rate=3.0, phase=0): return (math.sin((t + phase) * rate * 2 * math.pi) > 0)
+
+def typed(sc, t, key="screen", cps=16):
+    s = sc.get(key, ""); return s[:int(t * cps) + 1] + ("_" if blink(t, 2) else " ")
+
+def draw_screen_text(P, x0, y0, x1, s, size):
+    y = y0
+    for ln in s.split("\n"):
+        P.text(x0, y, ln, size, fill=GREEN, anchor="la"); y += size * 1.3
+
+# ---------------- devices ----------------
+def retro_pc(P, t, sc):
+    P.rect(220, 80, 780, 530, fill=FILL, outline=METAL, w=6, r=36)
+    P.rect(268, 128, 732, 440, fill=DARK, outline=GREEN, w=5, r=22)
+    draw_screen_text(P, 295, 155, 720, typed(sc, t), 40)
+    P.circle(700, 480, 10, fill=GREEN if blink(t, 1) else FILL2, outline=None)
+    P.rect(430, 530, 570, 570, fill=FILL2, outline=METAL, w=4)
+    P.rect(110, 570, 890, 810, fill=FILL, outline=METAL, w=6, r=16)
+    for i, (x, lab) in enumerate([(170, "A:"), (530, "B:")]):
+        P.rect(x, 615, x + 300, 705, fill=FILL2, outline=GREEN, w=4, r=8)
+        P.rect(x + 30, 650, x + 230, 664, fill=DARK, outline=GREEN, w=3)
+        P.circle(x + 265, 657, 9, fill=(RED if blink(t, 2.5, i * 0.3) else (60, 20, 20)), outline=None)
+        P.text(x + 150, 688, lab, 22, fill=METAL)
+    P.circle(190, 760, 18, fill=FILL2, outline=GREEN, w=3)
+    for k in range(8): P.line([(560 + k * 38, 740), (560 + k * 38, 790)], fill=(40, 110, 70), w=5)
+    P.rect(150, 840, 850, 940, fill=FILL, outline=METAL, w=5, r=12)
+    for r in range(3):
+        for c in range(14):
+            P.rect(172 + c * 47, 855 + r * 28, 208 + c * 47, 877 + r * 28, fill=FILL2, outline=(50, 130, 85), w=2, r=3)
+    return {"screen": (268, 128, 732, 440), "driveA": (165, 605, 475, 715), "driveB": (525, 605, 835, 715),
+            "keyboard": (150, 840, 850, 940)}
+
+def monitor(P, t, sc):
+    P.rect(90, 140, 910, 650, fill=FILL, outline=METAL, w=6, r=20)
+    P.rect(125, 175, 875, 605, fill=DARK, outline=GREEN, w=4, r=8)
+    draw_screen_text(P, 160, 210, 860, typed(sc, t), 44)
+    P.circle(500, 628, 7, fill=GREEN, outline=None)
+    P.poly([(450, 650), (550, 650), (590, 800), (410, 800)], fill=FILL2, outline=METAL, w=4)
+    P.rect(300, 800, 700, 840, fill=FILL, outline=METAL, w=5, r=10)
+    return {"screen": (125, 175, 875, 605)}
+
+def pc_tower(P, t, sc):
+    P.rect(190, 50, 810, 950, fill=FILL, outline=METAL, w=8, r=22)
+    P.rect(250, 100, 750, 650, fill=(8, 38, 24), outline=GREEN, w=4, r=6)
+    for k in range(9): P.line([(270, 380 + k * 12), (360, 380 + k * 12), (380, 400 + k * 12)], fill=(30, 100, 60), w=2)
+    P.rect(375, 165, 565, 355, fill=FILL2, outline=GREEN, w=4, r=10)
+    fan(P, 470, 260, 82, t * 9)
+    for i in range(4):
+        x = 600 + i * 30
+        P.rect(x, 160, x + 18, 410, fill=FILL2, outline=CY, w=3, r=3)
+        for j in range(5): P.rect(x + 3, 175 + j * 45, x + 15, 205 + j * 45, fill=(30, 70, 90), outline=None)
+    P.rect(270, 440, 730, 530, fill=FILL2, outline=GREEN, w=4, r=10)
+    fan(P, 395, 485, 38, -t * 11); fan(P, 600, 485, 38, -t * 11 + 1)
+    for k in range(6): P.line([(260, 560 + k * 14), (740, 560 + k * 14)], fill=(20, 70, 45), w=2)
+    P.rect(255, 760, 565, 915, fill=FILL2, outline=YEL, w=4, r=8)
+    fan(P, 410, 838, 55, t * 7, col=YEL)
+    P.text(410, 900, "PSU", 18, fill=YEL)
+    for k in range(4): P.line([(565, 790 + k * 25), (620, 790 + k * 25), (650, 600 - k * 30)], fill=(200, 60, 60) if k % 2 else (230, 200, 60), w=4)
+    for k in range(3): P.rect(610, 690 + k * 70, 770, 745 + k * 70, fill=FILL2, outline=METAL, w=3, r=6)
+    a = 0.5 + 0.5 * math.sin(t * 4)
+    P.line([(200, 960 - 5), (800, 960 - 5)], fill=(int(80 * a), int(255 * a), int(140 * a)), w=6)
+    return {"cpu": (370, 160, 570, 360), "ram": (590, 150, 730, 420), "gpu": (265, 435, 735, 535),
+            "psu": (250, 755, 570, 920), "drives": (605, 685, 775, 885), "motherboard": (250, 100, 750, 650)}
+
+def cpu_chip(P, t, sc):
+    P.rect(180, 180, 820, 820, fill=(8, 48, 28), outline=GREEN, w=5, r=14)
+    for i in range(16):
+        for (x, y, dx, dy) in [(205 + i * 37, 160, 0, 1), (205 + i * 37, 822, 0, 1), (160, 205 + i * 37, 1, 0), (822, 205 + i * 37, 1, 0)]:
+            P.rect(x, y, x + (8 if dx == 0 else 18), y + (18 if dx == 0 else 8), fill=YEL, outline=None)
+    paths = []
+    for i in range(8):
+        y = 230 + i * 70; paths.append([(200, y), (300, y), (360, max(360, min(640, y)))])
+        paths.append([(800, y), (700, y), (640, max(360, min(640, y)))])
+    for pth in paths: P.line(pth, fill=(30, 120, 70), w=3)
+    for k, pth in enumerate(paths):
+        f = (t * 0.8 + k * 0.13) % 1
+        (x0, y0), (x1, y1), (x2, y2) = pth
+        if f < 0.6: q = (x0 + (x1 - x0) * f / 0.6, y0 + (y1 - y0) * f / 0.6)
+        else: g = (f - 0.6) / 0.4; q = (x1 + (x2 - x1) * g, y1 + (y2 - y1) * g)
+        P.circle(*q, 7, fill=CY, outline=None)
+    P.rect(350, 350, 650, 650, fill=(30, 34, 50), outline=CY, w=5, r=6)
+    for r in range(2):
+        for c in range(2):
+            on = blink(t, 1.5, (r * 2 + c) * 0.2)
+            P.rect(370 + c * 140, 370 + r * 140, 490 + c * 140, 490 + r * 140, fill=(40, 80, 110) if on else (25, 40, 60), outline=CY, w=3, r=4)
+    P.text(500, 760, sc.get("chip_label", "CPU"), 40, fill=GREEN)
+    return {"die": (345, 345, 655, 655), "core": (365, 365, 495, 495), "pins": (150, 150, 420, 420)}
+
+def ram_stick(P, t, sc):
+    P.rect(80, 360, 920, 640, fill=(8, 48, 28), outline=GREEN, w=5, r=8)
+    for i in range(8):
+        x = 120 + i * 100; on = blink(t, 2, i * 0.12)
+        P.rect(x, 400, x + 80, 540, fill=(30, 34, 50) if not on else (40, 60, 90), outline=CY, w=3, r=4)
+    for i in range(60):
+        x = 100 + i * 13.5
+        if 470 < x < 490: continue
+        P.rect(x, 590, x + 8, 640, fill=YEL, outline=None)
+    P.rect(470, 600, 492, 642, fill=DARK, outline=None)
+    P.text(500, 570, sc.get("ram_label", "DDR5  16GB"), 26, fill=METAL)
+    return {"chips": (110, 390, 450, 550), "contacts": (90, 585, 500, 645)}
+
+def psu(P, t, sc):
+    P.rect(180, 250, 760, 750, fill=FILL, outline=METAL, w=7, r=14)
+    fan(P, 470, 500, 190, t * 8, n=9)
+    for k in range(9): P.circle(470, 500, 40 + k * 18, outline=(40, 90, 70), w=1)
+    P.rect(220, 280, 320, 330, fill=FILL2, outline=YEL, w=3)
+    P.text(270, 305, sc.get("watts", "650W"), 22, fill=YEL)
+    P.rect(680, 290, 730, 350, fill=(RED if t % 2 < 1.6 else FILL2), outline=METAL, w=3, r=4)
+    cols = [(230, 200, 60), (200, 60, 60), (30, 30, 30), (230, 200, 60), (200, 60, 60)]
+    for k, c in enumerate(cols):
+        y = 560 + k * 30
+        P.line([(760, y), (840, y), (880, y + 120 + 20 * math.sin(t * 2 + k))], fill=c, w=7)
+    return {"fan": (270, 300, 670, 700), "switch": (660, 270, 750, 370), "cables": (750, 540, 900, 820)}
+
+def hdd(P, t, sc):
+    P.rect(200, 90, 800, 910, fill=(28, 36, 34), outline=METAL, w=6, r=28)
+    for (x, y) in [(235, 125), (765, 125), (235, 875), (765, 875)]: P.circle(x, y, 12, fill=METAL, outline=None)
+    cx, cy, r = 470, 420, 255
+    P.circle(cx, cy, r, fill=(110, 125, 130), outline=METAL, w=4)
+    for k in range(1, 6): P.circle(cx, cy, r * k / 6, outline=(90, 105, 110), w=2)
+    a = t * 6
+    for da in (0, 0.08, -0.08):
+        P.line([(cx, cy), (cx + r * math.cos(a + da), cy + r * math.sin(a + da))], fill=(200, 215, 220), w=3)
+    P.circle(cx, cy, 40, fill=METAL, outline=(60, 70, 70), w=4)
+    sw = 0.35 * math.sin(t * 3)
+    px, py = 690, 760; ang = -2.05 + sw; L = 400
+    hx, hy = px + L * math.cos(ang), py + L * math.sin(ang)
+    P.line([(px, py), (hx, hy)], fill=YEL, w=16)
+    P.circle(hx, hy, 14, fill=YEL, outline=None)
+    P.circle(px, py, 45, fill=FILL2, outline=YEL, w=5)
+    P.rect(260, 760, 560, 860, fill=FILL2, outline=GREEN, w=3, r=8)
+    P.text(410, 810, sc.get("hdd_label", "10 MB"), 32, fill=GREEN)
+    return {"platter": (cx - r, cy - r, cx + r, cy + r), "head": (hx - 120, hy - 120, hx + 120, hy + 120), "label": (250, 750, 570, 870)}
+
+def floppy_525(P, t, sc):
+    P.rect(200, 200, 800, 800, fill=(26, 26, 32), outline=METAL, w=5, r=6)
+    P.rect(250, 225, 750, 330, fill=(225, 225, 210), outline=None, r=4)
+    P.text(500, 278, sc.get("disk_label", "DISK 1"), 40, fill=(30, 30, 40))
+    P.circle(500, 500, 90, fill=DARK, outline=METAL, w=4)
+    P.circle(500, 500, 60, fill=(60, 50, 40), outline=None)
+    a = t * 4
+    for k in range(3):
+        aa = a + k * 2.09; P.line([(500 + 25 * math.cos(aa), 500 + 25 * math.sin(aa)), (500 + 58 * math.cos(aa), 500 + 58 * math.sin(aa))], fill=(120, 100, 80), w=4)
+    P.circle(500, 500, 22, fill=DARK, outline=None)
+    P.rect(470, 610, 530, 780, fill=(60, 50, 40), outline=METAL, w=3, r=28)
+    P.circle(600, 470, 12, fill=DARK, outline=METAL, w=2)
+    P.rect(790, 280, 802, 330, fill=DARK, outline=None)
+    return {"label": (240, 215, 760, 340), "hub": (390, 390, 610, 610), "window": (430, 590, 570, 800)}
+
+def floppy_35(P, t, sc):
+    P.rect(220, 200, 780, 760, fill=(28, 30, 40), outline=METAL, w=5, r=12)
+    off = 90 * (0.5 + 0.5 * math.sin(t * 1.5))
+    P.rect(390, 200, 610, 390, fill=(20, 20, 26), outline=None)
+    P.rect(380 + off, 200, 560 + off, 390, fill=METAL, outline=(100, 120, 115), w=3)
+    P.rect(450 + off, 230, 490 + off, 360, fill=(28, 30, 40), outline=None)
+    P.rect(300, 460, 700, 740, fill=(230, 230, 215), outline=None, r=6)
+    for k in range(4): P.line([(330, 560 + k * 40), (670, 560 + k * 40)], fill=(160, 160, 170), w=2)
+    P.text(500, 505, sc.get("disk_label", "1.44 MB"), 40, fill=(30, 30, 40))
+    P.rect(720, 690, 755, 725, fill=DARK, outline=None)
+    return {"shutter": (370, 190, 660, 400), "label": (290, 450, 710, 750)}
+
+def usb_floppy(P, t, sc):
+    P.rect(150, 360, 820, 640, fill=FILL, outline=METAL, w=6, r=24)
+    P.rect(230, 440, 700, 468, fill=DARK, outline=GREEN, w=3, r=6)
+    P.rect(620, 520, 690, 560, fill=FILL2, outline=METAL, w=3, r=8)
+    P.circle(250, 540, 10, fill=(GREEN if blink(t, 2.5) else FILL2), outline=None)
+    P.text(380, 590, sc.get("label", "A:"), 34, fill=YEL)
+    P.line([(820, 500), (880, 500), (900, 640), (850, 780), (700, 820)], fill=METAL, w=10)
+    P.rect(560, 795, 700, 845, fill=FILL2, outline=METAL, w=4, r=6)
+    P.rect(500, 805, 560, 835, fill=METAL, outline=None)
+    return {"slot": (210, 400, 720, 600), "plug": (480, 780, 720, 860)}
+
+def usb_stick(P, t, sc):
+    P.rect(390, 120, 610, 290, fill=METAL, outline=(100, 120, 115), w=4)
+    P.rect(430, 170, 470, 210, fill=DARK, outline=None); P.rect(530, 170, 570, 210, fill=DARK, outline=None)
+    P.rect(360, 290, 640, 820, fill=FILL2, outline=GREEN, w=5, r=40)
+    P.circle(500, 760, 14, fill=(CY if blink(t, 3) else FILL), outline=None)
+    P.text(500, 520, sc.get("label", "64GB"), 40, fill=GREEN)
+    return {"connector": (370, 100, 630, 300), "led": (440, 700, 560, 820)}
+
+def error_window(P, t, sc):
+    n = min(6, int(t / 0.35) + 1)
+    for i in range(n):
+        ox, oy = -150 + i * 55, -120 + i * 55
+        P.rect(150 + ox, 300 + oy, 850 + ox, 700 + oy, fill=(225, 225, 225), outline=(40, 40, 40), w=4)
+        P.rect(150 + ox, 300 + oy, 850 + ox, 360 + oy, fill=(170, 30, 40), outline=None)
+        P.text(180 + ox, 330 + oy, sc.get("title", "SYSTEM ERROR"), 28, fill=WHITE, anchor="lm")
+        P.circle(270 + ox, 480 + oy, 50, fill=RED, outline=None)
+        P.text(270 + ox, 480 + oy, "X", 56, fill=WHITE)
+        P.text(350 + ox, 460 + oy, sc.get("msg", "Drive C: not found"), 30, fill=(20, 20, 20), anchor="lm")
+        P.rect(620 + ox, 600 + oy, 800 + ox, 670 + oy, fill=(205, 205, 205), outline=(40, 40, 40), w=3)
+        P.text(710 + ox, 635 + oy, "OK", 30, fill=(20, 20, 20))
+    return {"button": (450, 650, 700, 790)}
+
+def drive_letters(P, t, sc):
+    items = [("A:", 140, "floppy"), ("B:", 410, "floppy"), ("C:", 680, "hdd")]
+    for i, (lab, x, kind) in enumerate(items):
+        hot = kind == "hdd"; col = YEL if hot else GREEN
+        appear = min(1, max(0, (t - i * 0.4) / 0.3))
+        if appear <= 0: continue
+        P.rect(x, 330, x + 200, 670, fill=FILL2, outline=col, w=6 if hot else 4, r=16)
+        if kind == "floppy":
+            P.rect(x + 45, 380, x + 155, 490, fill=(30, 30, 40), outline=METAL, w=3, r=4)
+            P.rect(x + 75, 380, x + 125, 420, fill=METAL, outline=None)
+        else:
+            P.circle(x + 100, 435, 60, fill=(110, 125, 130), outline=METAL, w=3)
+            P.circle(x + 100, 435, 14, fill=METAL, outline=None)
+        P.text(x + 100, 580, lab, 72, fill=col)
+        if not hot and t > 1.4:
+            P.rect(x + 20, 690, x + 180, 740, fill=(120, 30, 30), outline=RED, w=3, r=8)
+            P.text(x + 100, 715, sc.get("tag", "TAKEN"), 26, fill=WHITE)
+    return {"A": (130, 320, 350, 760), "B": (400, 320, 620, 760), "C": (670, 320, 890, 680)}
+
+def big_text(P, t, sc):
+    lines = sc.get("big", sc.get("show", "")).split("\n"); m = max(len(l) for l in lines)
+    size = min(220, 1500 / max(1, m))
+    for i, l in enumerate(lines):
+        P.text(500, 500 + (i - (len(lines) - 1) / 2) * size * 1.15, l, size, fill=GREEN)
+    if sc.get("sub"):
+        P.text(500, 500 + len(lines) * size * 0.6 + 60, sc["sub"], 44, fill=YEL)
+    return {}
+
+
+def earth(P, t, sc):
+    P.circle(500, 500, 300, fill=(14, 50, 95), outline=CY, w=5)
+    blobs = [[(380, 300), (470, 270), (520, 330), (480, 420), (400, 430), (350, 370)],
+             [(540, 470), (640, 450), (700, 520), (650, 640), (560, 660), (520, 560)],
+             [(300, 520), (370, 500), (400, 600), (340, 680), (280, 610)]]
+    for b in blobs: P.poly(b, fill=(40, 130, 70), outline=GREEN, w=3)
+    for k in range(40):
+        a = k * 2 * math.pi / 40
+        if k % 2: P.line([(500 + 390 * math.cos(a), 500 + 390 * math.sin(a)), (500 + 390 * math.cos(a + 0.08), 500 + 390 * math.sin(a + 0.08))], fill=(90, 120, 110), w=3)
+    a = t * 7.5 * 2 * math.pi / 2.0
+    for k in range(12):
+        aa = a - k * 0.06; P.circle(500 + 390 * math.cos(aa), 500 + 390 * math.sin(aa), 18 - k * 1.2, fill=(255, 240 - k * 10, 120), outline=None)
+    P.text(500, 940, "x7.5 / SECOND", 44, fill=YEL)
+    return {"earth": (200, 200, 800, 800), "orbit": (90, 90, 910, 910)}
+
+def ruler(P, t, sc):
+    x0, x1 = 130, 870; cm = (x1 - x0) / 6
+    P.rect(90, 470, 910, 600, fill=(210, 190, 110), outline=(120, 100, 50), w=4, r=8)
+    for i in range(61):
+        x = x0 + i * cm / 10; h = 50 if i % 10 == 0 else (32 if i % 5 == 0 else 20)
+        P.line([(x, 470), (x, 470 + h)], fill=(60, 45, 20), w=3 if i % 10 == 0 else 2)
+        if i % 10 == 0: P.text(x, 560, str(i // 10), 30, fill=(60, 45, 20))
+    f = min(1, (t % 2.2) / 1.4); hx = x0 + (x1 - x0) * f
+    P.line([(x0, 400), (hx, 400)], fill=(255, 245, 150), w=14)
+    P.line([(x0, 400), (hx, 400)], fill=WHITE, w=5)
+    P.circle(hx, 400, 22, fill=(255, 250, 200), outline=YEL, w=4)
+    P.text(500, 330, "LIGHT IN 1 TICK", 40, fill=YEL)
+    P.text(500, 690, sc.get("ruler_label", "≈ 6 cm"), 64, fill=GREEN)
+    return {"ruler": (80, 300, 920, 620), "beam": (100, 340, 500, 460)}
+
+def moth(P, x, y, s, t, flap=True):
+    f = 0.75 + 0.25 * math.sin(t * 14) if flap else 1
+    BR = (120, 95, 70); BR2 = (90, 70, 50)
+    for sgn in (-1, 1):
+        P.poly([(x, y - 10 * s), (x + sgn * 120 * s * f, y - 90 * s), (x + sgn * 150 * s * f, y - 20 * s), (x + sgn * 20 * s, y + 5 * s)], fill=BR, outline=(60, 45, 30), w=3)
+        P.poly([(x, y + 5 * s), (x + sgn * 100 * s * f, y + 30 * s), (x + sgn * 80 * s * f, y + 90 * s), (x + sgn * 10 * s, y + 40 * s)], fill=BR2, outline=(60, 45, 30), w=3)
+        P.circle(x + sgn * 80 * s * f, y - 50 * s, 12 * s, fill=(70, 55, 40), outline=None)
+        P.line([(x, y - 40 * s), (x + sgn * 30 * s, y - 100 * s), (x + sgn * 50 * s, y - 110 * s)], fill=(60, 45, 30), w=3)
+    P.rect(x - 14 * s, y - 45 * s, x + 14 * s, y + 70 * s, fill=(80, 62, 45), outline=(50, 38, 25), w=2, r=14 * s)
+
+def moth_logbook(P, t, sc):
+    P.rect(150, 70, 850, 930, fill=(238, 232, 210), outline=(150, 140, 110), w=4, r=6)
+    for k in range(18): P.line([(170, 130 + k * 44), (830, 130 + k * 44)], fill=(170, 190, 215), w=2)
+    P.line([(240, 70), (240, 930)], fill=(220, 130, 130), w=2)
+    INK = (40, 50, 110)
+    rows = [(160, "1525  Started Cosine Tape"), (204, "      (Sine check)"), (248, "1545  Relay #70 Panel F"), (292, "      (moth) in relay.")]
+    for y, s in rows: P.text(255, y, s, 30, fill=INK, anchor="lm")
+    P.rect(330, 340, 670, 380, fill=(250, 250, 240), outline=None); P.rect(330, 600, 670, 640, fill=(250, 250, 240), outline=None)
+    moth(P, 500, 490, 0.95, t, flap=False)
+    P.text(500, 700, "First actual case of", 34, fill=INK)
+    P.text(500, 745, "bug being found.", 34, fill=INK)
+    P.text(255, 860, "1630  closed down.", 30, fill=INK, anchor="lm")
+    return {"moth": (340, 360, 660, 620), "note": (230, 670, 770, 775), "time": (250, 225, 680, 315)}
+
+def room_computer(P, t, sc):
+    P.rect(30, 870, 970, 900, fill=(30, 40, 36), outline=None)
+    alarm = sc.get("alarm")
+    for c in range(5):
+        x = 60 + c * 180
+        P.rect(x, 180, x + 160, 870, fill=FILL, outline=METAL, w=4, r=6)
+        P.text(x + 80, 210, "PANEL " + "ABCDEF"[c + 1], 18, fill=METAL)
+        for r in range(9):
+            for k in range(4):
+                on = math.sin(t * (2 + (c * 7 + r * 3 + k) % 5) + c * r + k) > 0.2
+                col = (RED if on else (60, 15, 15)) if alarm else ((255, 200, 80) if on else (60, 50, 20))
+                P.circle(x + 30 + k * 33, 260 + r * 34, 9, fill=col, outline=None)
+        for k in range(3):
+            P.circle(x + 40 + k * 40, 620, 15, fill=FILL2, outline=GREEN, w=3)
+            a = t * (1 + k) + c
+            P.line([(x + 40 + k * 40, 620), (x + 40 + k * 40 + 12 * math.cos(a), 620 + 12 * math.sin(a))], fill=GREEN, w=3)
+        for k in range(6): P.line([(x + 20 + k * 24, 700), (x + 20 + k * 24, 860)], fill=(40, 100, 70), w=4)
+    P.rect(395, 940, 605, 960, fill=None, outline=None)
+    return {"panel": (230, 170, 420, 880), "lights": (240, 240, 410, 570), "dials": (230, 590, 420, 650)}
+
+def relay(P, t, sc):
+    stuck = sc.get("moth")
+    P.rect(120, 760, 880, 820, fill=FILL2, outline=METAL, w=4, r=6)
+    P.rect(200, 380, 380, 760, fill=(150, 90, 40), outline=(90, 55, 25), w=4, r=12)
+    for k in range(18): P.line([(200, 400 + k * 20), (380, 410 + k * 20)], fill=(110, 65, 30), w=3)
+    P.rect(180, 350, 400, 385, fill=METAL, outline=None)
+    click = 0 if stuck else (1 if (t % 0.8) < 0.4 else 0)
+    ang = -0.18 + 0.18 * click
+    px, py = 400, 330; L = 420
+    ex, ey = px + L * math.cos(ang), py + L * math.sin(ang)
+    P.line([(px, py), (ex, ey)], fill=METAL, w=18)
+    P.circle(px, py, 18, fill=FILL2, outline=METAL, w=4)
+    P.line([(380, 330), (380, 760)], fill=METAL, w=8)
+    P.circle(ex, ey + 10, 14, fill=YEL, outline=None)
+    P.rect(780, 360, 840, 760, fill=METAL, outline=None)
+    P.rect(800, 340, 860, 370, fill=YEL, outline=None)
+    if click and not stuck: P.text(830, 300, "CLICK", 34, fill=YEL)
+    for k in range(6):
+        P.line([(600 + k * 14, 330 + (k % 2) * 30), (614 + k * 14, 330 + ((k + 1) % 2) * 30)], fill=METAL, w=4)
+    if stuck: moth(P, 800, 300, 0.55, t, flap=True)
+    return {"coil": (180, 340, 410, 780), "contacts": (690, 180, 900, 440), "armature": (380, 220, 860, 420)}
+
+def ssd(P, t, sc):
+    P.rect(80, 420, 920, 580, fill=(8, 48, 28), outline=GREEN, w=4, r=8)
+    for i in range(14):
+        x = 92 + i * 8.5
+        if 135 < x < 150: continue
+        P.rect(x, 430, x + 5, 570, fill=YEL, outline=None)
+    P.circle(920, 500, 26, fill=DARK, outline=METAL, w=4)
+    P.rect(230, 440, 360, 560, fill=(30, 34, 50), outline=CY, w=3, r=4)
+    for k, x in enumerate((420, 650)):
+        on = blink(t, 2.2, k * 0.3)
+        P.rect(x, 440, x + 190, 560, fill=(40, 60, 90) if on else (30, 34, 50), outline=CY, w=3, r=4)
+    P.rect(420, 450, 840, 550, fill=(230, 230, 215), outline=None, r=6)
+    P.text(630, 500, sc.get("label", "1 TB SSD"), 46, fill=(30, 30, 40))
+    return {"label": (410, 440, 850, 560), "contacts": (80, 410, 230, 590), "chips": (220, 430, 370, 570)}
+
+def storage_bar(P, t, sc):
+    P.rect(90, 260, 910, 740, fill=FILL, outline=METAL, w=5, r=18)
+    P.rect(140, 320, 260, 420, fill=FILL2, outline=GREEN, w=4, r=10)
+    P.rect(160, 385, 240, 400, fill=GREEN, outline=None)
+    P.text(290, 345, sc.get("drive", "Local Disk (C:)"), 40, fill=WHITE, anchor="lm")
+    P.text(290, 400, "Total size", 30, fill=METAL, anchor="lm")
+    a, b = sc.get("from", 1000), sc.get("to", 931)
+    v = a + (b - a) * min(1, max(0, (t - 0.4) / 1.6))
+    P.text(500, 540, f"{v:.0f} GB", 120, fill=YEL if v < a - 1 else GREEN)
+    P.rect(150, 650, 850, 690, fill=DARK, outline=METAL, w=3, r=6)
+    P.rect(150, 650, 150 + 700 * (v / a), 690, fill=CY, outline=None, r=6)
+    return {"number": (230, 460, 770, 620), "bar": (140, 630, 860, 710)}
+
+def dram_cell(P, t, sc):
+    mode = sc.get("mode", "refresh")
+    bits = [1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0]
+    period = 1.6
+    sweep_row = None
+    if mode == "refresh":
+        ph = t % period; sweep_row = int(ph / period * 3 * 1.0) if ph > period * 0.75 else None
+    for i, b in enumerate(bits):
+        r, c = divmod(i, 4); x = 120 + c * 200; y = 160 + r * 250
+        if b:
+            if mode == "refresh": lvl = 1 - 0.5 * ((t + r * 0.15) % period) / period
+            elif mode == "leak": lvl = max(0.12, 1 - 0.28 * t)
+            else: lvl = max(0.0, 1 - 0.7 * t)
+        else: lvl = 0
+        P.rect(x, y, x + 160, y + 190, fill=DARK, outline=METAL, w=4, r=10)
+        if lvl > 0:
+            col = CY if lvl > 0.5 else (60, 140, 170)
+            P.rect(x + 8, y + 182 - 174 * lvl, x + 152, y + 182, fill=col, outline=None, r=6)
+        bit = "1" if (b and lvl > 0.3) else "0"
+        P.text(x + 80, y + 95, bit, 70, fill=WHITE if bit == "1" else (90, 110, 100))
+        if b and mode != "refresh" and lvl > 0.05:
+            dy = (t * 160 + i * 37) % 60
+            P.circle(x + 80, y + 200 + dy, 7, fill=CY, outline=None)
+    if mode == "refresh":
+        ph = (t % period) / period
+        if ph > 0.8:
+            yy = 140 + (ph - 0.8) / 0.2 * 760
+            P.line([(90, yy), (910, yy)], fill=YEL, w=8)
+            P.text(500, yy - 30, "REFRESH", 34, fill=YEL)
+    if mode == "off":
+        P.text(500, 935, "NO POWER", 48, fill=RED)
+    return {"cell": (110, 150, 290, 360), "grid": (100, 140, 900, 870)}
+
+def power_button(P, t, sc):
+    press = 0.5 < t < 0.85
+    s = 0.92 if press else 1.0
+    on = t > 0.7
+    if on:
+        for k in range(3):
+            rr = 300 + ((t - 0.7) * 160 + k * 60) % 180
+            a = max(0, 1 - (rr - 300) / 180)
+            P.circle(500, 500, rr, outline=tuple(int(v * a) for v in CY), w=4)
+    P.circle(500, 500, 290 * s, fill=FILL, outline=METAL, w=10)
+    P.circle(500, 500, 230 * s, fill=FILL2, outline=CY if on else (60, 90, 80), w=6)
+    col = CY if on else METAL
+    pts = []
+    for k in range(29):
+        a = math.radians(-60 + k * 10)
+        pts.append((500 + 120 * s * math.sin(a + math.pi), 500 - 120 * s * math.cos(a + math.pi) * -1))
+    arc = [(500 + 120 * s * math.cos(math.radians(a)), 500 + 120 * s * math.sin(math.radians(a))) for a in range(-55, 236, 10)]
+    P.line(arc, fill=col, w=26)
+    P.line([(500, 500 - 150 * s), (500, 500 - 20 * s)], fill=col, w=26)
+    if press: P.text(500, 880, "CLICK", 48, fill=YEL)
+    return {"button": (200, 200, 800, 800), "icon": (360, 330, 640, 640)}
+
+DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
+                                    usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, error_window, drive_letters, big_text]}

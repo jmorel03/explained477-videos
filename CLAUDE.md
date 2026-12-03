@@ -1,0 +1,44 @@
+# explained477-videos
+
+Tools and scripts for the TikTok account **@explained477**: 60–90 second AI-narrated videos explaining computer facts, posted twice a day (12 PM and 7 PM US Eastern) through Buffer.
+
+## Layout
+
+- `tools/make_video.py`: renders an episode JSON into a 1080x1920 MP4 (voice, beat, captions, animated drawings, camera moves).
+  Usage: `python3 tools/make_video.py episodes/epNN_slug.json OUT.mp4`
+- `tools/devices.py`: the animated hardware drawings. Each returns named parts the camera can zoom into.
+- `tools/gallery.py`: contact sheet of every drawing, for checking new ones: `python3 tools/gallery.py tools out.png`
+- `tools/setup.sh`: installs the voice model (Kokoro, voice `am_michael`) and Python packages. Run once per fresh machine.
+- `episodes/`: every episode script made so far.
+- `TOPICS.md`: topics already made, and a backlog of ideas.
+
+Never commit `.mp4` files to `main`. They go on temporary `queue-NNN` branches (see below).
+
+## Episode JSON
+
+```json
+{"voice": "am_michael", "speed": 1.18, "brand": "> @EXPLAINED477", "scenes": [
+  {"draw": "pc_tower", "cam": ["wide", "cpu"], "labels": {"cpu": "HOT!"}, "show": "HEAT", "sub": "OPTIONAL TAG",
+   "fx": "shake", "say": "Narration for this scene."}
+]}
+```
+
+- `draw`: a key of `DEVICES` in `tools/devices.py`. `big_text` (with `big` and optional `sub`) shows large text with no drawing.
+- `cam`: shots in order, each `wide` or a part name the drawing returns. The scene's time is split evenly across them.
+- Device-specific keys: `screen` (monitor, retro_pc), `disk_label`, `hdd_label`, `chip_label`, `label`, `watts`, `mode` (dram_cell: refresh, leak, off), `moth` (relay), `alarm` (room_computer), `msg` and `title` (error_window), `from` and `to` (storage_bar).
+- Write numbers and years as words in `say` ("nineteen eighty three") so the voice reads them well.
+- Aim for 11–13 scenes and about 200–230 words. The video must come out between 60 and 90 seconds; `make_video.py` prints the length.
+- Change drawing or camera every scene. Use `fx: shake` on one or two dramatic lines.
+- End every episode with: `{"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS", "say": "Follow for more computer secrets hiding in plain sight."}`
+- If a topic needs hardware that has no drawing yet, add a new function to `devices.py` in the same neon-blueprint style, register it in `DEVICES`, and check it with `gallery.py` before rendering.
+
+## Daily run
+
+1. `bash tools/setup.sh`
+2. Read `TOPICS.md`. Pick 2 topics not made yet. Check every fact with a web search; drop or reword anything you can't confirm.
+3. Write `episodes/epNN_slug.json` for each, with the next episode numbers.
+4. Render both. Grab a few frames with ffmpeg and look at them: fix overlapping text, cropped labels, or blank shots, then re-render.
+5. Commit only the episode JSONs, any new drawings and the `TOPICS.md` update to `main`, and push.
+6. Upload the two MP4s on a new orphan branch `queue-NNN` (next number after the existing ones), push it, and check that each `https://raw.githubusercontent.com/jmorel03/explained477-videos/queue-NNN/FILE.mp4` returns 200.
+7. In Buffer (organization "My organization", TikTok channel "explained477"), find the latest scheduled post. Schedule the two videos in the next free 12:00 and 19:00 America/New_York slots after it, with `mode: customScheduled`, `schedulingType: automatic` and `metadata.tiktok.isAiGenerated: true`. Caption: one punchy line, one emoji, then 5 hashtags ending with `#learnontiktok`. The free plan holds at most 10 scheduled posts; if the queue is full, skip scheduling and say so.
+8. Clean up: delete any `queue-NNN` branch on GitHub whose videos all show as sent in Buffer (or whose posts no longer exist). Never delete a branch whose posts are still scheduled.

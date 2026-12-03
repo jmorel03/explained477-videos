@@ -1,0 +1,30 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "scenes": [
+    {"draw": "pc_tower", "cam": ["wide", "ram"], "fx": "shake", "show": "GONE?",
+     "say": "Turn off your computer without saving, and your work just vanishes. But why does your memory forget everything?"},
+    {"draw": "ram_stick", "cam": ["wide", "chips"], "show": "RAM", "sub": "SHORT TERM MEMORY",
+     "say": "This is RAM, your computer's short term memory. It holds everything you're working on right now. Your open apps, your tabs, that unsaved document."},
+    {"draw": "dram_cell", "mode": "refresh", "cam": ["wide"], "show": "BILLIONS OF CELLS",
+     "say": "Inside each chip are billions of microscopic cells, and every cell stores a single bit. A one or a zero."},
+    {"draw": "dram_cell", "mode": "refresh", "cam": ["cell"], "labels": {"cell": "1 BIT"}, "show": "1 OR 0",
+     "say": "Each cell is basically a tiny bucket of electric charge. Full means one. Empty means zero."},
+    {"draw": "dram_cell", "mode": "leak", "cam": ["wide", "cell"], "fx": "shake", "show": "LEAKING",
+     "say": "But here's the problem. These buckets leak. Left alone, the charge slowly drains away, and your ones start turning into zeros."},
+    {"draw": "dram_cell", "mode": "refresh", "cam": ["wide"], "show": "REFRESH", "sub": "EVERY 64 MS",
+     "say": "So your RAM constantly refreshes itself. About every sixty four milliseconds, it reads every cell and tops it back up."},
+    {"draw": "big_text", "big": "x15", "sub": "REFRESHES EVERY SECOND",
+     "say": "That's around fifteen times every second, nonstop, for as long as your computer is on."},
+    {"draw": "psu", "cam": ["wide", "switch"], "labels": {"switch": "OFF"}, "fx": "shake", "show": "POWER CUT",
+     "say": "Now cut the power. No electricity means no more refreshing."},
+    {"draw": "dram_cell", "mode": "off", "cam": ["wide"], "show": "ALL ZEROS",
+     "say": "The buckets drain, the ones fade into zeros, and everything in memory is gone."},
+    {"draw": "ssd", "label": "1 TB SSD", "cam": ["wide", "chips"], "show": "STORAGE", "sub": "KEEPS DATA WITHOUT POWER",
+     "say": "That's why your files live on an SSD or a hard drive instead. They store data in a way that stays put, even with the power off."},
+    {"draw": "ram_stick", "cam": ["chips"], "show": "COLD BOOT", "sub": "A REAL HACK",
+     "say": "Fun fact. If you freeze a RAM chip, it can hold its data for seconds or even minutes after power is cut. Security researchers have used that trick to steal encryption keys."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}

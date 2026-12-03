@@ -1,0 +1,30 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "scenes": [
+    {"draw": "pc_tower", "cam": ["wide", "cpu"], "show": "TOO FAST?", "fx": "shake",
+     "say": "Your computer's processor is so fast that even light can barely keep up with it."},
+    {"draw": "cpu_chip", "cam": ["wide", "die"], "show": "CPU", "sub": "THE BRAIN",
+     "say": "This is your CPU, the brain of your computer. It does its work in tiny steps called clock cycles. Think of each one as a tick."},
+    {"draw": "big_text", "big": "5 GHz", "sub": "5,000,000,000 TICKS / SECOND", "show": "5 GHz",
+     "say": "A fast modern CPU can run at around five gigahertz. That's five billion ticks every single second."},
+    {"draw": "earth", "cam": ["wide", "orbit"], "show": "300,000 KM/S",
+     "say": "Now, light is the fastest thing in the universe. In one second, it could travel around the Earth seven and a half times."},
+    {"draw": "ruler", "cam": ["wide", "beam", "ruler"], "show": "1 TICK", "sub": "ABOUT 6 CENTIMETERS",
+     "say": "But in a single tick of a five gigahertz CPU, light only makes it about six centimeters. That's roughly the length of your finger."},
+    {"draw": "cpu_chip", "cam": ["pins", "die"], "show": "SIGNALS", "sub": "SLOWER THAN LIGHT",
+     "say": "And electrical signals inside a chip are even slower than light in empty space."},
+    {"draw": "cpu_chip", "cam": ["die", "core"], "labels": {"core": "CORE"}, "show": "TINY = FAST",
+     "say": "That's one big reason chips are so tiny. The closer the parts are, the less time signals waste traveling between them."},
+    {"draw": "pc_tower", "cam": ["cpu", "ram"], "labels": {"ram": "RAM"}, "show": "RAM", "sub": "RIGHT NEXT TO THE CPU",
+     "say": "It's also why your memory sits right next to the processor on the motherboard, as close as engineers can put it."},
+    {"draw": "pc_tower", "cam": ["wide", "cpu"], "labels": {"cpu": "HOT!"}, "show": "HEAT",
+     "say": "All that speed comes with a cost. Billions of tiny switches flipping every second create a lot of heat."},
+    {"draw": "psu", "watts": "650W", "cam": ["wide", "fan"], "show": "POWER", "sub": "HUNDREDS OF WATTS",
+     "say": "That's why your CPU needs a cooler, and why a gaming PC's power supply can push hundreds of watts."},
+    {"draw": "monitor", "screen": "LOADING...\n\nRACING THE\nSPEED OF LIGHT", "cam": ["wide", "screen"], "show": "LOADING...",
+     "say": "So the next time your computer feels slow, remember. It's literally racing the speed of light."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS", "show": "FOLLOW",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "scenes": [
+    {"draw": "storage_bar", "fx": "shake", "cam": ["wide", "number"], "show": "WHERE'S 69 GB?",
+     "say": "You bought a one terabyte drive. So why does your computer say you only have nine hundred thirty one gigabytes?"},
+    {"draw": "ssd", "label": "1 TB SSD", "cam": ["wide", "label"], "show": "1 TB", "sub": "NOTHING WAS STOLEN",
+     "say": "Nobody stole your storage. It's actually a math problem. The drive maker and your computer are counting in two different ways."},
+    {"draw": "big_text", "big": "1 TB =\n1,000,000,000,000\nBYTES", "sub": "HOW DRIVE MAKERS COUNT",
+     "say": "Drive makers count like the rest of the world does, in thousands. To them, one terabyte means exactly one trillion bytes."},
+    {"draw": "cpu_chip", "chip_label": "BINARY", "cam": ["wide", "die"], "show": "1 KB = 1024", "sub": "HOW WINDOWS COUNTS",
+     "say": "But computers think in binary, in powers of two. So Windows counts a kilobyte as one thousand twenty four bytes, not one thousand."},
+    {"draw": "big_text", "big": "x1024\nx1024\nx1024", "sub": "KB > MB > GB",
+     "say": "And every step up multiplies by one thousand twenty four again. Kilobytes, megabytes, gigabytes. Those extra twenty fours add up fast."},
+    {"draw": "monitor", "screen": "1,000,000,000,000\n/ 1024 / 1024 / 1024\n= 931.3 GB", "cam": ["wide", "screen"], "show": "= 931 GB",
+     "say": "So when Windows takes your one trillion bytes and divides by one thousand twenty four, three times, you get about nine hundred thirty one."},
+    {"draw": "ssd", "label": "SAME BYTES", "cam": ["chips", "wide"], "show": "SAME DRIVE", "sub": "DIFFERENT LABEL",
+     "say": "Same drive. Same exact bytes. Just a different label."},
+    {"draw": "big_text", "big": "GiB", "sub": "\"GIBIBYTE\" IS A REAL WORD",
+     "say": "Technically, Windows should call those gibibytes. Yes, that is a real word."},
+    {"draw": "storage_bar", "drive": "Macintosh HD", "from": 931, "to": 1000, "cam": ["wide", "number"], "show": "MAC = 1 TB", "sub": "SINCE 2009",
+     "say": "And Apple switched Macs to counting in thousands back in two thousand nine, so a Mac will show the full one terabyte."},
+    {"draw": "storage_bar", "from": 931, "to": 915, "cam": ["bar"], "show": "RECOVERY", "sub": "HIDDEN PARTITIONS",
+     "say": "You might lose a few more gigabytes to formatting and hidden recovery partitions too."},
+    {"draw": "ssd", "label": "1 TB SSD", "cam": ["wide"], "show": "NOT LYING",
+     "say": "So your drive isn't lying to you. It just speaks a different language than your computer."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}
