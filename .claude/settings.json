@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(bash tools/setup.sh)",
+      "Bash(python3 tools/make_video.py:*)",
+      "Bash(python3 tools/gallery.py:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(curl -sI:*)",
+      "Bash(cp:*)",
+      "Bash(ls:*)",
+      "mcp__Buffer__get_account",
+      "mcp__Buffer__list_channels",
+      "mcp__Buffer__get_channel",
+      "mcp__Buffer__list_posts",
+      "mcp__Buffer__get_post",
+      "mcp__Buffer__create_post",
+      "mcp__Buffer__edit_post"
+    ]
+  }
+}
