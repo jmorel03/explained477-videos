@@ -1,32 +1,160 @@
 {
-  "voice": "am_michael",
-  "brand": "> @EXPLAINED477",
-  "scenes": [
-    {"draw": "pc_tower", "cam": ["wide", "drives"], "show": "PART 2", "sub": "HOW A PC WORKS",
-     "say": "Part two of how your PC works. Last time was power, the motherboard, CPU and RAM. Now, the rest."},
-    {"draw": "hdd", "hdd_label": "STORAGE", "cam": ["wide", "platter"], "show": "STORAGE",
-     "say": "RAM forgets everything without power, so your files, games and Windows live on a storage drive."},
-    {"draw": "hdd", "hdd_label": "HDD", "cam": ["platter", "head"], "labels": {"head": "READ HEAD"}, "show": "HARD DRIVE", "sub": "SPINNING DISKS",
-     "say": "Older drives are hard disks. Spinning metal platters, with a tiny arm that reads the data magnetically, like a super precise record player."},
-    {"draw": "ssd", "label": "SSD", "cam": ["wide", "chips"], "labels": {"chips": "FLASH CHIPS"}, "show": "SSD", "sub": "NO MOVING PARTS",
-     "say": "Newer drives are SSDs. They store data on flash memory chips with no moving parts, which makes them many times faster."},
-    {"draw": "motherboard", "cam": ["wide", "m2"], "labels": {"m2": "NVME SSD"}, "show": "M.2",
-     "say": "The fastest ones plug straight into the motherboard, in a slot about the size of a stick of gum."},
-    {"draw": "gpu", "cam": ["wide", "fans"], "show": "GPU", "sub": "GRAPHICS CARD",
-     "say": "Then there's the graphics card, or GPU. Its main job is drawing every image you see on your screen."},
-    {"draw": "gpu", "open": true, "cam": ["card", "core"], "show": "THOUSANDS OF CORES", "fx": "shake",
-     "say": "A CPU has a handful of powerful cores. A GPU has thousands of smaller ones, all working on pixels at the same time."},
-    {"draw": "gpu", "open": true, "cam": ["vram", "ports"], "labels": {"vram": "VRAM"}, "show": "VRAM",
-     "say": "It has its own fast memory, called VRAM, plus the ports your monitor plugs into."},
-    {"draw": "flow", "hl": ["storage", "ram"], "cam": ["all", "storage"], "show": "OPEN A GAME", "sub": "STEP 1",
-     "say": "So what happens when you open a game? First, the game is loaded from your storage drive into RAM."},
-    {"draw": "flow", "hl": ["storage", "ram", "cpu"], "cam": ["cpu"], "show": "STEP 2", "sub": "CPU RUNS THE GAME",
-     "say": "The CPU pulls it out of RAM and runs the game's logic. Where you are, what you hit, and what happens next."},
-    {"draw": "flow", "hl": ["storage", "ram", "cpu", "gpu", "screen"], "cam": ["gpu", "all"], "show": "STEP 3", "sub": "GPU DRAWS IT",
-     "say": "Then it tells the GPU what to draw. The GPU builds each frame and sends it to your monitor, often sixty or more times every second."},
-    {"draw": "pc_tower", "cam": ["wide"], "show": "TEAMWORK",
-     "say": "Power, motherboard, CPU, cooler, RAM, storage and graphics. Every part has one job, and together, they make a computer."},
-    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
-     "say": "Follow for more computer secrets hiding in plain sight."}
-  ]
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "scenes": [
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide",
+    "drives"
+   ],
+   "show": "PART 2",
+   "sub": "HOW A PC WORKS",
+   "say": "How your PC works, part two. Storage, graphics, and what happens when you press play."
+  },
+  {
+   "draw": "hdd",
+   "hdd_label": "STORAGE",
+   "cam": [
+    "wide",
+    "platter"
+   ],
+   "show": "STORAGE",
+   "say": "RAM forgets everything without power, so your files, games and Windows live on a storage drive."
+  },
+  {
+   "draw": "hdd",
+   "hdd_label": "HDD",
+   "cam": [
+    "platter",
+    "head"
+   ],
+   "labels": {
+    "head": "READ HEAD"
+   },
+   "show": "HARD DRIVE",
+   "sub": "SPINNING DISKS",
+   "say": "Older drives are hard disks. Spinning metal platters, with a tiny arm that reads the data magnetically, like a super precise record player."
+  },
+  {
+   "draw": "ssd",
+   "label": "SSD",
+   "cam": [
+    "wide",
+    "chips"
+   ],
+   "labels": {
+    "chips": "FLASH CHIPS"
+   },
+   "show": "SSD",
+   "sub": "NO MOVING PARTS",
+   "say": "Newer drives are SSDs. They store data on flash memory chips with no moving parts, which makes them many times faster."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "wide",
+    "m2"
+   ],
+   "labels": {
+    "m2": "NVME SSD"
+   },
+   "show": "M.2",
+   "say": "The fastest ones plug straight into the motherboard, in a slot about the size of a stick of gum."
+  },
+  {
+   "draw": "gpu",
+   "cam": [
+    "wide",
+    "fans"
+   ],
+   "show": "GPU",
+   "sub": "GRAPHICS CARD",
+   "say": "Then there's the graphics card, or GPU. Its main job is drawing every image you see on your screen."
+  },
+  {
+   "draw": "gpu",
+   "open": true,
+   "cam": [
+    "card",
+    "core"
+   ],
+   "show": "THOUSANDS OF CORES",
+   "fx": "shake",
+   "say": "A CPU has a handful of powerful cores. A GPU has thousands of smaller ones, all working on pixels at the same time."
+  },
+  {
+   "draw": "gpu",
+   "open": true,
+   "cam": [
+    "vram",
+    "ports"
+   ],
+   "labels": {
+    "vram": "VRAM"
+   },
+   "show": "VRAM",
+   "say": "It has its own fast memory, called VRAM, plus the ports your monitor plugs into."
+  },
+  {
+   "draw": "flow",
+   "hl": [
+    "storage",
+    "ram"
+   ],
+   "cam": [
+    "all",
+    "storage"
+   ],
+   "show": "OPEN A GAME",
+   "sub": "STEP 1",
+   "say": "So what happens when you open a game? First, the game is loaded from your storage drive into RAM."
+  },
+  {
+   "draw": "flow",
+   "hl": [
+    "storage",
+    "ram",
+    "cpu"
+   ],
+   "cam": [
+    "cpu"
+   ],
+   "show": "STEP 2",
+   "sub": "CPU RUNS THE GAME",
+   "say": "The CPU pulls it out of RAM and runs the game's logic. Where you are, what you hit, and what happens next."
+  },
+  {
+   "draw": "flow",
+   "hl": [
+    "storage",
+    "ram",
+    "cpu",
+    "gpu",
+    "screen"
+   ],
+   "cam": [
+    "gpu",
+    "all"
+   ],
+   "show": "STEP 3",
+   "sub": "GPU DRAWS IT",
+   "say": "Then it tells the GPU what to draw. The GPU builds each frame and sends it to your monitor, often sixty or more times every second."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide"
+   ],
+   "show": "TEAMWORK",
+   "say": "Power, motherboard, CPU, cooler, RAM, storage and graphics. Every part has one job, and together, they make a computer."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ],
+ "hook": "HOW YOUR PC WORKS\nPART 2"
 }

@@ -1,30 +1,144 @@
 {
-  "voice": "am_michael",
-  "brand": "> @EXPLAINED477",
-  "scenes": [
-    {"draw": "monitor", "screen": "C:\\>_\n\nWHERE ARE\nA: AND B: ?", "cam": ["wide", "screen"], "show": "C:\\>",
-     "say": "Why is your computer's main drive called C? What happened to A and B?"},
-    {"draw": "retro_pc", "screen": "READY.\nNO HARD DISK\nINSERT DISK", "cam": ["wide", "screen"], "show": "1981", "sub": "NO HARD DRIVE",
-     "say": "In the early nineteen eighties, most home computers didn't have a hard drive at all."},
-    {"draw": "retro_pc", "screen": "A:\\>", "cam": ["wide", "driveA"], "labels": {"driveA": "A:"}, "show": "A:", "sub": "FLOPPY DRIVE #1",
-     "say": "They used floppy disks. And drive A was the first floppy drive."},
-    {"draw": "floppy_525", "disk_label": "360 KB", "cam": ["wide", "label", "hub"], "show": "360 KB",
-     "say": "A standard floppy back then held about three hundred sixty kilobytes. That's smaller than a single photo on your phone today."},
-    {"draw": "retro_pc", "screen": "COPY A: B:", "cam": ["driveA", "driveB"], "labels": {"driveA": "A:", "driveB": "B:"}, "show": "B:", "sub": "FLOPPY DRIVE #2",
-     "say": "Drive B was the second floppy drive, so you could copy a disk without swapping it in and out over and over."},
-    {"draw": "hdd", "hdd_label": "10 MB", "cam": ["wide", "platter", "head"], "show": "1983", "sub": "IBM PC XT",
-     "say": "Then in nineteen eighty three, IBM released the PC XT, one of the first popular computers with a built in hard drive."},
-    {"draw": "drive_letters", "cam": ["wide", "C"], "labels": {"C": "NEXT!"}, "show": "A: B: C:",
-     "say": "A and B were already taken by floppy drives. So the hard drive got the next letter. C."},
-    {"draw": "monitor", "screen": "C:\\WINDOWS\nC:\\PROGRAM FILES\nC:\\USERS", "cam": ["wide", "screen"], "show": "C:\\WINDOWS",
-     "say": "Floppy disks eventually disappeared. But by then, thousands of programs expected Windows to live on drive C."},
-    {"draw": "error_window", "msg": "Drive C: not found", "fx": "shake", "cam": ["wide"], "show": "ERROR",
-     "say": "Changing it would have broken everything."},
-    {"draw": "usb_floppy", "label": "A:", "fx": "shake", "cam": ["wide", "plug", "slot"], "labels": {"slot": "STILL A:"}, "show": "USB -> A:",
-     "say": "And here's the wild part. Plug a USB floppy reader into a Windows PC today, and it will usually still show up as drive A."},
-    {"draw": "drive_letters", "tag": "RESERVED", "cam": ["A", "B"], "show": "SINCE 1981",
-     "say": "Your computer is still saving two seats for technology from over forty years ago."},
-    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS", "show": "FOLLOW",
-     "say": "Follow for more computer secrets hiding in plain sight."}
-  ]
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "scenes": [
+  {
+   "draw": "monitor",
+   "screen": "C:\\>_\n\nWHERE ARE\nA: AND B: ?",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "C:\\>",
+   "say": "Why is your main drive called C? What happened to A and B?"
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "READY.\nNO HARD DISK\nINSERT DISK",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "1981",
+   "sub": "NO HARD DRIVE",
+   "say": "In the early nineteen eighties, most home computers didn't have a hard drive at all."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "A:\\>",
+   "cam": [
+    "wide",
+    "driveA"
+   ],
+   "labels": {
+    "driveA": "A:"
+   },
+   "show": "A:",
+   "sub": "FLOPPY DRIVE #1",
+   "say": "They used floppy disks. And drive A was the first floppy drive."
+  },
+  {
+   "draw": "floppy_525",
+   "disk_label": "360 KB",
+   "cam": [
+    "wide",
+    "label",
+    "hub"
+   ],
+   "show": "360 KB",
+   "say": "A standard floppy back then held about three hundred sixty kilobytes. That's smaller than a single photo on your phone today."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "COPY A: B:",
+   "cam": [
+    "driveA",
+    "driveB"
+   ],
+   "labels": {
+    "driveA": "A:",
+    "driveB": "B:"
+   },
+   "show": "B:",
+   "sub": "FLOPPY DRIVE #2",
+   "say": "Drive B was the second floppy drive, so you could copy a disk without swapping it in and out over and over."
+  },
+  {
+   "draw": "hdd",
+   "hdd_label": "10 MB",
+   "cam": [
+    "wide",
+    "platter",
+    "head"
+   ],
+   "show": "1983",
+   "sub": "IBM PC XT",
+   "say": "Then in nineteen eighty three, IBM released the PC XT, one of the first popular computers with a built in hard drive."
+  },
+  {
+   "draw": "drive_letters",
+   "cam": [
+    "wide",
+    "C"
+   ],
+   "labels": {
+    "C": "NEXT!"
+   },
+   "show": "A: B: C:",
+   "say": "A and B were already taken by floppy drives. So the hard drive got the next letter. C."
+  },
+  {
+   "draw": "monitor",
+   "screen": "C:\\WINDOWS\nC:\\PROGRAM FILES\nC:\\USERS",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "C:\\WINDOWS",
+   "say": "Floppy disks eventually disappeared. But by then, thousands of programs expected Windows to live on drive C."
+  },
+  {
+   "draw": "error_window",
+   "msg": "Drive C: not found",
+   "fx": "shake",
+   "cam": [
+    "wide"
+   ],
+   "show": "ERROR",
+   "say": "Changing it would have broken everything."
+  },
+  {
+   "draw": "usb_floppy",
+   "label": "A:",
+   "fx": "shake",
+   "cam": [
+    "wide",
+    "plug",
+    "slot"
+   ],
+   "labels": {
+    "slot": "STILL A:"
+   },
+   "show": "USB -> A:",
+   "say": "And here's the wild part. Plug a USB floppy reader into a Windows PC today, and it will usually still show up as drive A."
+  },
+  {
+   "draw": "drive_letters",
+   "tag": "RESERVED",
+   "cam": [
+    "A",
+    "B"
+   ],
+   "show": "SINCE 1981",
+   "say": "Your computer is still saving two seats for technology from over forty years ago."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "show": "FOLLOW",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ],
+ "hook": "WHY IS YOUR DRIVE\nCALLED C: ?"
 }

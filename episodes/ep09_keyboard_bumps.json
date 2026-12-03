@@ -1,28 +1,130 @@
 {
-  "voice": "am_michael",
-  "brand": "> @EXPLAINED477",
-  "scenes": [
-    {"draw": "keyboard", "press": ["F", "J"], "cam": ["wide", "f"], "fx": "shake", "show": "F + J",
-     "say": "Look at your keyboard. See those tiny bumps on the F and J keys? They're not a manufacturing mistake."},
-    {"draw": "keyboard", "press": ["J"], "cam": ["f", "j"], "labels": {"j": "BUMP"}, "show": "NO LOOKING",
-     "say": "Run your fingers over them. They're there so you can find your place on the keyboard without ever looking down."},
-    {"draw": "keyboard", "press": ["A", "S", "D", "F", "J", "K", "L"], "cam": ["wide", "homerow"], "show": "HOME ROW",
-     "say": "This middle row of letters is called the home row. When you touch type, your fingers rest here between keystrokes."},
-    {"draw": "keyboard", "press": ["F", "J"], "cam": ["f", "j"], "labels": {"f": "LEFT INDEX", "j": "RIGHT INDEX"}, "show": "INDEX FINGERS",
-     "say": "Your left index finger sits on F. Your right index finger sits on J. And every other finger falls right into place next to them."},
-    {"draw": "big_text", "big": "TOUCH\nTYPING", "sub": "NO PEEKING",
-     "say": "That's the whole trick behind touch typing. Your fingers learn where every key is, measured from those two home keys."},
-    {"draw": "monitor", "screen": "THE QUICK BROWN FOX\nJUMPS OVER THE\nLAZY DOG", "cam": ["wide", "screen"], "show": "70+ WPM",
-     "say": "Fast typists can hit well over seventy words per minute this way, without ever glancing at their hands."},
-    {"draw": "keyboard", "press": ["F", "J"], "cam": ["homerow", "wide"], "show": "FIND HOME",
-     "say": "And when you look away at your screen, the bumps let you get back home instantly, just by feel."},
-    {"draw": "big_text", "big": "5", "sub": "NUMBER PADS, PHONES, ATMS",
-     "say": "It's not just F and J. The number five on a number pad usually has a bump too. So does the five on lots of phone keypads and ATMs."},
-    {"draw": "big_text", "big": "1 2 3\n4 [5] 6\n7 8 9", "sub": "THE MIDDLE KEY",
-     "say": "Why five? Because it's right in the middle, so your fingers can reach every other number from there."},
-    {"draw": "keyboard", "press": ["F", "J"], "cam": ["wide"], "show": "LOOK DOWN",
-     "say": "It's a tiny detail on almost every keyboard, and most people never notice it. Until now."},
-    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
-     "say": "Follow for more computer secrets hiding in plain sight."}
-  ]
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "scenes": [
+  {
+   "draw": "keyboard",
+   "press": [
+    "F",
+    "J"
+   ],
+   "cam": [
+    "wide",
+    "f"
+   ],
+   "fx": "shake",
+   "show": "F + J",
+   "say": "See those little bumps on your F and J keys? They're not a mistake."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "J"
+   ],
+   "cam": [
+    "f",
+    "j"
+   ],
+   "labels": {
+    "j": "BUMP"
+   },
+   "show": "NO LOOKING",
+   "say": "Run your fingers over them. They're there so you can find your place on the keyboard without ever looking down."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "A",
+    "S",
+    "D",
+    "F",
+    "J",
+    "K",
+    "L"
+   ],
+   "cam": [
+    "wide",
+    "homerow"
+   ],
+   "show": "HOME ROW",
+   "say": "This middle row of letters is called the home row. When you touch type, your fingers rest here between keystrokes."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "F",
+    "J"
+   ],
+   "cam": [
+    "f",
+    "j"
+   ],
+   "labels": {
+    "f": "LEFT INDEX",
+    "j": "RIGHT INDEX"
+   },
+   "show": "INDEX FINGERS",
+   "say": "Your left index finger sits on F. Your right index finger sits on J. And every other finger falls right into place next to them."
+  },
+  {
+   "draw": "big_text",
+   "big": "TOUCH\nTYPING",
+   "sub": "NO PEEKING",
+   "say": "That's the whole trick behind touch typing. Your fingers learn where every key is, measured from those two home keys."
+  },
+  {
+   "draw": "monitor",
+   "screen": "THE QUICK BROWN FOX\nJUMPS OVER THE\nLAZY DOG",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "70+ WPM",
+   "say": "Fast typists can hit well over seventy words per minute this way, without ever glancing at their hands."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "F",
+    "J"
+   ],
+   "cam": [
+    "homerow",
+    "wide"
+   ],
+   "show": "FIND HOME",
+   "say": "And when you look away at your screen, the bumps let you get back home instantly, just by feel."
+  },
+  {
+   "draw": "big_text",
+   "big": "5",
+   "sub": "NUMBER PADS, PHONES, ATMS",
+   "say": "It's not just F and J. The number five on a number pad usually has a bump too. So does the five on lots of phone keypads and ATMs."
+  },
+  {
+   "draw": "big_text",
+   "big": "1 2 3\n4 [5] 6\n7 8 9",
+   "sub": "THE MIDDLE KEY",
+   "say": "Why five? Because it's right in the middle, so your fingers can reach every other number from there."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "F",
+    "J"
+   ],
+   "cam": [
+    "wide"
+   ],
+   "show": "LOOK DOWN",
+   "say": "It's a tiny detail on almost every keyboard, and most people never notice it. Until now."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ],
+ "hook": "WHY DO F AND J\nHAVE BUMPS?"
 }

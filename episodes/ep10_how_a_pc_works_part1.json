@@ -1,30 +1,133 @@
 {
-  "voice": "am_michael",
-  "brand": "> @EXPLAINED477",
-  "scenes": [
-    {"draw": "pc_tower", "cam": ["wide", "motherboard"], "show": "PART 1", "sub": "HOW A PC WORKS",
-     "say": "Ever wondered what's actually going on inside your PC? This is part one of how a computer works, piece by piece."},
-    {"draw": "pc_tower", "cam": ["wide", "psu"], "labels": {"psu": "POWER"}, "show": "PSU", "sub": "POWER SUPPLY",
-     "say": "Start at the bottom. The power supply takes electricity from your wall and turns it into the low, steady voltages every other part runs on."},
-    {"draw": "motherboard", "cam": ["wide", "power"], "labels": {"power": "24-PIN"}, "show": "MOTHERBOARD",
-     "say": "That power flows into the motherboard. Everything in your PC plugs into this one big board."},
-    {"draw": "motherboard", "cam": ["board", "pcie", "socket"], "show": "THE ROADS", "sub": "COPPER TRACES",
-     "say": "Think of it as a city's road system. Tiny copper paths carry power and data between every single part."},
-    {"draw": "cpu_chip", "cam": ["wide", "die"], "show": "CPU", "sub": "THE BRAIN",
-     "say": "In the middle sits the CPU, the processor. It's the brain. It follows instructions, does math and makes decisions, billions of times every second."},
-    {"draw": "cpu_chip", "chip_label": "8 CORES", "cam": ["die", "core"], "labels": {"core": "CORE 1"}, "show": "CORES",
-     "say": "Modern CPUs have several cores. Each core is like its own mini brain, so your PC can juggle lots of tasks at once."},
-    {"draw": "cooler", "cam": ["wide", "heat"], "fx": "shake", "show": "HEAT!",
-     "say": "All that work makes heat. A lot of it. Without a cooler, a CPU would quickly overheat, slow itself down, and shut off."},
-    {"draw": "cooler", "cam": ["fins", "fan", "paste"], "labels": {"paste": "THERMAL PASTE"}, "show": "COOLER",
-     "say": "So a metal heatsink pulls the heat away, a fan blows it out, and a thin layer of thermal paste fills the tiny gaps in between."},
-    {"draw": "motherboard", "cam": ["ram_slots"], "labels": {"ram_slots": "RAM SLOTS"}, "show": "RAM", "sub": "SHORT-TERM MEMORY",
-     "say": "Right next to the CPU are the RAM slots. RAM is your computer's short term memory."},
-    {"draw": "ram_stick", "cam": ["wide", "chips"], "show": "RAM", "sub": "FAST BUT FORGETFUL",
-     "say": "It holds whatever you're using right now, so the CPU can grab it instantly. But the moment the power is cut, it forgets everything."},
-    {"draw": "big_text", "big": "PART 2", "sub": "STORAGE + GRAPHICS",
-     "say": "So where do your files live when the power's off? And how does a picture actually reach your screen? That's part two."},
-    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR PART 2",
-     "say": "Follow so you don't miss part two, and more computer secrets hiding in plain sight."}
-  ]
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "scenes": [
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide",
+    "motherboard"
+   ],
+   "show": "PART 1",
+   "sub": "HOW A PC WORKS",
+   "say": "This is how your PC actually works, piece by piece. Part one."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide",
+    "psu"
+   ],
+   "labels": {
+    "psu": "POWER"
+   },
+   "show": "PSU",
+   "sub": "POWER SUPPLY",
+   "say": "Start at the bottom. The power supply takes electricity from your wall and turns it into the low, steady voltages every other part runs on."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "wide",
+    "power"
+   ],
+   "labels": {
+    "power": "24-PIN"
+   },
+   "show": "MOTHERBOARD",
+   "say": "That power flows into the motherboard. Everything in your PC plugs into this one big board."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "board",
+    "pcie",
+    "socket"
+   ],
+   "show": "THE ROADS",
+   "sub": "COPPER TRACES",
+   "say": "Think of it as a city's road system. Tiny copper paths carry power and data between every single part."
+  },
+  {
+   "draw": "cpu_chip",
+   "cam": [
+    "wide",
+    "die"
+   ],
+   "show": "CPU",
+   "sub": "THE BRAIN",
+   "say": "In the middle sits the CPU, the processor. It's the brain. It follows instructions, does math and makes decisions, billions of times every second."
+  },
+  {
+   "draw": "cpu_chip",
+   "chip_label": "8 CORES",
+   "cam": [
+    "die",
+    "core"
+   ],
+   "labels": {
+    "core": "CORE 1"
+   },
+   "show": "CORES",
+   "say": "Modern CPUs have several cores. Each core is like its own mini brain, so your PC can juggle lots of tasks at once."
+  },
+  {
+   "draw": "cooler",
+   "cam": [
+    "wide",
+    "heat"
+   ],
+   "fx": "shake",
+   "show": "HEAT!",
+   "say": "All that work makes heat. A lot of it. Without a cooler, a CPU would quickly overheat, slow itself down, and shut off."
+  },
+  {
+   "draw": "cooler",
+   "cam": [
+    "fins",
+    "fan",
+    "paste"
+   ],
+   "labels": {
+    "paste": "THERMAL PASTE"
+   },
+   "show": "COOLER",
+   "say": "So a metal heatsink pulls the heat away, a fan blows it out, and a thin layer of thermal paste fills the tiny gaps in between."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "ram_slots"
+   ],
+   "labels": {
+    "ram_slots": "RAM SLOTS"
+   },
+   "show": "RAM",
+   "sub": "SHORT-TERM MEMORY",
+   "say": "Right next to the CPU are the RAM slots. RAM is your computer's short term memory."
+  },
+  {
+   "draw": "ram_stick",
+   "cam": [
+    "wide",
+    "chips"
+   ],
+   "show": "RAM",
+   "sub": "FAST BUT FORGETFUL",
+   "say": "It holds whatever you're using right now, so the CPU can grab it instantly. But the moment the power is cut, it forgets everything."
+  },
+  {
+   "draw": "big_text",
+   "big": "PART 2",
+   "sub": "STORAGE + GRAPHICS",
+   "say": "So where do your files live when the power's off? And how does a picture actually reach your screen? That's part two."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR PART 2",
+   "say": "Follow so you don't miss part two, and more computer secrets hiding in plain sight."
+  }
+ ],
+ "hook": "HOW YOUR PC\nACTUALLY WORKS"
 }

@@ -1,30 +1,120 @@
 {
-  "voice": "am_michael",
-  "brand": "> @EXPLAINED477",
-  "scenes": [
-    {"draw": "moth_logbook", "cam": ["moth", "wide"], "show": "A REAL BUG", "fx": "shake",
-     "say": "The first computer bug was an actual bug. And you can still go and see it today."},
-    {"draw": "room_computer", "cam": ["wide", "panel"], "show": "1947", "sub": "HARVARD MARK II",
-     "say": "In nineteen forty seven, engineers at Harvard were running a giant computer called the Mark Two. It filled an entire room."},
-    {"draw": "relay", "cam": ["wide", "armature"], "show": "RELAYS", "sub": "CLICK CLICK CLICK",
-     "say": "Instead of tiny chips, it used thousands of relays. Little metal switches that clicked open and closed to do math."},
-    {"draw": "room_computer", "alarm": true, "fx": "shake", "cam": ["lights", "wide"], "show": "ERROR?",
-     "say": "Then one day, the machine started making mistakes, and nobody could figure out why."},
-    {"draw": "relay", "moth": true, "cam": ["wide", "contacts"], "labels": {"contacts": "MOTH!"}, "show": "FOUND IT",
-     "say": "So the team went searching inside. And stuck in one of the relays, they found a moth."},
-    {"draw": "moth_logbook", "cam": ["wide", "time", "moth"], "show": "THE LOGBOOK",
-     "say": "They pulled it out and taped it right into their logbook, next to the time they found it. Relay number seventy, panel F."},
-    {"draw": "moth_logbook", "cam": ["note"], "show": "THE JOKE", "sub": "\"FIRST ACTUAL CASE\"",
-     "say": "Then they wrote a note. First actual case of bug being found. And that word actual is the joke."},
-    {"draw": "big_text", "big": "1878", "sub": "THOMAS EDISON SAID \"BUGS\"",
-     "say": "Engineers were already calling glitches bugs way back in Thomas Edison's time. This was just the first time it was literally true."},
-    {"draw": "big_text", "big": "GRACE\nHOPPER", "sub": "COMPUTER PIONEER",
-     "say": "Computer pioneer Grace Hopper, who worked on the Mark Two, loved telling this story, and it helped make the word famous."},
-    {"draw": "monitor", "screen": "> DEBUGGING...\n> 1 BUG FOUND\n> (NOT A MOTH)", "cam": ["wide", "screen"], "show": "DEBUGGING",
-     "say": "So whenever a programmer says they're debugging, they're using a word made famous by a real moth."},
-    {"draw": "moth_logbook", "cam": ["wide", "moth"], "labels": {"moth": "STILL HERE"}, "show": "SMITHSONIAN",
-     "say": "And that moth is still taped in the logbook today, in the collection of the Smithsonian's National Museum of American History."},
-    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
-     "say": "Follow for more computer secrets hiding in plain sight."}
-  ]
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "scenes": [
+  {
+   "draw": "moth_logbook",
+   "cam": [
+    "moth",
+    "wide"
+   ],
+   "show": "A REAL BUG",
+   "fx": "shake",
+   "say": "The first computer bug was a real bug. And you can still go see it today."
+  },
+  {
+   "draw": "room_computer",
+   "cam": [
+    "wide",
+    "panel"
+   ],
+   "show": "1947",
+   "sub": "HARVARD MARK II",
+   "say": "In nineteen forty seven, engineers at Harvard were running a giant computer called the Mark Two. It filled an entire room."
+  },
+  {
+   "draw": "relay",
+   "cam": [
+    "wide",
+    "armature"
+   ],
+   "show": "RELAYS",
+   "sub": "CLICK CLICK CLICK",
+   "say": "Instead of tiny chips, it used thousands of relays. Little metal switches that clicked open and closed to do math."
+  },
+  {
+   "draw": "room_computer",
+   "alarm": true,
+   "fx": "shake",
+   "cam": [
+    "lights",
+    "wide"
+   ],
+   "show": "ERROR?",
+   "say": "Then one day, the machine started making mistakes, and nobody could figure out why."
+  },
+  {
+   "draw": "relay",
+   "moth": true,
+   "cam": [
+    "wide",
+    "contacts"
+   ],
+   "labels": {
+    "contacts": "MOTH!"
+   },
+   "show": "FOUND IT",
+   "say": "So the team went searching inside. And stuck in one of the relays, they found a moth."
+  },
+  {
+   "draw": "moth_logbook",
+   "cam": [
+    "wide",
+    "time",
+    "moth"
+   ],
+   "show": "THE LOGBOOK",
+   "say": "They pulled it out and taped it right into their logbook, next to the time they found it. Relay number seventy, panel F."
+  },
+  {
+   "draw": "moth_logbook",
+   "cam": [
+    "note"
+   ],
+   "show": "THE JOKE",
+   "sub": "\"FIRST ACTUAL CASE\"",
+   "say": "Then they wrote a note. First actual case of bug being found. And that word actual is the joke."
+  },
+  {
+   "draw": "big_text",
+   "big": "1878",
+   "sub": "THOMAS EDISON SAID \"BUGS\"",
+   "say": "Engineers were already calling glitches bugs way back in Thomas Edison's time. This was just the first time it was literally true."
+  },
+  {
+   "draw": "big_text",
+   "big": "GRACE\nHOPPER",
+   "sub": "COMPUTER PIONEER",
+   "say": "Computer pioneer Grace Hopper, who worked on the Mark Two, loved telling this story, and it helped make the word famous."
+  },
+  {
+   "draw": "monitor",
+   "screen": "> DEBUGGING...\n> 1 BUG FOUND\n> (NOT A MOTH)",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "DEBUGGING",
+   "say": "So whenever a programmer says they're debugging, they're using a word made famous by a real moth."
+  },
+  {
+   "draw": "moth_logbook",
+   "cam": [
+    "wide",
+    "moth"
+   ],
+   "labels": {
+    "moth": "STILL HERE"
+   },
+   "show": "SMITHSONIAN",
+   "say": "And that moth is still taped in the logbook today, in the collection of the Smithsonian's National Museum of American History."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ],
+ "hook": "THE FIRST COMPUTER BUG\nWAS A REAL BUG"
 }

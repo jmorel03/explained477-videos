@@ -133,28 +133,51 @@ def glitch(im, amt):
         a[y:y + hh] = np.roll(a[y:y + hh], rng.randrange(-120, 120), axis=1)
     return Image.fromarray(a)
 
+# ---------- hook: big text on screen from the very first frame ----------
+HOOK = [l for l in spec.get("hook", "").upper().split("\n") if l.strip()]
+HOOK_END = max(3.0, scenes[0]["dur"] + GAP) if HOOK else 0
+HOOK_SHIFT = 190
+f_hook = ImageFont.truetype(SANS, 118)
+
+def draw_hook(d, t):
+    size = 118
+    while max(d.textlength(l, font=ImageFont.truetype(SANS, size)) for l in HOOK) > W - 150: size -= 4
+    fnt = ImageFont.truetype(SANS, size); lh = size * 1.12
+    y0 = 120; box_h = lh * len(HOOK) + 50
+    d.rectangle([50, y0, W - 50, y0 + box_h], fill=(0, 0, 0), outline=YEL, width=6)
+    pulse = 1 + 0.03 * math.exp(-((t % beat)) * 6)
+    for i, line in enumerate(HOOK):
+        f2 = ImageFont.truetype(SANS, int(size * pulse)) if i == len(HOOK) - 1 else fnt
+        w = d.textlength(line, font=f2)
+        d.text(((W - w) / 2, y0 + 25 + i * lh - (f2.size - size) / 2), line, font=f2,
+               fill=YEL if i == len(HOOK) - 1 else WHITE, stroke_width=8, stroke_fill=(0, 0, 0))
+
 def frame(t):
     sc_i = max(i for i, s in enumerate(scenes) if t >= s["start"] or i == 0)
     sc = scenes[sc_i]; lt = t - sc["start"]
+    hooking = HOOK and t < HOOK_END
     beat_pulse = math.exp(-((t % beat)) * 6)
     bg = ImageChops.add(grid_layer(t), binary_layer(t))
     im = ImageChops.add(base, bg)
     # illustration with camera moves
     cx, cy, z, shot, arrived = camera(sc, lt)
-    z *= (0.55 + 0.45 * ease_back(lt / 0.4)) * (1 + 0.012 * beat_pulse)
+    if sc_i == 0: z *= 1.12 + 0.05 * min(1, lt / 2.5)   # open big, no pop-in on the first frame
+    else: z *= (0.55 + 0.45 * ease_back(lt / 0.4)) * (1 + 0.012 * beat_pulse)
     cx += 6 * math.sin(t * 1.3) / z; cy += 6 * math.cos(t * 1.1) / z
     layer = Image.new("RGBA", (WS, WS), (0, 0, 0, 0))
     P = Pen(layer, cx, cy, z, WS / 2, WS / 2 + 10 * math.sin(t * 2.0))
-    DEVICES[sc["draw"]](P, lt, sc)
+    DEVICES[sc["draw"]](P, lt + (3.0 if sc_i == 0 else 0), sc)   # first scene starts fully drawn
     if shot != "wide" and shot in sc["parts"] and arrived > 0.95:
         x0, y0, x1, y1 = sc["parts"][shot]; pad = 14 + 6 * beat_pulse
         P.dashed_rect(x0 - pad, y0 - pad, x1 + pad, y1 + pad, w=5 / z * 1.6)
         lab = sc.get("labels", {}).get(shot)
         if lab:
             P.text((x0 + x1) / 2, y0 - pad - 34 / z, lab, 52 / z, fill=YEL)
-    im.paste(layer, (WX, WY), layer)
+    im.paste(layer, (WX, WY + (HOOK_SHIFT if hooking else 0)), layer)
     d = ImageDraw.Draw(im)
-    if sc["draw"] != "big_text":
+    if hooking:
+        draw_hook(d, t)
+    elif sc["draw"] != "big_text":
         hp = ease_back((lt - 0.15) / 0.3); fh = ImageFont.truetype(MONO, max(8, int(84 * (0.6 + 0.4 * hp))))
         if lt > 0.15: centered(d, 1180, sc["show"], fh, GREEN)
         if sc.get("sub") and lt > 0.35:
@@ -194,7 +217,7 @@ def frame(t):
     d.rectangle([36, H - 56, 36 + (W - 72) * t / total, H - 40], fill=GREEN)
     # glitch on scene change + shake fx
     if lt < 0.18 and sc_i > 0: im = glitch(im, 1 - lt / 0.18)
-    if sc.get("fx") == "shake" and lt < 0.8:
+    if sc.get("fx") == "shake" and lt < 0.8 and sc_i > 0:
         amp = 22 * (1 - lt / 0.8)
         im = ImageChops.offset(im, int(amp * math.sin(lt * 70)), int(amp * math.cos(lt * 55)))
         im = glitch(im, 0.5 * (1 - lt / 0.8))
