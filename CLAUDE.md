@@ -1,6 +1,6 @@
 # explained477-videos
 
-Tools and scripts for the TikTok account **@explained477**: 60–90 second AI-narrated videos explaining computer facts, posted twice a day (12 PM and 7 PM US Eastern) through Buffer.
+Tools and scripts for the TikTok account **@explained477**: 60–90 second AI-narrated videos explaining computer facts, posted four times a day (8 AM, 12 PM, 4 PM and 7 PM US Eastern) through Buffer.
 
 ## Layout
 
@@ -25,7 +25,7 @@ Never commit `.mp4` files to `main`. They go on temporary `queue-NNN` branches (
 
 - `draw`: a key of `DEVICES` in `tools/devices.py`. `big_text` (with `big` and optional `sub`) shows large text with no drawing.
 - `cam`: shots in order, each `wide` or a part name the drawing returns. The scene's time is split evenly across them.
-- Device-specific keys: `screen` (monitor, retro_pc), `disk_label`, `hdd_label`, `chip_label`, `label`, `watts`, `mode` (dram_cell: refresh, leak, off), `moth` (relay), `alarm` (room_computer), `msg` and `title` (error_window), `from` and `to` (storage_bar).
+- Device-specific keys: `screen` (monitor, retro_pc), `disk_label`, `hdd_label`, `chip_label`, `label`, `watts`, `mode` (dram_cell: refresh, leak, off), `moth` (relay), `alarm` (room_computer), `msg` and `title` (error_window), `from` and `to` (storage_bar), `press` (keyboard: list of key labels that light up in order; every key, plus `homerow` and `combo`, is a camera part).
 - Write numbers and years as words in `say` ("nineteen eighty three") so the voice reads them well.
 - Aim for 11–13 scenes and about 200–230 words. The video must come out between 60 and 90 seconds; `make_video.py` prints the length.
 - Change drawing or camera every scene. Use `fx: shake` on one or two dramatic lines.
@@ -35,10 +35,10 @@ Never commit `.mp4` files to `main`. They go on temporary `queue-NNN` branches (
 ## Daily run
 
 1. `bash tools/setup.sh`
-2. Read `TOPICS.md`. Pick 2 topics not made yet. Check every fact with a web search; drop or reword anything you can't confirm.
+2. Read `TOPICS.md`. Pick 4 topics not made yet (add fresh computer-fact ideas to the backlog when it runs low). Check every fact with a web search; drop or reword anything you can't confirm.
 3. Write `episodes/epNN_slug.json` for each, with the next episode numbers.
-4. Render both. Grab a few frames with ffmpeg and look at them: fix overlapping text, cropped labels, or blank shots, then re-render.
-5. Commit only the episode JSONs, any new drawings and the `TOPICS.md` update to `main`, and push.
-6. Upload the two MP4s on a new orphan branch `queue-NNN` (next number after the existing ones), push it, and check that each `https://raw.githubusercontent.com/jmorel03/explained477-videos/queue-NNN/FILE.mp4` returns 200.
-7. In Buffer (organization "My organization", TikTok channel "explained477"), find the latest scheduled post. Schedule the two videos in the next free 12:00 and 19:00 America/New_York slots after it, with `mode: customScheduled`, `schedulingType: automatic` and `metadata.tiktok.isAiGenerated: false` (the user chose not to use TikTok's AI label). Caption: one punchy line, one emoji, then 5 hashtags ending with `#learnontiktok`. The free plan holds at most 10 scheduled posts; if the queue is full, skip scheduling and say so.
+4. Render all four (two at a time in parallel is fine). Grab a few frames with ffmpeg and look at them: fix overlapping text, cropped labels, or blank shots, then re-render.
+5. Commit only the episode JSONs, any new drawings and the `TOPICS.md` update to `main`, and push. Do this before step 6 so the working tree is clean: never run `git checkout -f` with uncommitted changes, it silently throws them away.
+6. Upload the four MP4s (`git add -f`, since `.gitignore` excludes `*.mp4`) on a new orphan branch `queue-NNN` (next number after the existing ones), push it, and check that each `https://raw.githubusercontent.com/jmorel03/explained477-videos/queue-NNN/FILE.mp4` returns 200. A fresh branch can take a minute or two to show up there; retry before giving up.
+7. In Buffer (organization "My organization", TikTok channel "explained477"), find the latest scheduled post. Schedule the four videos in the next free 08:00, 12:00, 16:00 and 19:00 America/New_York slots after it, one video per slot, with `mode: customScheduled`, `schedulingType: automatic` and `metadata.tiktok.isAiGenerated: false` (the user chose not to use TikTok's AI label). Caption: one punchy line, one emoji, then 5 hashtags ending with `#learnontiktok`. The free plan holds at most 10 scheduled posts; if it would go over, schedule as many as fit, leave the rest on their queue branch, and say which ones still need a slot.
 8. Clean up every `queue-NNN` branch whose videos all show as sent in Buffer (or whose posts no longer exist). Never touch a branch whose posts are still scheduled. Claude sessions cannot delete GitHub branches (a delete push is dropped and the refs API is blocked), so empty the branch instead: `git checkout --orphan tmp-empty && git rm -rq --cached . ; git commit --allow-empty -m "Batch posted; videos removed" && git push -f origin tmp-empty:queue-NNN`, then confirm the raw video URL returns 404. Emptied branches can be deleted by hand on github.com later.

@@ -472,10 +472,11 @@ def keyboard(P, t, sc):
             off = 6 if down else 0
             P.rect(x, y + off, x + w, y + 62 + off, fill=YEL if down else FILL2, outline=YEL if idx >= 0 else (50, 130, 85), w=3, r=8)
             if lab: P.text(x + w / 2, y + 31 + off, lab, 22 if len(lab) > 2 else 26, fill=DARK if down else GREEN)
+            if key in ("f", "j"): P.line([(x + w / 2 - 10, y + 52 + off), (x + w / 2 + 10, y + 52 + off)], fill=DARK if down else WHITE, w=5)
             if key and key not in parts: parts[key] = (x - 10, y - 10, x + w + 10, y + 72)
             x += w + 8
-    out = {"keyboard": (40, 250, 960, 750)}
-    for k in ("ctrl", "alt", "del"): out[k] = parts[k]
+    out = dict(parts); out["keyboard"] = (40, 250, 960, 750)
+    out["homerow"] = (parts["a"][0], parts["a"][1], parts["l"][2], parts["l"][3])
     c, d = parts["ctrl"], parts["del"]
     out["combo"] = (c[0], d[1], d[2], c[3])
     return out

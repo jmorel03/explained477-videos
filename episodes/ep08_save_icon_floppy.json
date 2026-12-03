@@ -1,0 +1,28 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "scenes": [
+    {"draw": "floppy_35", "disk_label": "SAVE", "cam": ["wide", "label"], "fx": "shake", "show": "THE SAVE ICON",
+     "say": "Millions of people click this icon every single day. But a lot of them have never seen the real thing."},
+    {"draw": "floppy_35", "disk_label": "1.44 MB", "cam": ["shutter", "wide"], "show": "FLOPPY DISK",
+     "say": "It's a floppy disk. A three and a half inch one. For years, it was how everybody saved their work and carried files around."},
+    {"draw": "big_text", "big": "1.44 MB", "sub": "PER DISK",
+     "say": "A standard one held just one point four four megabytes. That's not even enough for a single photo from a modern phone."},
+    {"draw": "retro_pc", "screen": "SAVING TO A:...\n\nDONE.", "cam": ["wide", "driveA"], "labels": {"driveA": "SAVE HERE"}, "show": "SAVE = DISK",
+     "say": "Back then, saving literally meant writing your work onto that disk. So programs used a little floppy as the save button. It just made sense."},
+    {"draw": "monitor", "screen": "[DISK]    SAVE\n[FOLDER]  OPEN\n[PRINTER] PRINT", "cam": ["wide", "screen"], "show": "SKEUOMORPH",
+     "say": "Designers call this a skeuomorph. An icon that copies a real object people already know. It's the same reason the open icon is a folder."},
+    {"draw": "retro_pc", "screen": "NO FLOPPY\nDRIVE?!", "cam": ["driveA", "wide"], "fx": "shake", "show": "1998", "sub": "IMAC: NO FLOPPY DRIVE",
+     "say": "Then in nineteen ninety eight, Apple's iMac shipped without a floppy drive at all, and the rest of the industry slowly followed."},
+    {"draw": "usb_stick", "label": "8GB", "cam": ["wide", "connector"], "show": "2011", "sub": "SONY STOPS MAKING THEM",
+     "say": "USB drives and the internet took over. And in twenty eleven, Sony, one of the last big makers, stopped producing floppy disks."},
+    {"draw": "big_text", "big": "2024", "sub": "JAPAN FINALLY DROPS FLOPPIES",
+     "say": "Believe it or not, Japan's government was still requiring floppy disks for some official paperwork until twenty twenty four."},
+    {"draw": "floppy_35", "disk_label": "SAVE", "cam": ["label", "wide"], "show": "IT MEANS SAVE",
+     "say": "But the icon never died. Because by now, it doesn't mean floppy disk anymore. It just means save."},
+    {"draw": "monitor", "screen": "FILE SAVED.", "cam": ["wide", "screen"], "show": "COMPUTER HISTORY",
+     "say": "So the next time you hit save, you're clicking a tiny piece of computer history."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}
