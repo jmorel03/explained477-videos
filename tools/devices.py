@@ -451,5 +451,34 @@ def power_button(P, t, sc):
     if press: P.text(500, 880, "CLICK", 48, fill=YEL)
     return {"button": (200, 200, 800, 800), "icon": (360, 330, 640, 640)}
 
+def keyboard(P, t, sc):
+    rows = [
+        [("Esc", 70)] + [("F%d" % i, 58) for i in range(1, 11)] + [("Del", 80)],
+        [("`", 58)] + [(str(i % 10), 58) for i in range(1, 11)] + [("Bksp", 110)],
+        [("Tab", 90)] + [(c, 58) for c in "QWERTYUIOP"] + [("\\", 90)],
+        [("Caps", 105)] + [(c, 58) for c in "ASDFGHJKL"] + [("Enter", 130)],
+        [("Shift", 135)] + [(c, 58) for c in "ZXCVBNM"] + [("Shift", 165)],
+        [("Ctrl", 100), ("Win", 70), ("Alt", 90), ("", 330), ("Alt", 90), ("Ctrl", 100)],
+    ]
+    press = [k.lower() for k in sc.get("press", [])]
+    P.rect(40, 250, 960, 750, fill=FILL, outline=METAL, w=6, r=24)
+    parts = {}
+    for ri, row in enumerate(rows):
+        total = sum(w for _, w in row) + 8 * (len(row) - 1)
+        x = 500 - total / 2; y = 285 + ri * 74
+        for lab, w in row:
+            key = lab.lower(); idx = press.index(key) if key in press and key not in parts else -1
+            down = idx >= 0 and t > 0.4 + idx * 0.35
+            off = 6 if down else 0
+            P.rect(x, y + off, x + w, y + 62 + off, fill=YEL if down else FILL2, outline=YEL if idx >= 0 else (50, 130, 85), w=3, r=8)
+            if lab: P.text(x + w / 2, y + 31 + off, lab, 22 if len(lab) > 2 else 26, fill=DARK if down else GREEN)
+            if key and key not in parts: parts[key] = (x - 10, y - 10, x + w + 10, y + 72)
+            x += w + 8
+    out = {"keyboard": (40, 250, 960, 750)}
+    for k in ("ctrl", "alt", "del"): out[k] = parts[k]
+    c, d = parts["ctrl"], parts["del"]
+    out["combo"] = (c[0], d[1], d[2], c[3])
+    return out
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
-                                    usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, error_window, drive_letters, big_text]}
+                                    usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text]}

@@ -1,0 +1,28 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "scenes": [
+    {"draw": "keyboard", "press": ["Ctrl", "Alt", "Del"], "cam": ["wide", "combo"], "fx": "shake", "show": "CTRL+ALT+DEL",
+     "say": "Control, Alt, Delete. Probably the most famous key combo of all time. But it was never meant for you."},
+    {"draw": "retro_pc", "screen": "IBM PC\nDEV BUILD\nLOADING...", "cam": ["wide", "screen"], "show": "1981", "sub": "THE FIRST IBM PC",
+     "say": "In nineteen eighty one, a small team at IBM was building the very first IBM PC."},
+    {"draw": "retro_pc", "screen": "SYSTEM HUNG\n\nPOWER OFF.\nPOWER ON.\nWAIT...", "cam": ["screen", "driveA"], "show": "FROZEN AGAIN", "fx": "shake",
+     "say": "Every time their test code froze, they had to switch the whole machine off, turn it back on, and wait for it to start up. Over and over again."},
+    {"draw": "big_text", "big": "DAVID\nBRADLEY", "sub": "IBM ENGINEER",
+     "say": "So an engineer named David Bradley wrote a shortcut that restarted the computer instantly, without touching the power switch."},
+    {"draw": "keyboard", "press": ["Ctrl", "Alt", "Del"], "cam": ["ctrl", "alt", "del"], "labels": {"del": "FAR AWAY"}, "show": "ON PURPOSE",
+     "say": "He chose control, alt, and delete on purpose. On that keyboard they were spread far apart, so nobody could press all three by accident."},
+    {"draw": "monitor", "screen": "TIP:\nCTRL+ALT+DEL\n= INSTANT RESTART", "cam": ["wide", "screen"], "show": "SECRET TRICK",
+     "say": "It was meant to be a hidden trick for developers. But word got out, and it became everyone's panic button."},
+    {"draw": "error_window", "title": "PROGRAM NOT RESPONDING", "msg": "End task?", "cam": ["wide"], "show": "TASK MANAGER",
+     "say": "Years later, Windows gave it a new job. Opening a security screen where you could get to the task manager and close frozen programs."},
+    {"draw": "monitor", "screen": "PRESS\nCTRL + ALT + DELETE\nTO LOG ON", "cam": ["wide", "screen"], "show": "SECURITY", "sub": "ONLY WINDOWS CAN SEE IT",
+     "say": "And here's the clever part. Normal apps can't intercept control alt delete. Only Windows sees it. So asking you to press it before logging in protected you from fake login screens."},
+    {"draw": "big_text", "big": "\"A MISTAKE\"", "sub": "BILL GATES, LATER",
+     "say": "Bill Gates later admitted it was a mistake. He said it should have just been a single button."},
+    {"draw": "big_text", "big": "\"BILL MADE\nIT FAMOUS\"", "sub": "DAVID BRADLEY",
+     "say": "And David Bradley's famous comeback? I may have invented it, but I think Bill made it famous."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}

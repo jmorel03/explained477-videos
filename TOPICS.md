@@ -10,11 +10,11 @@
 | 04 | Why a 1 TB drive shows 931 GB | episodes/ep04_missing_storage.json |
 | 05 | Why RAM forgets everything without power (DRAM refresh) | episodes/ep05_why_ram_forgets.json |
 | 06 | What your PC does after you press power (PSU, POST, boot loader) | episodes/ep06_power_button.json |
+| 07 | Why Ctrl+Alt+Delete exists (David Bradley, IBM) | episodes/ep07_ctrl_alt_delete.json |
 
 ## Ideas (check facts before using)
 
 - Why the save icon is a floppy disk
-- Why Ctrl+Alt+Delete exists (David Bradley, IBM)
 - The first computer mouse was made of wood (Douglas Engelbart)
 - Why keyboards have bumps on F and J
 - What really happens when you delete a file
