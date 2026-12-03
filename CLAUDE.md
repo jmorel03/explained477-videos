@@ -25,7 +25,7 @@ Never commit `.mp4` files to `main`. They go on temporary `queue-NNN` branches (
 
 - `draw`: a key of `DEVICES` in `tools/devices.py`. `big_text` (with `big` and optional `sub`) shows large text with no drawing.
 - `cam`: shots in order, each `wide` or a part name the drawing returns. The scene's time is split evenly across them.
-- Device-specific keys: `screen` (monitor, retro_pc), `disk_label`, `hdd_label`, `chip_label`, `label`, `watts`, `mode` (dram_cell: refresh, leak, off), `moth` (relay), `alarm` (room_computer), `msg` and `title` (error_window), `from` and `to` (storage_bar), `open` (gpu: bare board with cores), `hl` (flow: boxes to light up, in order storage, ram, cpu, gpu, screen), `press` (keyboard: list of key labels that light up in order; every key, plus `homerow` and `combo`, is a camera part).
+- Device-specific keys: `screen` (monitor, retro_pc), `disk_label`, `hdd_label`, `chip_label`, `label`, `watts`, `mode` (dram_cell: refresh, leak, off), `moth` (relay), `alarm` (room_computer), `msg` and `title` (error_window), `from`, `to` and `caption` (storage_bar), `open` (gpu: bare board with cores), `hl` (flow: boxes to light up, in order storage, ram, cpu, gpu, screen), `press` (keyboard: list of key labels that light up in order; every key, plus `homerow` and `combo`, is a camera part).
 - Write numbers and years as words in `say` ("nineteen eighty three") so the voice reads them well.
 - Aim for 11–13 scenes and about 200–230 words. The video must come out between 60 and 90 seconds; `make_video.py` prints the length.
 - Change drawing or camera every scene. Use `fx: shake` on one or two dramatic lines.

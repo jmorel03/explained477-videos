@@ -1,0 +1,32 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "scenes": [
+    {"draw": "monitor", "screen": "LOADING...\nLOADING...\nSTILL LOADING...", "cam": ["wide", "screen"], "show": "SLOW PC?",
+     "say": "Your PC is slow, and it's probably not for the reason you think. Here are six real causes, and the fixes that actually work."},
+    {"draw": "power_button", "cam": ["wide", "icon"], "show": "#1 SHUT DOWN", "sub": "IS NOT A FULL RESET",
+     "say": "Number one. Shutting down doesn't fully reset Windows. Fast Startup saves the core of the system to disk, so it can boot faster next time."},
+    {"draw": "monitor", "screen": "> RESTART\n\nFULL FRESH BOOT", "cam": ["screen"], "show": "USE RESTART", "fx": "shake",
+     "say": "A restart does a full fresh boot. So when your PC feels sluggish, hit restart, not shut down."},
+    {"draw": "monitor", "screen": "TASK MANAGER\n> STARTUP APPS\n  HIGH IMPACT", "cam": ["wide", "screen"], "show": "#2 STARTUP APPS",
+     "say": "Number two. Lots of apps launch themselves every time you turn on your PC. Open Task Manager, go to startup apps, and disable what you don't need."},
+    {"draw": "ram_stick", "cam": ["wide", "chips"], "show": "#3 RAM", "sub": "CHECK BEFORE YOU BUY",
+     "say": "Number three. Check your memory in Task Manager. If it's constantly above about eighty percent, more RAM will help."},
+    {"draw": "ram_stick", "ram_label": "UNUSED RAM", "cam": ["contacts", "wide"], "show": "MYTH", "sub": "MORE RAM = FASTER",
+     "say": "But if it's not, adding more won't make your PC any faster. It'll just sit there empty."},
+    {"draw": "storage_bar", "caption": "Free space", "from": 120, "to": 3, "cam": ["wide", "number"], "show": "#4 FULL DRIVE",
+     "say": "Number four. A nearly full drive. Windows needs free space to work, update and cache files. Clear out the big stuff you don't use."},
+    {"draw": "hdd", "hdd_label": "HDD", "cam": ["wide", "head"], "show": "#5 OLD HARD DRIVE",
+     "say": "Number five. If your PC still runs on a spinning hard drive, that's probably your biggest bottleneck."},
+    {"draw": "ssd", "label": "SSD", "cam": ["wide", "label"], "show": "UPGRADE", "sub": "BIGGEST SPEED BOOST",
+     "say": "Switching to an SSD is one of the biggest upgrades you can make. It can feel like a brand new computer."},
+    {"draw": "cooler", "cam": ["fins", "heat"], "fx": "shake", "show": "#6 HEAT + DUST",
+     "say": "Number six. Dust. It clogs your fans, the CPU runs too hot, and it slows itself down on purpose to stay safe."},
+    {"draw": "cpu_chip", "chip_label": "THROTTLED", "cam": ["wide", "die"], "show": "THERMAL THROTTLING",
+     "say": "That's called thermal throttling. Clean your vents and fans with compressed air, and your speed can come right back."},
+    {"draw": "big_text", "big": "SAVE THIS", "sub": "FOR NEXT TIME IT LAGS",
+     "say": "Save this for the next time your PC starts lagging."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}

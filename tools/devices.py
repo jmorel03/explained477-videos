@@ -388,7 +388,7 @@ def storage_bar(P, t, sc):
     P.rect(140, 320, 260, 420, fill=FILL2, outline=GREEN, w=4, r=10)
     P.rect(160, 385, 240, 400, fill=GREEN, outline=None)
     P.text(290, 345, sc.get("drive", "Local Disk (C:)"), 40, fill=WHITE, anchor="lm")
-    P.text(290, 400, "Total size", 30, fill=METAL, anchor="lm")
+    P.text(290, 400, sc.get("caption", "Total size"), 30, fill=METAL, anchor="lm")
     a, b = sc.get("from", 1000), sc.get("to", 931)
     v = a + (b - a) * min(1, max(0, (t - 0.4) / 1.6))
     P.text(500, 540, f"{v:.0f} GB", 120, fill=YEL if v < a - 1 else GREEN)
