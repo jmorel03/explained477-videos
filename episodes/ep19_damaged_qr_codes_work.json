@@ -1,0 +1,105 @@
+{
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY DAMAGED QR\nCODES STILL WORK",
+ "scenes": [
+  {
+   "draw": "qr_code",
+   "damage": 0.2,
+   "scan": true,
+   "ok": true,
+   "cam": [
+    "code",
+    "damage"
+   ],
+   "show": "STILL SCANS",
+   "say": "Ever scanned a QR code that was scratched or half covered, and it still worked? That's on purpose."
+  },
+  {
+   "draw": "big_text",
+   "big": "1994",
+   "sub": "DENSO WAVE, JAPAN",
+   "say": "QR codes were invented in nineteen ninety four by a Japanese company called Denso Wave, to track car parts in factories."
+  },
+  {
+   "draw": "qr_code",
+   "cam": [
+    "code",
+    "finder"
+   ],
+   "labels": {
+    "finder": "FINDER"
+   },
+   "show": "THE 3 SQUARES",
+   "say": "See these three big squares in the corners? They tell your camera where the code is, and which way up it is."
+  },
+  {
+   "draw": "qr_code",
+   "scan": true,
+   "cam": [
+    "code"
+   ],
+   "show": "BACKUP DATA",
+   "say": "But here's the clever part. A QR code doesn't just store your link. It stores extra backup data too."
+  },
+  {
+   "draw": "qr_code",
+   "damage": 0.25,
+   "scan": true,
+   "ok": true,
+   "cam": [
+    "damage",
+    "code"
+   ],
+   "labels": {
+    "damage": "MISSING"
+   },
+   "show": "ERROR CORRECTION",
+   "fx": "shake",
+   "say": "That backup uses math called Reed Solomon error correction. Even if part of the code is missing, your phone can rebuild what was lost."
+  },
+  {
+   "draw": "big_text",
+   "big": "30%",
+   "sub": "CAN BE DAMAGED",
+   "say": "At the highest setting, up to thirty percent of a QR code can be damaged, and it still scans."
+  },
+  {
+   "draw": "qr_code",
+   "cam": [
+    "code"
+   ],
+   "show": "4 LEVELS",
+   "sub": "7%  15%  25%  30%",
+   "say": "There are four levels, from about seven percent up to thirty. More protection means less room for data."
+  },
+  {
+   "draw": "qr_code",
+   "damage": 0.1,
+   "ok": true,
+   "cam": [
+    "code"
+   ],
+   "show": "LOGO IN THE MIDDLE",
+   "say": "That's why brands can put a logo right in the middle of a QR code, and it still works."
+  },
+  {
+   "draw": "big_text",
+   "big": "SAME MATH",
+   "sub": "CDs, DVDs, SPACE PROBES",
+   "say": "The same kind of math kept scratched CDs playing, and helps space probes send data back to Earth."
+  },
+  {
+   "draw": "big_text",
+   "big": "SEND THIS",
+   "sub": "TO A FRIEND",
+   "say": "Send this to someone who still screenshots QR codes instead of scanning them."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "hook": "THE CHECKBOX\nISN'T THE TEST",
+ "scenes": [
+  {
+   "draw": "captcha",
+   "checked": true,
+   "cam": [
+    "widget",
+    "box"
+   ],
+   "show": "I'M NOT A ROBOT",
+   "say": "When you click I'm not a robot, the click itself isn't actually the test."
+  },
+  {
+   "draw": "captcha",
+   "trail": false,
+   "cam": [
+    "box",
+    "widget"
+   ],
+   "show": "SO HOW?",
+   "say": "So how can one little checkbox tell if you're a human?"
+  },
+  {
+   "draw": "captcha",
+   "cam": [
+    "cursor",
+    "widget"
+   ],
+   "show": "YOUR MOUSE",
+   "sub": "HUMANS WOBBLE",
+   "say": "It watches how your mouse moves on the way to the box. Humans wobble, speed up and slow down. Simple bots often move in perfectly straight lines."
+  },
+  {
+   "draw": "browser",
+   "incognito": false,
+   "url": "cookies + history",
+   "cam": [
+    "window",
+    "url"
+   ],
+   "show": "YOUR BROWSER",
+   "sub": "COOKIES, IP, DEVICE",
+   "say": "It also checks clues from your browser, like your cookies, your IP address, and your device."
+  },
+  {
+   "draw": "big_text",
+   "big": "0.0 - 1.0",
+   "sub": "HOW HUMAN YOU SEEM",
+   "say": "All of that gets turned into a score of how likely you are to be human."
+  },
+  {
+   "draw": "captcha",
+   "checked": true,
+   "cam": [
+    "box"
+   ],
+   "show": "PASSED",
+   "say": "High score? You just get a green check mark, and you're in."
+  },
+  {
+   "draw": "big_text",
+   "big": "TRAFFIC LIGHTS",
+   "sub": "SELECT ALL SQUARES WITH",
+   "fx": "shake",
+   "say": "Not so sure about you? That's when you get the puzzle. Select all the squares with traffic lights."
+  },
+  {
+   "draw": "browser",
+   "url": "vpn connected",
+   "cam": [
+    "window",
+    "icon"
+   ],
+   "show": "MORE PUZZLES?",
+   "say": "That's why you might see more puzzles when you're on a VPN, or browsing in incognito mode."
+  },
+  {
+   "draw": "big_text",
+   "big": "2014",
+   "sub": "THE CHECKBOX ARRIVED",
+   "say": "Google introduced this checkbox in twenty fourteen. Before that, everyone had to type out squiggly, warped letters."
+  },
+  {
+   "draw": "big_text",
+   "big": "BONUS FACT",
+   "sub": "YOU HELPED DIGITIZE BOOKS",
+   "say": "And here's the wild part. Many of those old word puzzles used real words from scanned books and newspapers. Every time you typed one, you were helping a computer read them."
+  },
+  {
+   "draw": "big_text",
+   "big": "SEND THIS",
+   "sub": "TO A FRIEND",
+   "say": "Send this to someone who has failed the traffic light puzzle three times in a row."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

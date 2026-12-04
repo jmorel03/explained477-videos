@@ -643,6 +643,154 @@ def netpath(P, t, sc):
     out["all"] = (150, 100, 850, 950)
     return out
 
+def _lvl_col(v): return RED if v < 20 else (YEL if v < 80 else GREEN)
+
+def battery(P, t, sc):
+    a, b = sc.get("from", 100), sc.get("to", 100)
+    v = a + (b - a) * min(1, max(0, (t - 0.3) / 1.8))
+    P.rect(130, 330, 820, 670, fill=FILL, outline=METAL, w=10, r=40)
+    P.rect(820, 430, 880, 570, fill=METAL, outline=None, r=10)
+    P.rect(160, 360, 160 + 630 * v / 100, 640, fill=_lvl_col(v), outline=None, r=26)
+    P.text(475, 500, f"{v:.0f}%", 130, fill=WHITE if v > 35 else _lvl_col(v))
+    if sc.get("charging"):
+        P.poly([(520, 180), (440, 300), (500, 300), (470, 400), (560, 260), (500, 260)], fill=YEL, outline=None)
+    if sc.get("heat"):
+        for k in range(5):
+            f = (t * 0.7 + k * 0.2) % 1; y = 820 + 60 - f * 140; a2 = 1 - f
+            P.line([(220 + k * 130 + 14 * math.sin(y / 14 + j), y - j * 14) for j in range(5)], fill=(int(255 * a2), int(110 * a2), int(60 * a2)), w=6)
+    lab = sc.get("label")
+    if lab: P.text(475, 250, lab, 50, fill=YEL)
+    return {"level": (150, 350, 800, 650), "cell": (120, 320, 890, 680), "heat": (180, 680, 820, 900)}
+
+def phone(P, t, sc):
+    P.rect(290, 60, 710, 940, fill=FILL, outline=METAL, w=8, r=50)
+    P.rect(315, 130, 685, 860, fill=DARK, outline=(60, 110, 90), w=3, r=20)
+    P.rect(450, 85, 550, 105, fill=(30, 40, 40), outline=None, r=10)
+    v = sc.get("level", 80)
+    P.rect(560, 150, 640, 185, fill=None, outline=WHITE, w=3, r=6); P.rect(640, 160, 648, 175, fill=WHITE, outline=None)
+    P.rect(565, 155, 565 + 70 * v / 100, 180, fill=_lvl_col(v), outline=None, r=4)
+    lines = sc.get("screen", f"{v}%").split("\n")
+    for i, l in enumerate(lines):
+        P.text(500, 400 + i * 80 - (len(lines) - 1) * 40, l, 64 if i == 0 else 38, fill=WHITE if i == 0 else GREEN)
+    if sc.get("charging"):
+        P.poly([(510, 560), (460, 640), (500, 640), (480, 710), (545, 615), (505, 615)], fill=YEL, outline=None)
+        P.line([(500, 940), (500, 1000)], fill=METAL, w=16)
+    P.rect(450, 900, 550, 925, fill=(30, 40, 40), outline=METAL, w=2, r=8)
+    return {"screen": (315, 130, 685, 860), "battery": (540, 135, 670, 200), "port": (420, 880, 580, 960), "phone": (280, 50, 720, 950)}
+
+def disk_blocks(P, t, sc):
+    state = sc.get("state", "file"); rng_ = [(r * 7 + c * 3) % 11 for r in range(8) for c in range(10)]
+    fileb = {12, 13, 14, 22, 23, 24, 25, 33, 34, 35}
+    P.rect(90, 90, 910, 300, fill=FILL, outline=METAL, w=4, r=12)
+    P.text(130, 135, "FILE TABLE", 32, fill=METAL, anchor="lm")
+    P.text(130, 210, sc.get("filename", "vacation.jpg"), 46, fill=WHITE, anchor="lm")
+    P.text(870, 210, "-> 10 blocks", 32, fill=CY, anchor="rm")
+    if state != "file":
+        P.line([(120, 210), (880, 210)], fill=RED, w=8)
+        P.text(500, 270, "DELETED (SPACE MARKED FREE)", 26, fill=RED)
+    for i in range(80):
+        r, c = divmod(i, 10); x = 110 + c * 80; y = 360 + r * 70
+        col, out = (20, 50, 35), (40, 90, 60)
+        if rng_[i] < 3: col = (40, 70, 60)
+        if i in fileb:
+            if state in ("file", "deleted"): col, out = ((40, 120, 150) if state == "file" else (30, 85, 105)), CY
+            if state == "overwritten" and i in (12, 13, 22, 23, 24): col, out = (150, 120, 30), YEL
+            elif state == "overwritten": col, out = (30, 85, 105), CY
+            if state == "trim":
+                f = min(1, max(0, t - 0.6 - (i % 10) * 0.08))
+                col = tuple(int(a * (1 - f) + b * f) for a, b in zip((30, 85, 105), (20, 50, 35))); out = (40, 90, 60) if f >= 1 else CY
+        P.rect(x, y, x + 66, y + 56, fill=col, outline=out, w=3, r=6)
+    return {"table": (80, 80, 920, 310), "grid": (100, 350, 910, 920), "file": (260, 420, 600, 640)}
+
+def captcha(P, t, sc):
+    P.rect(130, 380, 870, 620, fill=(240, 242, 245), outline=(200, 205, 210), w=4, r=10)
+    P.rect(190, 445, 300, 555, fill=WHITE, outline=(140, 145, 150), w=5, r=8)
+    P.text(330, 500, "I'm not a robot", 44, fill=(40, 40, 50), anchor="lm")
+    P.circle(770, 480, 42, fill=None, outline=(70, 110, 200), w=10)
+    P.poly([(800, 440), (830, 470), (790, 475)], fill=(70, 110, 200), outline=None)
+    P.text(770, 565, "privacy - terms", 18, fill=(120, 120, 130))
+    f = min(1, t / 2.2)
+    pts = [(860 - 610 * g + 60 * math.sin(g * 9) * (1 - g), 860 - 360 * g + 40 * math.sin(g * 13) * (1 - g)) for g in [k / 40 * f for k in range(41)]]
+    if sc.get("trail", True) and len(pts) > 1: P.line(pts, fill=CY, w=4)
+    cx, cy = pts[-1]
+    P.poly([(cx, cy), (cx, cy + 70), (cx + 18, cy + 52), (cx + 32, cy + 82), (cx + 44, cy + 76), (cx + 30, cy + 46), (cx + 54, cy + 46)], fill=WHITE, outline=DARK, w=3)
+    if sc.get("checked") and t > 2.4:
+        P.line([(210, 500), (240, 535), (285, 455)], fill=(40, 170, 80), w=14)
+    return {"box": (170, 425, 320, 575), "widget": (120, 370, 880, 630), "cursor": (230, 480, 880, 900), "logo": (710, 420, 830, 590)}
+
+def coffee_pot(P, t, sc):
+    lvl = sc.get("level", 0.6)
+    P.rect(520, 820, 900, 860, fill=FILL2, outline=METAL, w=4, r=6)
+    P.poly([(590, 380), (830, 380), (870, 810), (550, 810)], fill=(20, 35, 32), outline=WHITE, w=5)
+    top = 810 - 410 * lvl
+    if lvl > 0.02: P.poly([(550 + 40 * (810 - top) / 430 * 0, top), (870 - 0, top), (870, 806), (552, 806)], fill=(90, 55, 30), outline=None)
+    P.poly([(560, 300), (860, 300), (830, 380), (590, 380)], fill=(40, 40, 40), outline=METAL, w=4)
+    P.line([(870, 450), (950, 470), (950, 700), (860, 720)], fill=METAL, w=14)
+    for k in range(3):
+        f = (t * 0.6 + k / 3) % 1; y = 280 - f * 120
+        P.line([(660 + k * 50 + 10 * math.sin(y / 12 + j), y - j * 12) for j in range(4)], fill=tuple(int(c * (1 - f)) for c in WHITE), w=4)
+    P.rect(90, 470, 290, 600, fill=FILL2, outline=GREEN, w=5, r=10)
+    P.circle(290, 535, 40, fill=DARK, outline=CY, w=5)
+    P.line([(190, 600), (140, 880)], fill=METAL, w=8); P.line([(190, 600), (240, 880)], fill=METAL, w=8); P.line([(190, 600), (190, 880)], fill=METAL, w=8)
+    a = 0.5 + 0.5 * math.sin(t * 4)
+    for y2 in (380, 810): P.line([(325, 535), (545, y2)], fill=(int(90 * a), int(220 * a), int(255 * a)), w=3)
+    P.circle(150, 490, 10, fill=RED if (t % 1) < 0.5 else (90, 20, 20), outline=None)
+    return {"pot": (530, 280, 900, 870), "camera": (80, 450, 340, 620), "level": (550, top - 20, 870, 810), "scene": (60, 260, 960, 900)}
+
+def inbox(P, t, sc):
+    P.rect(70, 100, 930, 900, fill=FILL, outline=METAL, w=6, r=16)
+    P.rect(70, 100, 930, 190, fill=FILL2, outline=METAL, w=6, r=16)
+    P.text(120, 145, "INBOX", 40, fill=WHITE, anchor="lm")
+    n = sc.get("count", 999); P.text(880, 145, f"{n} unread", 30, fill=RED, anchor="rm")
+    subs = sc.get("rows", ["YOU WON A PRIZE!!!", "Cheap watches 90% off", "Your account is locked", "Hot singles near you", "Claim your reward now", "Re: Re: FREE CRUISE", "Miracle weight loss"])
+    off = (t * 40) % 100
+    for i in range(8):
+        y = 210 + i * 100 - off
+        if y < 195 or y > 820: continue
+        P.rect(100, y, 900, y + 80, fill=FILL2, outline=(60, 50, 50), w=2, r=8)
+        P.rect(115, y + 20, 205, y + 60, fill=RED, outline=None, r=6); P.text(160, y + 40, "SPAM", 20, fill=WHITE)
+        P.text(230, y + 40, subs[i % len(subs)], 30, fill=WHITE, anchor="lm")
+    return {"list": (90, 190, 910, 890), "row": (95, 200, 905, 300), "count": (600, 110, 920, 180)}
+
+def spam_can(P, t, sc):
+    for k in range(6):
+        y = ((k * 170 + t * 90) % 1000)
+        P.text(500 + 300 * math.sin(k * 1.7), y, "SPAM", 44, fill=(60, 130, 90))
+    P.rect(260, 300, 740, 700, fill=(40, 70, 140), outline=METAL, w=8, r=70)
+    P.rect(260, 300, 740, 370, fill=(150, 160, 170), outline=METAL, w=6, r=40)
+    P.rect(300, 440, 700, 590, fill=YEL, outline=None, r=12)
+    P.text(500, 515, sc.get("label", "SPAM"), 110, fill=(30, 50, 120))
+    return {"can": (250, 290, 750, 710), "label": (290, 430, 710, 600)}
+
+def qr_code(P, t, sc):
+    N = 25; cell = 28; x0 = 500 - N * cell / 2; y0 = 500 - N * cell / 2
+    P.rect(x0 - 40, y0 - 40, x0 + N * cell + 40, y0 + N * cell + 40, fill=WHITE, outline=None, r=10)
+    def finder(r, c): return (r < 7 and c < 7) or (r < 7 and c >= N - 7) or (r >= N - 7 and c < 7)
+    for r in range(N):
+        for c in range(N):
+            if finder(r, c): continue
+            if (r * 31 + c * 17 + (r * c) % 7) % 5 < 2:
+                P.rect(x0 + c * cell, y0 + r * cell, x0 + (c + 1) * cell, y0 + (r + 1) * cell, fill=DARK, outline=None)
+    for (r, c) in ((0, 0), (0, N - 7), (N - 7, 0)):
+        X, Y = x0 + c * cell, y0 + r * cell
+        P.rect(X, Y, X + 7 * cell, Y + 7 * cell, fill=DARK, outline=None)
+        P.rect(X + cell, Y + cell, X + 6 * cell, Y + 6 * cell, fill=WHITE, outline=None)
+        P.rect(X + 2 * cell, Y + 2 * cell, X + 5 * cell, Y + 5 * cell, fill=DARK, outline=None)
+    dmg = sc.get("damage", 0)
+    if dmg:
+        w = N * cell * math.sqrt(dmg)
+        P.poly([(x0 + N * cell - w * 1.1, y0 + N * cell), (x0 + N * cell - w * 0.9, y0 + N * cell - w * 0.95), (x0 + N * cell - w * 0.3, y0 + N * cell - w * 1.1),
+                (x0 + N * cell + 10, y0 + N * cell - w * 0.8), (x0 + N * cell + 10, y0 + N * cell + 10)], fill=(110, 70, 40), outline=None)
+    if sc.get("scan"):
+        y = y0 + ((t * 0.5) % 1) * N * cell
+        P.line([(x0 - 60, y), (x0 + N * cell + 60, y)], fill=RED, w=6)
+    if sc.get("ok") and t > 1.2:
+        P.circle(780, 220, 70, fill=GREEN, outline=None); P.line([(745, 222), (772, 250), (820, 192)], fill=DARK, w=16)
+    S = N * cell
+    return {"code": (x0 - 50, y0 - 50, x0 + S + 50, y0 + S + 50), "finder": (x0 - 20, y0 - 20, x0 + 7 * cell + 20, y0 + 7 * cell + 20),
+            "damage": (x0 + S * 0.5, y0 + S * 0.5, x0 + S + 20, y0 + S + 20)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
-                                    motherboard, gpu, cooler, flow, browser, netpath]}
+                                    motherboard, gpu, cooler, flow, browser, netpath,
+                                    battery, phone, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code]}

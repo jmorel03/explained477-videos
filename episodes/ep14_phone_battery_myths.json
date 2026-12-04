@@ -1,0 +1,123 @@
+{
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "hook": "ARE YOU CHARGING\nYOUR PHONE WRONG?",
+ "scenes": [
+  {
+   "draw": "phone",
+   "level": 100,
+   "charging": true,
+   "screen": "100%\nCHARGED",
+   "cam": [
+    "phone",
+    "screen"
+   ],
+   "show": "100%",
+   "say": "Are you charging your phone wrong? Here's what actually hurts your battery, and what's a total myth."
+  },
+  {
+   "draw": "phone",
+   "level": 100,
+   "charging": true,
+   "screen": "100%\nCHARGING STOPS",
+   "cam": [
+    "screen",
+    "port"
+   ],
+   "show": "MYTH #1",
+   "sub": "OVERNIGHT OVERCHARGES IT",
+   "say": "Myth number one. Charging overnight will overcharge it. Nope. Once your phone hits one hundred percent, it stops charging."
+  },
+  {
+   "draw": "battery",
+   "from": 100,
+   "to": 100,
+   "label": "SITTING AT 100%",
+   "cam": [
+    "cell",
+    "level"
+   ],
+   "show": "THE CATCH",
+   "say": "But here's the catch. Lithium ion batteries wear out a little faster when they sit at one hundred percent for hours."
+  },
+  {
+   "draw": "phone",
+   "level": 80,
+   "charging": true,
+   "screen": "80%\nOPTIMIZED\nCHARGING",
+   "cam": [
+    "phone",
+    "screen"
+   ],
+   "show": "THE FIX",
+   "say": "That's why iPhones and many Android phones can learn your routine, pause around eighty percent, and finish right before you wake up."
+  },
+  {
+   "draw": "phone",
+   "level": 2,
+   "screen": "2%\nLOW BATTERY",
+   "cam": [
+    "screen",
+    "battery"
+   ],
+   "show": "MYTH #2",
+   "sub": "DRAIN IT TO ZERO FIRST",
+   "say": "Myth number two. You should drain it all the way to zero first. That's an old rule for older battery types. Modern batteries don't like it."
+  },
+  {
+   "draw": "battery",
+   "from": 20,
+   "to": 80,
+   "label": "SWEET SPOT",
+   "cam": [
+    "cell"
+   ],
+   "show": "ABOUT 20-80%",
+   "say": "Most experts say the sweet spot is roughly twenty to eighty percent. And topping up little and often is totally fine."
+  },
+  {
+   "draw": "battery",
+   "from": 80,
+   "to": 80,
+   "heat": true,
+   "cam": [
+    "cell",
+    "heat"
+   ],
+   "show": "#1 BATTERY KILLER",
+   "fx": "shake",
+   "say": "But the biggest battery killer isn't how you charge. It's heat."
+  },
+  {
+   "draw": "phone",
+   "level": 60,
+   "charging": true,
+   "screen": "TOO HOT\nCHARGING\nPAUSED",
+   "cam": [
+    "screen",
+    "phone"
+   ],
+   "show": "HEAT",
+   "sub": "GAMING WHILE CHARGING",
+   "say": "Gaming while it charges, leaving it in a hot car, charging under your pillow. Heat ages a battery fast."
+  },
+  {
+   "draw": "big_text",
+   "big": "32-95\u00b0F",
+   "sub": "WHERE IPHONES ARE HAPPIEST",
+   "say": "Apple says iPhones work best between thirty two and ninety five degrees Fahrenheit."
+  },
+  {
+   "draw": "big_text",
+   "big": "SAVE THIS",
+   "sub": "SEND IT TO A FRIEND",
+   "say": "Save this, and send it to the friend who always lets their phone die."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

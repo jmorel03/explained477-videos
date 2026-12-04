@@ -1,0 +1,118 @@
+{
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "hook": "THE FIRST WEBCAM\nWATCHED COFFEE",
+ "scenes": [
+  {
+   "draw": "coffee_pot",
+   "level": 0.6,
+   "cam": [
+    "scene",
+    "camera"
+   ],
+   "show": "WEBCAM #1",
+   "say": "The first webcam ever wasn't made for video calls. It was pointed at a coffee pot."
+  },
+  {
+   "draw": "big_text",
+   "big": "1991",
+   "sub": "CAMBRIDGE UNIVERSITY",
+   "say": "In nineteen ninety one, computer scientists at Cambridge University had one big problem."
+  },
+  {
+   "draw": "coffee_pot",
+   "level": 0.0,
+   "cam": [
+    "scene",
+    "pot"
+   ],
+   "labels": {
+    "pot": "EMPTY!"
+   },
+   "show": "THE PROBLEM",
+   "fx": "shake",
+   "say": "They shared one coffee pot in a room called the Trojan Room. And people kept walking all the way there, only to find it empty."
+  },
+  {
+   "draw": "coffee_pot",
+   "level": 0.7,
+   "cam": [
+    "camera",
+    "scene"
+   ],
+   "show": "THE FIX",
+   "sub": "POINT A CAMERA AT IT",
+   "say": "So they pointed a camera at the pot."
+  },
+  {
+   "draw": "room_computer",
+   "cam": [
+    "wide",
+    "panel"
+   ],
+   "show": "XCOFFEE",
+   "sub": "THE FIRST WEBCAM SOFTWARE",
+   "say": "Two researchers, Quentin Stafford-Fraser and Paul Jardetzky, wrote a little program to share the picture across the lab's network. They called it XCoffee."
+  },
+  {
+   "draw": "monitor",
+   "screen": "COFFEE CAM\n\n[ POT: FULL ]",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "CHECK FROM YOUR DESK",
+   "say": "It sent a small black and white picture to their screens, so anyone in the lab could check the coffee without leaving their desk."
+  },
+  {
+   "draw": "big_text",
+   "big": "1993",
+   "sub": "ONTO THE WEB",
+   "say": "Then in nineteen ninety three, they put it on the brand new world wide web."
+  },
+  {
+   "draw": "earth",
+   "cam": [
+    "wide",
+    "earth"
+   ],
+   "show": "WORLDWIDE",
+   "say": "Suddenly, people all over the world were watching a coffee pot in England. It became one of the most famous sights on the early internet."
+  },
+  {
+   "draw": "big_text",
+   "big": "2001",
+   "sub": "CAMERA SWITCHED OFF",
+   "say": "The camera was finally switched off in two thousand one."
+  },
+  {
+   "draw": "coffee_pot",
+   "level": 0.8,
+   "cam": [
+    "pot"
+   ],
+   "labels": {
+    "pot": "SOLD!"
+   },
+   "show": "SOLD ON EBAY",
+   "sub": "ABOUT $4,750",
+   "say": "And the coffee pot itself? It was sold on eBay for about four thousand seven hundred and fifty dollars."
+  },
+  {
+   "draw": "monitor",
+   "screen": "VIDEO CALL\nCONNECTED...",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "TODAY",
+   "say": "So every video call you make today traces back to a few programmers who didn't want to waste a walk."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

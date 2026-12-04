@@ -1,0 +1,94 @@
+{
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY IS JUNK EMAIL\nCALLED SPAM?",
+ "scenes": [
+  {
+   "draw": "inbox",
+   "cam": [
+    "list",
+    "row"
+   ],
+   "show": "999 UNREAD",
+   "say": "Why is junk email called spam? The answer is a comedy sketch about canned meat."
+  },
+  {
+   "draw": "spam_can",
+   "cam": [
+    "wide",
+    "label"
+   ],
+   "show": "THE CANNED MEAT",
+   "say": "Spam is a brand of canned meat. But the name for junk email comes from a TV show."
+  },
+  {
+   "draw": "big_text",
+   "big": "1970",
+   "sub": "MONTY PYTHON",
+   "say": "In nineteen seventy, the British comedy show Monty Python did a sketch in a cafe where almost every dish comes with Spam."
+  },
+  {
+   "draw": "spam_can",
+   "cam": [
+    "can",
+    "wide"
+   ],
+   "show": "SPAM SPAM SPAM",
+   "fx": "shake",
+   "say": "Then a group of Vikings starts singing Spam, Spam, Spam, over and over, until nobody else can be heard."
+  },
+  {
+   "draw": "monitor",
+   "screen": "SPAM SPAM SPAM\nSPAM SPAM SPAM\nSPAM SPAM SPAM",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "FLOODING",
+   "say": "Early internet users loved that sketch. In chat rooms and online games, flooding a conversation with junk became known as spamming."
+  },
+  {
+   "draw": "big_text",
+   "big": "1978",
+   "sub": "THE FIRST JUNK EMAIL?",
+   "say": "And what's often called the first spam email went out in nineteen seventy eight. One ad for computers, sent to around four hundred people at once."
+  },
+  {
+   "draw": "inbox",
+   "cam": [
+    "wide",
+    "count"
+   ],
+   "show": "1990s",
+   "sub": "THE NAME STUCK",
+   "say": "As junk email exploded in the nineteen nineties, the name stuck."
+  },
+  {
+   "draw": "big_text",
+   "big": "1998",
+   "sub": "OXFORD ENGLISH DICTIONARY",
+   "say": "By nineteen ninety eight, that meaning of spam was in the Oxford English Dictionary."
+  },
+  {
+   "draw": "inbox",
+   "cam": [
+    "row",
+    "list"
+   ],
+   "show": "YOUR SPAM FOLDER",
+   "say": "So every time you clear out your spam folder, you're quoting a Monty Python joke."
+  },
+  {
+   "draw": "big_text",
+   "big": "SEND THIS",
+   "sub": "TO YOUR GROUP CHAT",
+   "say": "Send this to the friend who spams the group chat."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

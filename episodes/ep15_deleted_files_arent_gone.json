@@ -1,0 +1,119 @@
+{
+ "voice": "am_michael",
+ "brand": "> @EXPLAINED477",
+ "hook": "DELETED FILES\nAREN'T GONE",
+ "scenes": [
+  {
+   "draw": "disk_blocks",
+   "state": "deleted",
+   "cam": [
+    "table",
+    "grid"
+   ],
+   "show": "DELETED?",
+   "say": "When you delete a file, it's usually not actually gone. Here's what really happens."
+  },
+  {
+   "draw": "monitor",
+   "screen": "RECYCLE BIN\n\n> EMPTY BIN\n  DONE.",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "EMPTY THE BIN",
+   "say": "Even after you empty the recycle bin, the file is often still sitting on your drive."
+  },
+  {
+   "draw": "disk_blocks",
+   "state": "file",
+   "cam": [
+    "wide",
+    "file"
+   ],
+   "show": "BLOCKS",
+   "say": "Your drive stores files in tiny blocks, and keeps a table of which blocks belong to which file."
+  },
+  {
+   "draw": "disk_blocks",
+   "state": "deleted",
+   "cam": [
+    "table",
+    "wide"
+   ],
+   "show": "DELETE",
+   "sub": "ONLY THE LABEL GOES",
+   "say": "When you delete something, your computer usually just removes it from that table, and marks those blocks as free space."
+  },
+  {
+   "draw": "disk_blocks",
+   "state": "deleted",
+   "cam": [
+    "file"
+   ],
+   "labels": {
+    "file": "STILL HERE"
+   },
+   "show": "STILL THERE",
+   "fx": "shake",
+   "say": "But the actual data stays right where it was. That's why recovery software can often bring it back."
+  },
+  {
+   "draw": "disk_blocks",
+   "state": "overwritten",
+   "cam": [
+    "wide",
+    "file"
+   ],
+   "show": "OVERWRITTEN",
+   "say": "It's only truly gone once new files get written over those same blocks."
+  },
+  {
+   "draw": "hdd",
+   "hdd_label": "HDD",
+   "cam": [
+    "wide",
+    "platter"
+   ],
+   "show": "HARD DRIVES",
+   "say": "On spinning hard drives, deleted files can hang around for a long time."
+  },
+  {
+   "draw": "ssd",
+   "label": "SSD",
+   "cam": [
+    "wide",
+    "chips"
+   ],
+   "show": "SSDs",
+   "sub": "TRIM",
+   "say": "SSDs are different. A feature called TRIM tells the drive to actually wipe those blocks in the background."
+  },
+  {
+   "draw": "disk_blocks",
+   "state": "trim",
+   "cam": [
+    "grid"
+   ],
+   "show": "WIPED",
+   "say": "So on most modern laptops, a deleted file can disappear for good pretty quickly."
+  },
+  {
+   "draw": "big_text",
+   "big": "SELLING A PC?",
+   "sub": "USE A FULL RESET",
+   "say": "So if you're selling an old computer, don't just delete your files. Do a full reset and choose the option to clean the drive."
+  },
+  {
+   "draw": "big_text",
+   "big": "OOPS?",
+   "sub": "STOP USING THE DRIVE",
+   "say": "And if you delete something by accident, stop using that drive right away. That gives recovery the best chance."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

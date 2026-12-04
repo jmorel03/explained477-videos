@@ -17,11 +17,16 @@
 | 11 | How a PC works, part 2 (storage, GPU, opening a game) | episodes/ep11_how_a_pc_works_part2.json |
 | 12 | 6 reasons your PC is slow and the fixes that work | episodes/ep12_why_your_pc_is_slow.json |
 | 13 | Incognito mode isn't private (who can still see you) | episodes/ep13_incognito_isnt_private.json |
+| 14 | Phone battery myths (overnight charging, 20-80%, heat) | episodes/ep14_phone_battery_myths.json |
+| 15 | Deleted files aren't gone (file table, overwrite, TRIM) | episodes/ep15_deleted_files_arent_gone.json |
+| 16 | What "I'm not a robot" really checks | episodes/ep16_im_not_a_robot.json |
+| 17 | The first webcam watched a coffee pot (Trojan Room, Cambridge) | episodes/ep17_first_webcam_coffee_pot.json |
+| 18 | Why junk email is called spam (Monty Python) | episodes/ep18_why_spam_is_called_spam.json |
+| 19 | Why damaged QR codes still work (Reed-Solomon) | episodes/ep19_damaged_qr_codes_work.json |
 
 ## Ideas (check facts before using)
 
 - The first computer mouse was made of wood (Douglas Engelbart)
-- What really happens when you delete a file
 - The Y2K bug, and the year 2038 problem
 - Why computers count in binary
 - Why SSDs are so much faster than hard drives
@@ -29,9 +34,11 @@
 - CPU vs GPU: why games need a graphics card
 - Why a PC needs a power supply instead of just a plug (AC vs DC)
 - Bits vs bytes, and why internet speed uses bits
-- Why QR codes still work when part of them is damaged
-- The first webcam watched a coffee pot (Cambridge, 1991)
-- Why junk email is called spam
 - Why browser cookies are called cookies
 - How a CPU fits billions of transistors
 - Why Wi-Fi has 2.4 GHz and 5 GHz bands
+- Why Wi-Fi gets slower through walls
+- What the cloud actually is (someone else's computer)
+- Why phones have a 3.5 mm jack disappearing (or: why USB-C won)
+- How two-factor codes work offline
+- Why public phone chargers can be risky (juice jacking)
