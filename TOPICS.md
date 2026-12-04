@@ -24,6 +24,23 @@
 | 18 | Why junk email is called spam (Monty Python) | episodes/ep18_why_spam_is_called_spam.json |
 | 19 | Why damaged QR codes still work (Reed-Solomon) | episodes/ep19_damaged_qr_codes_work.json |
 
+## Priority list (researched 2026-12-04, make these first)
+
+What works on this account so far (TikTok views as of Dec 3): RAM forgets everything 1,162 · power button 872 (17 shares) · Ctrl+Alt+Delete 548 (24.5 s average watch). The winners all reveal a hidden secret behind something people use every day. Slow, broad explainers (How a PC works) got almost nothing. Web research says viral tech is driven by hidden phone features (the iPhone "secret button" video passed 1.6M views), contrarian "you've been doing it wrong" claims, and whatever people are searching right now (ChatGPT, passkeys, Wi-Fi 7, Spotify Wrapped).
+
+1. Your iPhone has a secret button on the back (Back Tap)
+2. Is your phone listening to you? (what studies found, what apps really track)
+3. ChatGPT doesn't "know" anything: it guesses the next word
+4. Closing your apps doesn't save battery (Apple and Google both say so)
+5. How Spotify Wrapped knows your taste (timely in December)
+6. Why your phone dies faster in the cold (timely in winter)
+7. Passwords are dying: what passkeys are
+8. Never charge at a public USB port (juice jacking, FBI and FCC warnings)
+9. Why your Wi-Fi is slow: router placement mistakes
+10. Secret phone dial codes that really work (*#06# shows your IMEI)
+11. What airplane mode actually does
+12. Macs can get viruses
+
 ## Ideas (check facts before using)
 
 - The first computer mouse was made of wood (Douglas Engelbart)

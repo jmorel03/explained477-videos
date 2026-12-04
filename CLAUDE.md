@@ -38,7 +38,11 @@ Never commit `.mp4` files to `main`. They go on temporary `queue-NNN` branches (
 ## Daily run
 
 1. `bash tools/setup.sh`
-2. Read `TOPICS.md`. Pick 4 topics not made yet (add fresh computer-fact ideas to the backlog when it runs low). Check every fact with a web search; drop or reword anything you can't confirm.
+2. Research topics before picking them (the user requires this for every batch):
+   - Pull per-post metrics from Buffer (`list_posts` with `includeMetrics: true` on sent posts) and note which past videos got the most views, shares and watch time.
+   - Web-search what tech, phone and internet topics are trending or heavily searched right now (TikTok trend roundups, Exploding Topics, "most searched" lists, viral hidden-feature videos), and anything seasonal for the date.
+   - Favor topics that reveal a hidden secret or a common myth about something almost everyone uses every day (a phone, Wi-Fi, apps, the internet), framed with a contrarian or "you've been doing it wrong" hook. Avoid slow, broad explainers.
+   - Pick 4 from the top of the Priority list in `TOPICS.md`, swapping in anything more timely you found. Update the Priority list with what you learned and move finished topics to Made. Check every fact with a web search; drop or reword anything you can't confirm.
 3. Write `episodes/epNN_slug.json` for each, with the next episode numbers.
 4. Run `tools/check_say.py` on each episode and fix anything said wrong. Render all four (two at a time in parallel is fine). Grab a few frames with ffmpeg and look at them: fix overlapping text, cropped labels, or blank shots, then re-render.
 5. Commit only the episode JSONs, any new drawings and the `TOPICS.md` update to `main`, and push. Do this before step 6 so the working tree is clean: never run `git checkout -f` with uncommitted changes, it silently throws them away.
