@@ -136,14 +136,14 @@ def glitch(im, amt):
 # ---------- hook: big text on screen from the very first frame ----------
 HOOK = [l for l in spec.get("hook", "").upper().split("\n") if l.strip()]
 HOOK_END = max(3.0, scenes[0]["dur"] + GAP) if HOOK else 0
-HOOK_SHIFT = 190
+HOOK_SHIFT = 330   # profile grid crops covers to 3:4 (y 240-1680), so the hook sits below y 240
 f_hook = ImageFont.truetype(SANS, 118)
 
 def draw_hook(d, t):
     size = 118
     while max(d.textlength(l, font=ImageFont.truetype(SANS, size)) for l in HOOK) > W - 150: size -= 4
     fnt = ImageFont.truetype(SANS, size); lh = size * 1.12
-    y0 = 120; box_h = lh * len(HOOK) + 50
+    y0 = 262; box_h = lh * len(HOOK) + 50
     d.rectangle([50, y0, W - 50, y0 + box_h], fill=(0, 0, 0), outline=YEL, width=6)
     pulse = 1 + 0.03 * math.exp(-((t % beat)) * 6)
     for i, line in enumerate(HOOK):
@@ -161,7 +161,7 @@ def frame(t):
     im = ImageChops.add(base, bg)
     # illustration with camera moves
     cx, cy, z, shot, arrived = camera(sc, lt)
-    if sc_i == 0: z *= 1.12 + 0.05 * min(1, lt / 2.5)   # open big, no pop-in on the first frame
+    if sc_i == 0: z *= (0.86 if hooking else 1.12) + 0.05 * min(1, lt / 2.5)   # open big, no pop-in on the first frame
     else: z *= (0.55 + 0.45 * ease_back(lt / 0.4)) * (1 + 0.012 * beat_pulse)
     cx += 6 * math.sin(t * 1.3) / z; cy += 6 * math.cos(t * 1.1) / z
     layer = Image.new("RGBA", (WS, WS), (0, 0, 0, 0))

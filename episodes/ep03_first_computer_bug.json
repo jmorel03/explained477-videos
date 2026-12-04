@@ -5,8 +5,8 @@
   {
    "draw": "moth_logbook",
    "cam": [
-    "moth",
-    "wide"
+    "wide",
+    "moth"
    ],
    "show": "A REAL BUG",
    "fx": "shake",
