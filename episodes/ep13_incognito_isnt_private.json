@@ -1,0 +1,31 @@
+{
+  "voice": "am_michael",
+  "brand": "> @EXPLAINED477",
+  "hook": "INCOGNITO MODE\nISN'T PRIVATE",
+  "scenes": [
+    {"draw": "browser", "url": "private-search", "cam": ["icon", "window"], "show": "INCOGNITO",
+     "say": "Incognito mode does not make you invisible. Here's who can still see everything you do."},
+    {"draw": "browser", "url": "closing window...", "cam": ["window", "page"], "show": "WHAT IT DOES", "sub": "DELETES LOCAL HISTORY",
+     "say": "Here's what it actually does. When you close the window, your browser deletes your history, cookies and anything you typed into forms."},
+    {"draw": "netpath", "hl": ["you"], "cam": ["all", "you"], "labels": {"you": "HIDDEN HERE"}, "show": "THAT'S IT", "sub": "ONLY ON YOUR DEVICE",
+     "say": "So it hides your browsing from other people who use the same device. And that's pretty much it."},
+    {"draw": "netpath", "hl": ["site"], "cam": ["all", "site"], "labels": {"site": "STILL SEES YOU"}, "show": "#1 WEBSITES", "fx": "shake",
+     "say": "Number one. The websites you visit can still see you. Your IP address, what you click, and if you log in, exactly who you are."},
+    {"draw": "netpath", "hl": ["wifi"], "cam": ["wifi", "all"], "show": "#2 WORK + SCHOOL",
+     "say": "Number two. On a work or school network, whoever runs it can still see which sites you're visiting."},
+    {"draw": "netpath", "hl": ["isp", "wifi", "site"], "cam": ["isp", "all"], "show": "#3 YOUR ISP", "sub": "INTERNET PROVIDER",
+     "say": "Number three. Your internet provider can still see which sites you connect to, incognito or not."},
+    {"draw": "big_text", "big": "2024", "sub": "GOOGLE SETTLED A LAWSUIT", "fx": "shake",
+     "say": "In twenty twenty four, Google settled a lawsuit over this, and agreed to delete billions of records of people's private browsing."},
+    {"draw": "browser", "url": "downloads", "cam": ["window", "downloads"], "labels": {"downloads": "STAYS!"}, "show": "DOWNLOADS STAY",
+     "say": "And even in incognito, anything you download and any bookmark you save stays right there on your computer."},
+    {"draw": "netpath", "hl": ["wifi", "isp"], "cam": ["all"], "show": "WHAT ABOUT A VPN?",
+     "say": "A VPN can hide your traffic from your network and your internet provider. But then the VPN company can see it instead."},
+    {"draw": "browser", "incognito": false, "url": "the real internet", "cam": ["window"], "show": "THE TRUTH", "sub": "PRIVATE FROM PEOPLE, NOT THE INTERNET",
+     "say": "So think of incognito as privacy from the people around you. Not from the internet."},
+    {"draw": "big_text", "big": "SEND THIS", "sub": "TO A FRIEND WHO NEEDS IT",
+     "say": "Send this to the friend who thinks incognito makes them invisible."},
+    {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+     "say": "Follow for more computer secrets hiding in plain sight."}
+  ]
+}

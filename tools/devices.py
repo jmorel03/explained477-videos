@@ -589,6 +589,60 @@ def flow(P, t, sc):
     out["all"] = (60, 80, 940, 940)
     return out
 
+def _spy(P, x, y, s, col=WHITE):
+    P.poly([(x - 90 * s, y - 10 * s), (x - 50 * s, y - 70 * s), (x + 50 * s, y - 70 * s), (x + 90 * s, y - 10 * s)], fill=col, outline=None)
+    P.rect(x - 120 * s, y - 14 * s, x + 120 * s, y + 4 * s, fill=col, outline=None, r=4)
+    for dx in (-50, 50):
+        P.circle(x + dx * s, y + 55 * s, 36 * s, fill=None, outline=col, w=10 * s)
+    P.line([(x - 14 * s, y + 52 * s), (x + 14 * s, y + 52 * s)], fill=col, w=8 * s)
+
+def browser(P, t, sc):
+    inc = sc.get("incognito", True)
+    bg = (40, 34, 60) if inc else FILL
+    P.rect(60, 140, 940, 860, fill=bg, outline=METAL, w=6, r=18)
+    P.rect(60, 140, 940, 230, fill=(28, 24, 44) if inc else FILL2, outline=METAL, w=6, r=18)
+    for k, c in enumerate([RED, YEL, GREEN]): P.circle(110 + k * 45, 185, 13, fill=c, outline=None)
+    P.rect(260, 160, 900, 210, fill=DARK, outline=(90, 80, 130), w=3, r=24)
+    url = typed({"screen": sc.get("url", "incognito tab")}, t, cps=22)
+    P.text(290, 185, url, 26, fill=WHITE, anchor="lm")
+    if inc:
+        _spy(P, 500, 420, 1.3 + 0.03 * math.sin(t * 3), col=(220, 215, 240))
+        P.text(500, 640, sc.get("title", "You've gone Incognito"), 40, fill=WHITE)
+        for k in range(3): P.rect(260, 700 + k * 40, 740 - k * 90, 718 + k * 40, fill=(80, 72, 110), outline=None, r=6)
+    else:
+        for k in range(6): P.rect(120, 280 + k * 80, 880 - (k % 3) * 120, 320 + k * 80, fill=(30, 70, 50), outline=None, r=6)
+    P.rect(770, 760, 910, 840, fill=FILL2, outline=CY, w=4, r=10)
+    P.line([(840, 775), (840, 815)], fill=CY, w=6); P.line([(820, 798), (840, 818), (860, 798)], fill=CY, w=6)
+    P.line([(805, 826), (875, 826)], fill=CY, w=6)
+    return {"icon": (330, 300, 670, 560), "url": (250, 150, 910, 220), "downloads": (750, 740, 930, 860),
+            "page": (100, 260, 900, 840), "window": (50, 130, 950, 870)}
+
+NET = [("you", "YOU", "YOUR DEVICE"), ("wifi", "WI-FI", "WORK / SCHOOL"), ("isp", "ISP", "INTERNET PROVIDER"), ("site", "WEBSITE", "EVERY SITE")]
+
+def netpath(P, t, sc):
+    hl = sc.get("hl", [])
+    ys = [130 + i * 215 for i in range(4)]
+    P.line([(500, ys[0] + 80), (500, ys[-1] + 80)], fill=(40, 90, 60), w=6)
+    for j in range(3):
+        f = (t * 0.45 + j / 3) % 1; P.circle(500, ys[0] + 80 + f * (ys[-1] - ys[0]), 12, fill=CY, outline=None)
+    for (key, name, sub), y in zip(NET, ys):
+        on = key in hl
+        P.rect(180, y, 820, y + 160, fill=FILL2 if on else FILL, outline=YEL if on else (50, 110, 75), w=6 if on else 3, r=16)
+        P.text(430, y + 62, name, 50, fill=YEL if on else (70, 140, 100))
+        P.text(430, y + 118, sub, 24, fill=WHITE if on else (60, 110, 85))
+        if on and key == "you":
+            _spy(P, 720, y + 62, 0.5, col=YEL)
+        elif on:
+            open_ = 0.35 + 0.65 * abs(math.sin(t * 1.6))
+            ex, ey = 720, y + 80
+            P.poly([(ex - 60, ey), (ex, ey - 42 * open_), (ex + 60, ey), (ex, ey + 42 * open_)], fill=WHITE, outline=YEL, w=4)
+            P.circle(ex + 10 * math.sin(t * 2), ey, 20 * open_ + 4, fill=DARK, outline=None)
+        elif key == "you":
+            _spy(P, 720, y + 62, 0.42, col=(200, 195, 225))
+    out = {k: (170, y - 15, 830, y + 175) for (k, _, _), y in zip(NET, ys)}
+    out["all"] = (150, 100, 850, 950)
+    return out
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
-                                    motherboard, gpu, cooler, flow]}
+                                    motherboard, gpu, cooler, flow, browser, netpath]}
