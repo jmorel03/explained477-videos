@@ -1,0 +1,8 @@
+{"voice": "am_michael", "speed": 1.18, "brand": "> @EXPLAINED477",
+ "hook": "YOUR IPHONE HAS A\nSECRET BUTTON",
+ "scenes": [
+  {"draw": "phone_back", "cam": ["wide", "tap"], "taps": 2, "label": "TAP TAP", "say": "Your iPhone has a secret button on the back."},
+  {"draw": "phone", "cam": ["screen"], "level": 90, "screen": "SETTINGS\nAccessibility\nTouch\nBack Tap", "show": "TURN IT ON", "say": "Go to Settings, Accessibility, Touch, then Back Tap."},
+  {"draw": "phone_back", "cam": ["tap"], "taps": 3, "label": "TAP TAP TAP", "show": "SCREENSHOT", "sub": "OR FLASHLIGHT", "fx": "shake", "say": "Now tap the back twice for a screenshot, or three times for your flashlight."},
+  {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE PHONE SECRETS", "say": "Follow for more phone secrets."}
+ ]}

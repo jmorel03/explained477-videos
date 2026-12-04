@@ -200,10 +200,11 @@ def frame(t):
         g0 = (ai // 3) * 3; group = ws[g0:g0 + 3]
         widths = [d.textlength(w.upper(), font=f_cap) for _, _, w in group]; space = 26
         totw = sum(widths) + space * (len(group) - 1)
-        if totw > W - 140:  # two lines fallback
-            rows = [group[:2], group[2:]]
-        else:
-            rows = [group]
+        rows = [[]]; roww = 0  # pack words into rows that fit (a long word gets its own row)
+        for g, wd in zip(group, widths):
+            if rows[-1] and roww + space + wd > W - 160:
+                rows.append([]); roww = 0
+            roww += (space if rows[-1] else 0) + wd; rows[-1].append(g)
         y = 1420
         for row in rows:
             rw = [d.textlength(w.upper(), font=f_cap) for _, _, w in row]

@@ -678,6 +678,22 @@ def phone(P, t, sc):
     P.rect(450, 900, 550, 925, fill=(30, 40, 40), outline=METAL, w=2, r=8)
     return {"screen": (315, 130, 685, 860), "battery": (540, 135, 670, 200), "port": (420, 880, 580, 960), "phone": (280, 50, 720, 950)}
 
+def phone_back(P, t, sc):
+    P.rect(290, 60, 710, 940, fill=FILL, outline=METAL, w=8, r=50)
+    P.rect(320, 95, 500, 275, fill=DARK, outline=METAL, w=5, r=36)
+    for cx, cy in ((370, 145), (450, 145), (370, 225)):
+        P.circle(cx, cy, 30, fill=(15, 25, 30), outline=CY, w=4)
+    P.circle(450, 225, 12, fill=YEL, outline=None)
+    taps = sc.get("taps", 2)
+    for k in range(taps):
+        f = (t * 1.6 - k * 0.35) % 1.6
+        if f < 1:
+            r = 40 + 150 * f
+            P.circle(500, 560, r, fill=None, outline=YEL if f < 0.5 else CY, w=max(2, int(10 * (1 - f))))
+    P.circle(500, 560, 26, fill=YEL, outline=None)
+    P.text(500, 800, sc.get("label", "TAP TAP"), 54, fill=YEL)
+    return {"camera": (310, 85, 510, 285), "tap": (330, 390, 670, 730), "back": (280, 50, 720, 950)}
+
 def disk_blocks(P, t, sc):
     state = sc.get("state", "file"); rng_ = [(r * 7 + c * 3) % 11 for r in range(8) for c in range(10)]
     fileb = {12, 13, 14, 22, 23, 24, 25, 33, 34, 35}
@@ -793,4 +809,4 @@ def qr_code(P, t, sc):
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code]}
