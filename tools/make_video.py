@@ -21,9 +21,19 @@ rng = random.Random(7)
 
 # ---------- narration ----------
 k = Kokoro(f"{HERE}/tts/kokoro.onnx", f"{HERE}/tts/voices.bin")
+# Pronunciation fixes, applied to the voice only (captions keep the normal spelling).
+# Check new words with: python3 tools/check_say.py episodes/epNN_slug.json
+SAY_FIX = [(r"\bVRAM\b", "vee ram"), (r"\bDRAM\b", "dee ram"), (r"\bRAM\b", "ram"), (r"\bBIOS\b", "bye-oss"),
+           (r"\bPCs\b", "pee sees"), (r"\bCPUs\b", "see pee yous"), (r"\bGPUs\b", "jee pee yous"),
+           (r"\bSSDs\b", "ess ess dees"), (r"\blive (on|in)\b", r"liv \1")]
+def tts_text(say):
+    import re
+    for a, b in SAY_FIX: say = re.sub(a, b, say)
+    return say
+
 parts, scenes, t = [], [], 0.0
 for sc in spec["scenes"]:
-    s, sr = k.create(sc["say"], voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.18), lang="en-us")
+    s, sr = k.create(tts_text(sc.get("tts", sc["say"])), voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.18), lang="en-us")
     dur = len(s) / sr
     scenes.append({**sc, "start": t, "dur": dur})
     parts += [s.astype(np.float32), np.zeros(int(GAP * SR), np.float32)]
