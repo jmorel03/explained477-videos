@@ -1,0 +1,106 @@
+{
+ "voice": "am_michael",
+ "speed": 1.18,
+ "brand": "> @EXPLAINED477",
+ "hook": "YOUR PHONE THINKS TIME\nBEGAN IN 1970",
+ "scenes": [
+  {
+   "draw": "monitor",
+   "cam": [
+    "wide"
+   ],
+   "screen": "00:00:00\nJAN 1 1970",
+   "say": "Your phone thinks time began in nineteen seventy.",
+   "show": "DAY ZERO"
+  },
+  {
+   "draw": "big_text",
+   "big": "1970",
+   "sub": "MIDNIGHT, JANUARY 1",
+   "say": "Not a joke. Most computers measure time as the seconds since midnight, January first, nineteen seventy."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "wide"
+   ],
+   "screen": "1,796,000,000\nSECONDS",
+   "show": "THE COUNTER",
+   "say": "Right now, that counter is about one point eight billion. Every clock you see is just that number, translated."
+  },
+  {
+   "draw": "big_text",
+   "big": "WHY 1970?",
+   "sub": "UNIX NEEDED A START",
+   "say": "Why then? The engineers building Unix around that time needed a starting line, so they picked a recent, round date.",
+   "tts": "Why then? The engineers building you nix around that time needed a starting line, so they picked a recent, round date."
+  },
+  {
+   "draw": "big_text",
+   "big": "2,147,483,647",
+   "sub": "THE 32-BIT LIMIT",
+   "say": "But here's the problem. Lots of older systems store that counter in a thirty-two bit number, and the biggest it can hold is about two point one billion."
+  },
+  {
+   "draw": "big_text",
+   "big": "JAN 19, 2038",
+   "sub": "3:14:07 AM UTC",
+   "fx": "shake",
+   "say": "We hit that limit on January nineteenth, twenty thirty-eight, at three fourteen and seven seconds in the morning.",
+   "show": "THE LIMIT"
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "wide"
+   ],
+   "screen": "DEC 13 1901",
+   "show": "BACK IN TIME",
+   "say": "One second later, the number flips negative, and those computers will think it's December thirteenth, nineteen oh one."
+  },
+  {
+   "draw": "error_window",
+   "title": "SYSTEM CLOCK",
+   "msg": "DATE IS 1901",
+   "say": "Picture security certificates failing, schedules breaking, and devices refusing to work, because the date is over a century in the past.",
+   "show": "CHAOS"
+  },
+  {
+   "draw": "earth",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE 2038 PROBLEM",
+   "say": "It's called the year twenty thirty-eight problem, and it's basically Y2K all over again.",
+   "tts": "It's called the year twenty thirty-eight problem, and it's basically why two kay all over again."
+  },
+  {
+   "draw": "big_text",
+   "big": "64-BIT",
+   "sub": "292 BILLION YEARS",
+   "say": "The fix is a sixty-four bit counter, which won't run out for two hundred ninety-two billion years. That's over twenty times the age of the universe."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "wide"
+   ],
+   "screen": "UPDATED\n64-BIT TIME",
+   "say": "Most modern phones and computers have already switched. But old machines and hidden chips that nobody updates are still counting.",
+   "show": "MOSTLY FIXED"
+  },
+  {
+   "draw": "big_text",
+   "big": "TICK... TICK...",
+   "sub": "2038 IS COMING",
+   "fx": "shake",
+   "say": "So tonight, somewhere, a forgotten computer is quietly ticking toward a date it can't survive."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

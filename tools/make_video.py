@@ -189,7 +189,7 @@ def frame(t):
         draw_hook(d, t)
     elif sc["draw"] != "big_text":
         hp = ease_back((lt - 0.15) / 0.3); fh = ImageFont.truetype(MONO, max(8, int(84 * (0.6 + 0.4 * hp))))
-        if lt > 0.15: centered(d, 1180, sc["show"], fh, GREEN)
+        if lt > 0.15 and sc.get("show"): centered(d, 1180, sc["show"], fh, GREEN)
         if sc.get("sub") and lt > 0.35:
             p = min(1, (lt - 0.35) / 0.3); w = d.textlength(sc["sub"], font=f_small); x = (W - w) / 2; y = 1290 + int(30 * (1 - p))
             col = tuple(int(c * p) for c in YEL)
