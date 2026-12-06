@@ -1,0 +1,114 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "YOUR HARD DRIVE SPINS\n7,200 TIMES A MINUTE",
+ "scenes": [
+  {
+   "draw": "hdd",
+   "cam": [
+    "wide"
+   ],
+   "hdd_label": "7200 RPM",
+   "say": "A hard drive has a metal disk spinning seven thousand two hundred times a minute."
+  },
+  {
+   "draw": "hdd",
+   "cam": [
+    "head"
+   ],
+   "hdd_label": "7200 RPM",
+   "show": "A FEW NANOMETERS",
+   "say": "A tiny arm floats over it, just a few nanometers above the surface. That's thinner than a fingerprint smudge. It reads your data as magnetic patterns."
+  },
+  {
+   "draw": "hdd",
+   "cam": [
+    "platter"
+   ],
+   "hdd_label": "7200 RPM",
+   "show": "HEAD CRASH",
+   "fx": "shake",
+   "say": "That's why bumping a running hard drive can kill it. If the head touches the disk, it can scrape your data right off."
+  },
+  {
+   "draw": "ssd",
+   "cam": [
+    "wide",
+    "chips"
+   ],
+   "show": "NO MOVING PARTS",
+   "say": "An SSD has no moving parts at all. It stores data as electrons trapped in billions of tiny flash memory cells."
+  },
+  {
+   "draw": "bars",
+   "title": "READ SPEED (MB/s)",
+   "log": true,
+   "items": [
+    [
+     "HARD DRIVE",
+     200,
+     "~200"
+    ],
+    [
+     "SATA SSD",
+     550,
+     "~550"
+    ],
+    [
+     "PCIe 4 SSD",
+     7000,
+     "~7,000"
+    ],
+    [
+     "PCIe 5 SSD",
+     14900,
+     "~14,900"
+    ]
+   ],
+   "cam": [
+    "all"
+   ],
+   "tts": "The speed gap is huge. A hard drive reads about two hundred megabytes a second. The newest SSDs read almost fifteen thousand.",
+   "say": "The speed gap is huge. A hard drive reads about two hundred megabytes a second. The newest SSDs read almost fifteen thousand."
+  },
+  {
+   "draw": "big_text",
+   "big": "10 ms\nvs\n0.1 ms",
+   "sub": "TIME TO FIND DATA",
+   "say": "But the real magic is finding data. A hard drive has to swing its arm and wait for the disk to spin around. An SSD just grabs it, often around a hundred times faster."
+  },
+  {
+   "draw": "big_text",
+   "big": "BEST\nUPGRADE",
+   "sub": "FOR AN OLD PC",
+   "say": "That's why swapping in an SSD is the best upgrade you can give an old PC."
+  },
+  {
+   "draw": "ssd",
+   "cam": [
+    "chips"
+   ],
+   "show": "WEAR",
+   "say": "SSDs do wear out slowly, because every write wears the cells a tiny bit. But most people will replace their PC long before that happens."
+  },
+  {
+   "draw": "big_text",
+   "big": "44 TB",
+   "sub": "BIGGEST HARD DRIVE",
+   "say": "So why do hard drives still exist? They're far cheaper per terabyte, and Seagate now ships ones that hold forty-four terabytes, mostly to cloud data centers."
+  },
+  {
+   "draw": "big_text",
+   "big": "SSD: GAMES\nHDD: BACKUPS",
+   "sub": "THE SMART SETUP",
+   "say": "The smart setup: put your system and games on an SSD, and use a hard drive for big files like videos and backups."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

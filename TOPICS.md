@@ -23,6 +23,13 @@
 | 17 | The first webcam watched a coffee pot (Trojan Room, Cambridge) | episodes/ep17_first_webcam_coffee_pot.json |
 | 18 | Why junk email is called spam (Monty Python) | episodes/ep18_why_spam_is_called_spam.json |
 | 19 | Why damaged QR codes still work (Reed-Solomon) | episodes/ep19_damaged_qr_codes_work.json |
+| 20 | The year 2038 problem (Unix time, 32-bit overflow) | episodes/ep20_year_2038_problem.json |
+| 21 | PC parts: the CPU | episodes/ep21_cpu_explained.json |
+| 22 | PC parts: the GPU | episodes/ep22_gpu_explained.json |
+| 23 | PC parts: RAM (XMP/EXPO, dual channel, prices) | episodes/ep23_ram_explained.json |
+| 24 | PC parts: the motherboard | episodes/ep24_motherboard_explained.json |
+| 25 | PC parts: the case (airflow) | episodes/ep25_pc_case_explained.json |
+| 26 | PC parts: SSD vs HDD | episodes/ep26_ssd_vs_hdd_explained.json |
 
 ## Priority list (researched 2026-12-04, make these first)
 

@@ -1,0 +1,99 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "YOUR PC CASE IS\nMORE THAN A BOX",
+ "scenes": [
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide"
+   ],
+   "say": "Your PC case is a lot more than a box."
+  },
+  {
+   "draw": "airflow",
+   "cam": [
+    "case"
+   ],
+   "show": "AIRFLOW",
+   "say": "Its real job is airflow. Every part inside turns electricity into heat, and the case has to get that heat out."
+  },
+  {
+   "draw": "airflow",
+   "cam": [
+    "front"
+   ],
+   "show": "INTAKE",
+   "say": "The usual setup: fans in the front pull cool air in."
+  },
+  {
+   "draw": "airflow",
+   "cam": [
+    "top",
+    "rear"
+   ],
+   "show": "EXHAUST",
+   "say": "Fans in the back and top push the hot air out, which works with nature, because hot air rises."
+  },
+  {
+   "draw": "big_text",
+   "big": "POSITIVE\nPRESSURE",
+   "sub": "A LITTLE MORE IN THAN OUT",
+   "say": "Pull in a bit more air than you push out, and that's called positive pressure. Extra air leaks out of every gap, so dust mostly gets in through the filters."
+  },
+  {
+   "draw": "airflow",
+   "bad": true,
+   "cam": [
+    "inside"
+   ],
+   "show": "THROTTLING",
+   "fx": "shake",
+   "say": "Bad airflow doesn't just make things hot. Your CPU and graphics card slow themselves down when they overheat, so a cramped case can cost you frames."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "gpu"
+   ],
+   "show": "MEASURE FIRST",
+   "say": "Before you buy a case, check three things: how long a graphics card it fits, how tall a CPU cooler, and which motherboard sizes."
+  },
+  {
+   "draw": "sizes",
+   "cam": [
+    "all"
+   ],
+   "show": "MID TOWER",
+   "say": "Mid towers fit full size ATX boards and are the most common. Small cases look great, but they run warmer and are harder to build in.",
+   "tts": "Mid towers fit full size A T X boards and are the most common. Small cases look great, but they run warmer and are harder to build in."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "motherboard"
+   ],
+   "show": "CABLES",
+   "say": "Behind the motherboard there's a hidden space for cables, which keeps things neat and out of the way of your fans."
+  },
+  {
+   "draw": "big_text",
+   "big": "FISH TANK",
+   "sub": "GLASS ON TWO SIDES",
+   "say": "Right now, glass fish tank cases are everywhere. Some new motherboards even put their plugs on the back, so cables disappear."
+  },
+  {
+   "draw": "big_text",
+   "big": "CLEAN YOUR\nFILTERS",
+   "sub": "EVERY COUPLE OF MONTHS",
+   "say": "Last tip: clean your dust filters every couple of months. A clogged filter can choke your whole PC."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

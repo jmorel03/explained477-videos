@@ -1,0 +1,110 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY YOUR GRAPHICS CARD\nHAS THOUSANDS OF CORES",
+ "scenes": [
+  {
+   "draw": "gpu",
+   "cam": [
+    "wide"
+   ],
+   "say": "Your CPU has a handful of cores. A top graphics card has over twenty thousand."
+  },
+  {
+   "draw": "big_text",
+   "big": "8.3 MILLION",
+   "sub": "PIXELS ON A 4K SCREEN",
+   "tts": "A four K screen has about eight point three million pixels and every one needs a new color dozens of times a second.",
+   "say": "A 4K screen has about 8.3 million pixels and every one needs a new color dozens of times a second."
+  },
+  {
+   "draw": "gpu",
+   "open": true,
+   "cam": [
+    "core"
+   ],
+   "show": "THOUSANDS OF CORES",
+   "say": "A CPU core is like a genius solving hard problems one at a time. GPU cores are simpler, but there are thousands of them, all working at once."
+  },
+  {
+   "draw": "big_text",
+   "big": "1 GENIUS\nvs\nAN ARMY",
+   "sub": "SIMPLE MATH, MILLIONS OF TIMES",
+   "say": "For millions of small, simple math problems, like coloring pixels, the army wins."
+  },
+  {
+   "draw": "gpu",
+   "open": true,
+   "cam": [
+    "vram"
+   ],
+   "show": "VRAM",
+   "say": "The card also has its own memory, called VRAM. It holds the textures, models and frames the GPU is working on."
+  },
+  {
+   "draw": "bars",
+   "title": "MEMORY SPEED",
+   "items": [
+    [
+     "SYSTEM RAM",
+     96,
+     "~96 GB/s"
+    ],
+    [
+     "RTX 5090 VRAM",
+     1790,
+     "1,790 GB/s"
+    ]
+   ],
+   "cam": [
+    "all"
+   ],
+   "tts": "And it's fast. The memory on an RTX fifty ninety moves about one point eight terabytes every second. That's more than ten times faster than typical system ram.",
+   "say": "And it's fast. The memory on an RTX 5090 moves about 1.8 terabytes every second. That's more than ten times faster than typical system RAM."
+  },
+  {
+   "draw": "big_text",
+   "big": "RAY TRACING",
+   "sub": "LIGHT, SIMULATED",
+   "say": "Newer cards have special cores for ray tracing, which simulates how light bounces around, so reflections and shadows look real."
+  },
+  {
+   "draw": "big_text",
+   "big": "AI UPSCALING",
+   "sub": "MORE FRAMES",
+   "say": "Other cores run AI. The game is drawn at a lower resolution, then AI sharpens it, for more frames."
+  },
+  {
+   "draw": "psu",
+   "cam": [
+    "wide"
+   ],
+   "watts": "1000W",
+   "show": "575 WATTS",
+   "fx": "shake",
+   "tts": "The RTX fifty ninety is rated at five hundred seventy-five watts, and Nvidia recommends a thousand watt power supply.",
+   "say": "The RTX 5090 is rated at 575 watts, and Nvidia recommends a 1000 watt power supply."
+  },
+  {
+   "draw": "big_text",
+   "big": "AI RUNS\nON GPUs",
+   "sub": "THE SAME ARMY OF CORES",
+   "say": "That same army of cores is why GPUs power AI. Chatbots are trained in warehouses packed with them."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "gpu"
+   ],
+   "show": "NO GPU?",
+   "say": "No graphics card? Many CPUs have basic graphics built in. Fine for videos, not for big games."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

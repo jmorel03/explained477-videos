@@ -17,7 +17,7 @@ Never commit `.mp4` files to `main`. They go on temporary `queue-NNN` branches (
 ## Episode JSON
 
 ```json
-{"voice": "am_michael", "speed": 1.18, "brand": "> @EXPLAINED477", "scenes": [
+{"voice": "am_michael", "speed": 1.15, "brand": "> @EXPLAINED477", "scenes": [
   {"draw": "pc_tower", "cam": ["wide", "cpu"], "labels": {"cpu": "HOT!"}, "show": "HEAT", "sub": "OPTIONAL TAG",
    "fx": "shake", "say": "Narration for this scene."}
 ]}
@@ -30,6 +30,8 @@ Never commit `.mp4` files to `main`. They go on temporary `queue-NNN` branches (
 - Device-specific keys: `screen` (monitor, retro_pc), `disk_label`, `hdd_label`, `chip_label`, `label`, `watts`, `mode` (dram_cell: refresh, leak, off), `moth` (relay), `alarm` (room_computer), `msg` and `title` (error_window), `from`, `to` and `caption` (storage_bar), `open` (gpu: bare board with cores), `hl` (flow: boxes to light up, in order storage, ram, cpu, gpu, screen; netpath: you, wifi, isp, site), `incognito`, `url`, `title` (browser), `level`, `charging`, `screen` (phone), `from`, `to`, `heat`, `label` (battery), `state`: file, deleted, overwritten, trim (disk_blocks), `checked`, `trail` (captcha), `level` (coffee_pot), `damage`, `scan`, `ok` (qr_code), `press` (keyboard: list of key labels that light up in order; every key, plus `homerow` and `combo`, is a camera part).
 - Pronunciation: the voice spells out all-caps words and guesses at words spelled the same but said two ways. `make_video.py` has a `SAY_FIX` list (RAM said "ram", VRAM "vee ram", PCs/CPUs/GPUs/SSDs with their s, "live on/in" said "liv"); add to it when a new word comes out wrong. Before rendering, run `python3 tools/check_say.py episodes/epNN_slug.json` and read every line it prints: each acronym and two-way word with how it will be said. If one is wrong, add it to `SAY_FIX`, or give that scene a `tts` field holding the spoken version (captions keep `say`). Also proofread every `say` for grammar.
 - Write numbers and years as words in `say` ("nineteen eighty three") so the voice reads them well.
+- Voice: speed 1.15 (the user asked for a smoother voice on 2026-12-05; `make_video.py` also softens it with fades, EQ and de-essing unless `"smooth": false`). Non-`big_text` scenes should have a `show` label.
+- New drawings: `bars` (`items`: [[label, value, text], ...], `title`, `log`), `airflow` (case fans; `bad`), `sizes` (motherboard sizes to scale), `phone_back` (`taps`, `label`).
 - Aim for 11–13 scenes and about 200–230 words. The video must come out between 60 and 90 seconds; `make_video.py` prints the length.
 - Change drawing or camera every scene. Use `fx: shake` on one or two dramatic lines.
 - End every episode with: `{"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS", "say": "Follow for more computer secrets hiding in plain sight."}`

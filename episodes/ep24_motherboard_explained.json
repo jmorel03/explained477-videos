@@ -1,0 +1,104 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE MOST IMPORTANT PART\nNOBODY TALKS ABOUT",
+ "scenes": [
+  {
+   "draw": "motherboard",
+   "cam": [
+    "wide"
+   ],
+   "say": "The motherboard is the most important part nobody talks about."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "board"
+   ],
+   "show": "THE NERVOUS SYSTEM",
+   "say": "Every part of your PC plugs into it, and it's the reason they can talk to each other at all."
+  },
+  {
+   "draw": "big_text",
+   "big": "6-10 LAYERS",
+   "sub": "OF COPPER INSIDE",
+   "say": "It looks flat, but it's really a sandwich of copper layers, often six to ten, with thousands of tiny traces carrying signals between your parts."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "socket"
+   ],
+   "show": "THE SOCKET",
+   "say": "The socket holds your CPU, and it decides which processors your board can use."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "power"
+   ],
+   "show": "POWER STAGES",
+   "tts": "Around the socket are power stages, called V R Ms. They take twelve volts from your power supply and turn it into the roughly one volt your CPU runs on, very precisely.",
+   "say": "Around the socket are power stages, called VRMs. They take twelve volts from your power supply and turn it into the roughly one volt your CPU runs on, very precisely."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "ram_slots"
+   ],
+   "show": "RAM SLOTS",
+   "say": "These are the RAM slots, wired straight to the CPU for speed."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "pcie"
+   ],
+   "show": "PCI EXPRESS",
+   "tts": "The long slot is P C I express, where your graphics card goes. The top one is usually wired directly to the CPU too.",
+   "say": "The long slot is PCI Express, where your graphics card goes. The top one is usually wired directly to the CPU too."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "m2"
+   ],
+   "show": "M.2",
+   "tts": "These small M dot two slots hold the fastest SSDs, lying flat right on the board.",
+   "say": "These small M.2 slots hold the fastest SSDs, lying flat right on the board."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "chipset"
+   ],
+   "show": "CHIPSET",
+   "say": "The chipset is a traffic controller. It handles your USB ports, extra drives and other connections."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "bios"
+   ],
+   "show": "BIOS",
+   "fx": "shake",
+   "say": "And a tiny chip holds the BIOS, the first program that runs when you press power. A coin battery keeps your clock ticking, even when the PC is unplugged."
+  },
+  {
+   "draw": "sizes",
+   "cam": [
+    "all"
+   ],
+   "show": "3 SIZES",
+   "tts": "Boards come in three main sizes: A T X, micro A T X, and mini I T X. Smaller boards fit smaller cases, but usually have fewer slots.",
+   "say": "Boards come in three main sizes: ATX, micro ATX, and mini ITX. Smaller boards fit smaller cases, but usually have fewer slots."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

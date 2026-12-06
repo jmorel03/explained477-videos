@@ -33,13 +33,24 @@ def tts_text(say):
 
 parts, scenes, t = [], [], 0.0
 for sc in spec["scenes"]:
-    s, sr = k.create(tts_text(sc.get("tts", sc["say"])), voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.18), lang="en-us")
+    s, sr = k.create(tts_text(sc.get("tts", sc["say"])), voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.12), lang="en-us")
     dur = len(s) / sr
     scenes.append({**sc, "start": t, "dur": dur})
-    parts += [s.astype(np.float32), np.zeros(int(GAP * SR), np.float32)]
+    s = s.astype(np.float32); fl = int(0.015 * sr)  # tiny fades so lines start and stop softly
+    s[:fl] *= np.linspace(0, 1, fl); s[-fl:] *= np.linspace(1, 0, fl)
+    parts += [s, np.zeros(int(GAP * SR), np.float32)]
     t += dur + GAP
 total = t + 0.5
 voice = np.concatenate(parts + [np.zeros(int(0.5 * SR), np.float32)])
+if spec.get("smooth", True):  # warmer, softer voice: cut rumble and harshness, tame "s" sounds, even out loudness
+    sf.write(out + ".raw.wav", voice, SR)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out + ".raw.wav", "-af",
+                    "highpass=f=70,equalizer=f=160:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.5:g=-2.5,"
+                    "deesser=i=0.5,acompressor=threshold=0.1:ratio=2.5:attack=10:release=180:makeup=1.6,lowpass=f=11500",
+                    "-ar", str(SR), out + ".smooth.wav"], check=True)
+    v2, _ = sf.read(out + ".smooth.wav", dtype="float32")
+    voice = np.pad(v2, (0, max(0, len(voice) - len(v2))))[:len(voice)]
+    os.remove(out + ".raw.wav"); os.remove(out + ".smooth.wav")
 
 # ---------- background beat (synth, royalty free) ----------
 n = len(voice); tt = np.arange(n) / SR; bpm = 112; beat = 60 / bpm

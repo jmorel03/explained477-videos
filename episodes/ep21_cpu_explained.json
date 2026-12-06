@@ -1,0 +1,100 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "YOUR CPU MAKES BILLIONS\nOF DECISIONS A SECOND",
+ "scenes": [
+  {
+   "draw": "cpu_chip",
+   "cam": [
+    "wide"
+   ],
+   "say": "Your CPU makes billions of decisions every single second."
+  },
+  {
+   "draw": "cpu_chip",
+   "cam": [
+    "die"
+   ],
+   "show": "THE BRAIN",
+   "say": "Under the metal lid is a tiny slice of silicon packed with billions of transistors. Each one is a microscopic on and off switch."
+  },
+  {
+   "draw": "big_text",
+   "big": "1 0 1 1 0",
+   "sub": "ON / OFF",
+   "say": "Every app, game and video you've ever used gets broken down into those ons and offs."
+  },
+  {
+   "draw": "cpu_chip",
+   "cam": [
+    "core"
+   ],
+   "labels": {
+    "core": "CORE"
+   },
+   "show": "CORES",
+   "say": "The chip is split into cores. Each core is its own worker, so an eight core CPU can work on eight jobs at the same time."
+  },
+  {
+   "draw": "big_text",
+   "big": "5 GHz",
+   "sub": "5 BILLION TICKS EVERY SECOND",
+   "say": "Clock speed is how fast each core ticks. Five gigahertz means five billion ticks every second."
+  },
+  {
+   "draw": "big_text",
+   "big": "FETCH\nDECODE\nEXECUTE",
+   "sub": "EVERY TICK",
+   "say": "On each tick, a core grabs an instruction, figures out what it means, and runs it."
+  },
+  {
+   "draw": "cpu_chip",
+   "cam": [
+    "wide",
+    "die"
+   ],
+   "labels": {
+    "die": "CACHE"
+   },
+   "show": "CACHE",
+   "say": "Waiting for data is slow, so the CPU keeps a small, super fast memory right on the chip, called cache. It's dozens of times quicker than reaching out to your RAM."
+  },
+  {
+   "draw": "cooler",
+   "cam": [
+    "wide",
+    "paste"
+   ],
+   "show": "HEAT",
+   "fx": "shake",
+   "say": "All that switching makes heat. That's why a CPU needs a cooler and thermal paste. If it gets too hot, it slows itself down to stay safe. That's called throttling."
+  },
+  {
+   "draw": "big_text",
+   "big": "3 nm",
+   "sub": "A NAME, NOT A SIZE",
+   "say": "Chips get called three nanometer or five nanometer, but those names are mostly marketing now, and they don't match any real measurement on the chip."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "socket"
+   ],
+   "show": "THE SOCKET",
+   "say": "A CPU only fits the matching socket on a motherboard. AMD and Intel use different sockets, so you have to choose them together."
+  },
+  {
+   "draw": "big_text",
+   "big": "GAMING?\nFAST CORES",
+   "sub": "EDITING? MORE CORES",
+   "say": "For gaming, fast cores matter most. For video editing and 3D work, more cores win."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

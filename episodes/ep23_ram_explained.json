@@ -1,0 +1,115 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "YOU'RE PROBABLY USING\nYOUR RAM WRONG",
+ "scenes": [
+  {
+   "draw": "ram_stick",
+   "cam": [
+    "wide"
+   ],
+   "say": "You're probably using your RAM wrong, and it's costing you speed."
+  },
+  {
+   "draw": "flow",
+   "hl": [
+    "storage",
+    "ram"
+   ],
+   "cam": [
+    "wide"
+   ],
+   "show": "YOUR DESK",
+   "say": "First, what RAM is. Your storage is a giant filing cabinet. RAM is your desk. What you're using right now sits on the desk, because it's faster to reach."
+  },
+  {
+   "draw": "bars",
+   "title": "SPEED",
+   "log": true,
+   "items": [
+    [
+     "RAM (2 STICKS)",
+     96000,
+     "~96 GB/s"
+    ],
+    [
+     "FAST SSD",
+     7000,
+     "~7 GB/s"
+    ],
+    [
+     "HARD DRIVE",
+     200,
+     "~0.2 GB/s"
+    ]
+   ],
+   "cam": [
+    "all"
+   ],
+   "say": "Even a fast SSD is many times slower than RAM, and a hard drive is hundreds of times slower."
+  },
+  {
+   "draw": "dram_cell",
+   "mode": "refresh",
+   "cam": [
+    "wide"
+   ],
+   "show": "REFRESH",
+   "say": "Each bit in RAM is a tiny electric charge that leaks away, so RAM refreshes itself constantly. Cut the power, and everything disappears."
+  },
+  {
+   "draw": "big_text",
+   "big": "XMP / EXPO",
+   "sub": "TURN IT ON IN BIOS",
+   "fx": "shake",
+   "tts": "Now the mistake. Fast ram doesn't run at its advertised speed out of the box. You have to turn on a setting called X M P, or expo, in your bye-oss. Otherwise it runs at a slower default.",
+   "say": "Now the mistake. Fast RAM doesn't run at its advertised speed out of the box. You have to turn on a setting called XMP, or EXPO, in your BIOS. Otherwise it runs at a slower default."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "ram_slots"
+   ],
+   "show": "DUAL CHANNEL",
+   "say": "Mistake number two: using one stick. Two sticks run in dual channel, which doubles the lanes between your RAM and your CPU."
+  },
+  {
+   "draw": "motherboard",
+   "cam": [
+    "wide",
+    "ram_slots"
+   ],
+   "labels": {
+    "ram_slots": "SLOTS 2 + 4"
+   },
+   "show": "CHECK THE MANUAL",
+   "say": "And on a board with four slots, the manual usually says to use the second and fourth slots, not the two right next to each other."
+  },
+  {
+   "draw": "big_text",
+   "big": "6000 MT/s",
+   "sub": "SPEED  +  CL = LATENCY",
+   "tts": "Speed is listed in mega transfers per second, like six thousand. The C L number is latency, and lower is better.",
+   "say": "Speed is listed in megatransfers per second, like six thousand. The CL number is latency, and lower is better."
+  },
+  {
+   "draw": "big_text",
+   "big": "16 GB\n32 GB",
+   "sub": "MINIMUM / SWEET SPOT",
+   "say": "How much do you need? Sixteen gigabytes is the minimum for gaming today. Thirty-two is the comfortable spot."
+  },
+  {
+   "draw": "big_text",
+   "big": "PRICES\nSOARING",
+   "sub": "THANKS, AI",
+   "say": "And if RAM feels expensive right now, you're not imagining it. AI data centers are buying up so much memory that some prices have more than doubled."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

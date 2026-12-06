@@ -806,7 +806,59 @@ def qr_code(P, t, sc):
     return {"code": (x0 - 50, y0 - 50, x0 + S + 50, y0 + S + 50), "finder": (x0 - 20, y0 - 20, x0 + 7 * cell + 20, y0 + 7 * cell + 20),
             "damage": (x0 + S * 0.5, y0 + S * 0.5, x0 + S + 20, y0 + S + 20)}
 
+def _arrow(P, x0, y0, x1, y1, col, w=10):
+    P.line([(x0, y0), (x1, y1)], fill=col, w=w)
+    a = math.atan2(y1 - y0, x1 - x0); L = 34
+    P.poly([(x1 + 10 * math.cos(a), y1 + 10 * math.sin(a)), (x1 - L * math.cos(a - 0.5), y1 - L * math.sin(a - 0.5)),
+            (x1 - L * math.cos(a + 0.5), y1 - L * math.sin(a + 0.5))], fill=col, outline=None)
+
+def bars(P, t, sc):
+    """Labelled bars that grow in. items: [[label, value, text], ...]; log: use a log scale."""
+    items = sc.get("items", [["A", 1, "1"], ["B", 10, "10"]]); n = len(items)
+    vals = [math.log10(max(1, v)) + 1 if sc.get("log") else v for _, v, _ in items]; vm = max(vals)
+    gap = min(260, 760 / max(1, n)); y0 = 560 - gap * (n - 1) / 2; parts = {}
+    if sc.get("title"): P.text(500, y0 - 150, sc["title"], 50, fill=CY)
+    for i, ((lab, v, txt), vv) in enumerate(zip(items, vals)):
+        y = y0 + i * gap; g = min(1, max(0, (t - 0.3 - i * 0.35) / 0.8)); g = 1 - (1 - g) ** 3
+        col = [RED, YEL, CY, GREEN, GREEN][min(4, int(4 * vv / vm))] if sc.get("ramp", True) else GREEN
+        P.text(60, y - 50, lab, 50, fill=WHITE, anchor="lm")
+        P.rect(60, y - 10, 940, y + 70, fill=DARK, outline=(40, 90, 60), w=3, r=12)
+        if g > 0: P.rect(60, y - 10, 60 + 880 * vv / vm * g, y + 70, fill=col, outline=None, r=12)
+        P.text(940, y - 50, txt, 48, fill=col, anchor="rm"); parts[f"bar{i}"] = (40, y - 100, 960, y + 90)
+    parts["all"] = (30, y0 - 200, 970, y0 + gap * (n - 1) + 100)
+    return parts
+
+def airflow(P, t, sc):
+    P.rect(200, 120, 800, 900, fill=FILL, outline=METAL, w=8, r=16)
+    P.rect(450, 230, 740, 560, fill=FILL2, outline=(60, 110, 90), w=3, r=6)  # motherboard
+    P.rect(540, 330, 640, 430, fill=DARK, outline=GREEN, w=3)
+    P.rect(460, 600, 760, 660, fill=FILL2, outline=GREEN, w=3, r=6); P.text(610, 630, "GPU", 26, fill=GREEN)
+    P.rect(220, 760, 520, 880, fill=FILL2, outline=METAL, w=3, r=6); P.text(370, 820, "PSU", 26, fill=METAL)
+    for y in (290, 470, 650): fan(P, 235, y, 70, t * 9, col=CY)
+    fan(P, 770, 330, 60, -t * 9, col=RED)
+    for x in (420, 600): fan(P, x, 150, 55, t * 9, col=RED)
+    m = (t * 0.9) % 1; bad = sc.get("bad")
+    for y in (290, 470, 650):
+        x = 120 + 140 * m
+        _arrow(P, x - 70, y, x + (60 if not bad else 20), y, CY)
+    for k in range(3):
+        f = (t * 0.7 + k / 3) % 1
+        P.circle(300 + 330 * f, 600 - 250 * f, 9, fill=YEL, outline=None)
+    _arrow(P, 830 + 60 * m, 330, 900 + 60 * m, 330, RED); _arrow(P, 420, 80 - 40 * m, 420, 40 - 40 * m, RED)
+    _arrow(P, 600, 80 - 40 * m, 600, 40 - 40 * m, RED)
+    P.text(250, 960, "COOL IN", 34, fill=CY); P.text(760, 960, "HOT OUT", 34, fill=RED)
+    return {"front": (100, 200, 400, 740), "rear": (680, 230, 960, 430), "top": (330, 0, 690, 260), "inside": (400, 200, 800, 700), "case": (100, 0, 960, 1000)}
+
+def sizes(P, t, sc):
+    """Motherboard form factors drawn to scale (ATX 305x244mm, micro-ATX 244x244, mini-ITX 170x170)."""
+    k = 2.6; x0, y0 = 183, 175
+    for name, w_, h_, col in (("ATX", 244, 305, GREEN), ("MICRO-ATX", 244, 244, CY), ("MINI-ITX", 170, 170, YEL)):
+        P.rect(x0, y0, x0 + w_ * k, y0 + h_ * k, fill=None, outline=col, w=6, r=6)
+        P.text(x0 + w_ * k - 16, y0 + h_ * k - 36, name, 46, fill=col, anchor="rm")
+    P.text(500, 115, "TO SCALE", 46, fill=WHITE)
+    return {"atx": (160, 150, 840, 990), "itx": (160, 150, 650, 640), "all": (60, 80, 940, 1000)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes]}
