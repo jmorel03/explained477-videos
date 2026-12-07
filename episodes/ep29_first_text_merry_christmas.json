@@ -1,0 +1,100 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE FIRST TEXT EVER\nSAID MERRY CHRISTMAS",
+ "scenes": [
+  {
+   "draw": "brick_phone",
+   "cam": [
+    "screen"
+   ],
+   "screen": "MERRY\nCHRISTMAS",
+   "say": "The first text message ever sent said merry Christmas."
+  },
+  {
+   "draw": "big_text",
+   "big": "DEC 3, 1992",
+   "sub": "ENGLAND",
+   "say": "It was sent on December third, nineteen ninety-two, in England."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "screen": "> MERRY CHRISTMAS",
+   "show": "FROM A COMPUTER",
+   "say": "A twenty-two year old engineer named Neil Papworth typed it, and here's the twist: he sent it from a computer, not a phone."
+  },
+  {
+   "draw": "big_text",
+   "big": "SEMA GROUP",
+   "sub": "BUILDING IT FOR VODAFONE",
+   "say": "He worked for a company called Sema Group, which was building a messaging system for the phone network Vodafone."
+  },
+  {
+   "draw": "brick_phone",
+   "cam": [
+    "phone"
+   ],
+   "screen": "MERRY\nCHRISTMAS",
+   "show": "RECEIVE ONLY",
+   "say": "Back then, phones couldn't send texts at all. They could only receive them."
+  },
+  {
+   "draw": "brick_phone",
+   "cam": [
+    "screen"
+   ],
+   "screen": "MERRY\nCHRISTMAS",
+   "label": "ORBITEL 901",
+   "show": "THE PARTY",
+   "say": "It went to Richard Jarvis, a director at Vodafone, who was at the office Christmas party, holding a chunky Orbitel nine oh one."
+  },
+  {
+   "draw": "big_text",
+   "big": "NO REPLY",
+   "sub": "HE COULDN'T",
+   "fx": "shake",
+   "say": "He never replied, because he physically couldn't."
+  },
+  {
+   "draw": "big_text",
+   "big": "JUST A\nTEST",
+   "sub": "NOBODY SAW IT COMING",
+   "say": "It was just a test of the system. Nobody expected texting to become one of the most popular things people do with a phone."
+  },
+  {
+   "draw": "big_text",
+   "big": "BILLIONS",
+   "sub": "OF TEXTS EVERY DAY",
+   "say": "Today, billions of texts are sent every single day."
+  },
+  {
+   "draw": "big_text",
+   "big": "160",
+   "sub": "THE TEXT LIMIT",
+   "say": "And why were texts limited to one hundred and sixty characters? A German engineer named Friedhelm Hillebrand typed out sample sentences and questions, and found almost all of them fit in one hundred and sixty."
+  },
+  {
+   "draw": "big_text",
+   "big": "\u20ac107,000",
+   "sub": "SOLD AS AN NFT IN 2021",
+   "tts": "And in twenty twenty-one, Vodafone auctioned that very message as an N F T. It sold for one hundred and seven thousand euros, and the money went to the United Nations refugee agency.",
+   "say": "And in twenty twenty-one, Vodafone auctioned that very message as an NFT. It sold for one hundred and seven thousand euros, and the money went to the United Nations refugee agency."
+  },
+  {
+   "draw": "big_text",
+   "big": "15\nCHARACTERS",
+   "sub": "MERRY CHRISTMAS",
+   "say": "Not bad for fifteen characters."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

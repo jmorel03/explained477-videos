@@ -1,0 +1,97 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "IS YOUR PHONE\nLISTENING TO YOU?",
+ "scenes": [
+  {
+   "draw": "mic_phone",
+   "cam": [
+    "mic"
+   ],
+   "say": "Is your phone secretly listening to you?"
+  },
+  {
+   "draw": "big_text",
+   "big": "YOU SAY IT.\nYOU SEE AN AD.",
+   "sub": "COINCIDENCE?",
+   "say": "You talk about something, and an hour later you see an ad for it. It feels like proof."
+  },
+  {
+   "draw": "mic_phone",
+   "cam": [
+    "phone"
+   ],
+   "label": "17,000 APPS",
+   "show": "THE TEST",
+   "say": "In twenty eighteen, researchers at Northeastern University tested over seventeen thousand Android apps, watching for any secret audio being sent out."
+  },
+  {
+   "draw": "mic_phone",
+   "listening": false,
+   "cam": [
+    "mic"
+   ],
+   "show": "NOTHING FOUND",
+   "say": "They didn't find a single app secretly recording sound and sending it away."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "screen": "SCREEN\nRECORDED",
+   "level": 60,
+   "show": "BUT...",
+   "fx": "shake",
+   "say": "But they found something creepier. Some apps were recording what was on the screen and sending it to another company."
+  },
+  {
+   "draw": "big_text",
+   "big": "\"ACTIVE\nLISTENING\"",
+   "sub": "A LEAKED 2024 SALES PITCH",
+   "say": "Then in twenty twenty-four, a leaked sales pitch from a marketing company claimed it could target ads using what people say near their devices. Google dropped the company as a partner."
+  },
+  {
+   "draw": "big_text",
+   "big": "DID IT\nWORK?",
+   "sub": "STILL UNCLEAR",
+   "say": "Whether it ever actually worked is still unclear."
+  },
+  {
+   "draw": "netpath",
+   "hl": [
+    "you",
+    "isp",
+    "site"
+   ],
+   "cam": [
+    "all"
+   ],
+   "show": "THE REAL ANSWER",
+   "say": "The real answer is less spooky, but maybe worse. Apps and websites already track what you search, what you buy, and where you go."
+  },
+  {
+   "draw": "big_text",
+   "big": "PREDICTED,\nNOT HEARD",
+   "sub": "DATA, NOT A MICROPHONE",
+   "say": "Put all that together, and ad systems can guess what you'll talk about before you even say it."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "screen": "PRIVACY\nMicrophone",
+   "level": 60,
+   "show": "CHECK THIS",
+   "say": "Still worried? Open your privacy settings, check which apps have microphone access, and turn off the ones that don't need it."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

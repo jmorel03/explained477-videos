@@ -1,0 +1,91 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WI-FI DOESN'T STAND\nFOR ANYTHING",
+ "scenes": [
+  {
+   "draw": "router",
+   "cam": [
+    "router"
+   ],
+   "say": "Wi-Fi doesn't stand for anything."
+  },
+  {
+   "draw": "big_text",
+   "big": "WIRELESS\nFIDELITY?",
+   "sub": "NOPE",
+   "say": "Most people think it means wireless fidelity. It doesn't. It's a made up name."
+  },
+  {
+   "draw": "big_text",
+   "big": "IEEE\n802.11b",
+   "sub": "THE OFFICIAL NAME",
+   "tts": "In nineteen ninety-nine, the technology's official name was I triple E, eight oh two dot eleven B. Imagine asking a coffee shop for that password.",
+   "say": "In nineteen ninety-nine, the technology's official name was IEEE 802.11b. Imagine asking a coffee shop for that password."
+  },
+  {
+   "draw": "router",
+   "cam": [
+    "waves"
+   ],
+   "show": "TOO TECHNICAL",
+   "say": "The companies behind it knew nobody would get excited about that, so they hired a branding agency called Interbrand."
+  },
+  {
+   "draw": "big_text",
+   "big": "10 NAMES",
+   "sub": "WI-FI WON",
+   "say": "Interbrand came back with about ten options. Wi-Fi won, a catchy play on hi-fi, like a hi-fi stereo."
+  },
+  {
+   "draw": "big_text",
+   "big": "\"THE STANDARD\nFOR WIRELESS\nFIDELITY\"",
+   "sub": "THE MISTAKE",
+   "fx": "shake",
+   "say": "Then came the mistake. The group added a slogan: the standard for wireless fidelity. So everyone assumed that's what Wi-Fi meant."
+  },
+  {
+   "draw": "big_text",
+   "big": "NOT AN\nACRONYM",
+   "sub": "PHIL BELANGER, WI-FI ALLIANCE",
+   "say": "Phil Belanger, one of the founders of the Wi-Fi Alliance, later called that slogan a mistake. He said Wi-Fi isn't an acronym, and it has no meaning."
+  },
+  {
+   "draw": "big_text",
+   "big": "WECA",
+   "sub": "THE GROUP'S OLD NAME",
+   "say": "Even the group itself had a clunky name: the Wireless Ethernet Compatibility Alliance. In two thousand two, it renamed itself after its own invented word, the Wi-Fi Alliance."
+  },
+  {
+   "draw": "router",
+   "cam": [
+    "router"
+   ],
+   "label": "Wi-Fi 7",
+   "show": "NOW: NUMBERS",
+   "say": "The slogan was quietly dropped. Today, new versions just get numbers, like Wi-Fi six and Wi-Fi seven."
+  },
+  {
+   "draw": "big_text",
+   "big": "RADIO",
+   "sub": "THAT'S ALL IT IS",
+   "say": "So what is Wi-Fi really? Radio waves, the same kind your car radio uses, just at a much higher frequency."
+  },
+  {
+   "draw": "router",
+   "cam": [
+    "waves",
+    "router"
+   ],
+   "show": "DATA \u2194 RADIO",
+   "say": "Your router turns data into radio signals, and your phone turns them back into data, millions of times a second."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

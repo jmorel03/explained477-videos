@@ -1,0 +1,105 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "BLUETOOTH IS NAMED\nAFTER A VIKING KING",
+ "scenes": [
+  {
+   "draw": "runes",
+   "mode": "merge",
+   "cam": [
+    "logo"
+   ],
+   "say": "Bluetooth is named after a Viking king."
+  },
+  {
+   "draw": "big_text",
+   "big": "HARALD\nBLUETOOTH",
+   "sub": "KING OF DENMARK, 900s",
+   "say": "His name was Harald Bluetooth, a king of Denmark more than a thousand years ago."
+  },
+  {
+   "draw": "big_text",
+   "big": "JELLING\nSTONES",
+   "sub": "HIS RUNESTONE STILL STANDS",
+   "say": "You can still visit the giant runestone he raised in Jelling, Denmark, which boasts that he made the Danes Christian."
+  },
+  {
+   "draw": "big_text",
+   "big": "A BLUE\nTOOTH?",
+   "sub": "THE LEGEND",
+   "say": "The nickname? The most popular story is that he had a dead tooth that looked bluish gray."
+  },
+  {
+   "draw": "big_text",
+   "big": "THE\nUNITER",
+   "sub": "DENMARK + NORWAY",
+   "say": "He's famous for bringing the Danes together as one people, and for taking control of Norway."
+  },
+  {
+   "draw": "big_text",
+   "big": "1990s",
+   "sub": "A WIRELESS PROJECT",
+   "say": "Fast forward to the late nineteen nineties. Companies like Intel, Ericsson and Nokia were building a short range wireless way to connect devices, and needed a code name."
+  },
+  {
+   "draw": "big_text",
+   "big": "A VIKING\nNOVEL",
+   "sub": "JIM KARDACH, INTEL",
+   "say": "Intel engineer Jim Kardach had been reading a novel about Vikings, and he suggested Bluetooth. The king united Scandinavia, and this tech would unite computers and phones."
+  },
+  {
+   "draw": "big_text",
+   "big": "TEMPORARY",
+   "sub": "UNTIL MARKETING FOUND BETTER",
+   "say": "It was only meant to be a placeholder until marketing found something better. They never did."
+  },
+  {
+   "draw": "big_text",
+   "big": "PAN",
+   "sub": "THE PLANNED REAL NAME",
+   "say": "The plan was to launch it as PAN, short for personal area networking. But it couldn't be trademarked in time, so Bluetooth stuck.",
+   "tts": "The plan was to launch it as pan, short for personal area networking. But it couldn't be trademarked in time, so Bluetooth stuck."
+  },
+  {
+   "draw": "runes",
+   "mode": "H",
+   "cam": [
+    "rune"
+   ],
+   "show": "H",
+   "say": "And the logo? It's his initials in Viking runes. This one is H."
+  },
+  {
+   "draw": "runes",
+   "mode": "B",
+   "cam": [
+    "rune"
+   ],
+   "show": "B",
+   "say": "This one is B."
+  },
+  {
+   "draw": "runes",
+   "mode": "merge",
+   "cam": [
+    "logo"
+   ],
+   "show": "H + B",
+   "fx": "shake",
+   "say": "Put them together, and you get the Bluetooth logo."
+  },
+  {
+   "draw": "big_text",
+   "big": "1000+\nYEARS",
+   "sub": "STILL UNITING THINGS",
+   "say": "So every time you connect your earbuds, you're using a Viking king's name, more than a thousand years later."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

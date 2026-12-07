@@ -858,7 +858,90 @@ def sizes(P, t, sc):
     P.text(500, 115, "TO SCALE", 46, fill=WHITE)
     return {"atx": (160, 150, 840, 990), "itx": (160, 150, 650, 640), "all": (60, 80, 940, 1000)}
 
+def usb_plug(P, t, sc):
+    """USB-A plug moving toward a port. state: wrong (bounces off), right (slides in), usbc (oval, either way)."""
+    st = sc.get("state", "wrong")
+    P.rect(250, 120, 750, 360, fill=FILL, outline=METAL, w=6, r=10)  # port housing
+    if st == "usbc":
+        P.rect(330, 190, 670, 290, fill=DARK, outline=CY, w=6, r=50); P.rect(390, 228, 610, 252, fill=CY, outline=None, r=8)
+        P.text(500, 80, "USB-C", 46, fill=CY)
+    else:
+        P.rect(300, 170, 700, 310, fill=DARK, outline=GREEN, w=5, r=4); P.rect(320, 180, 680, 225, fill=FILL2, outline=GREEN, w=3)
+        P.text(500, 80, "PORT", 40, fill=METAL)
+    k = (t * 0.8) % 1.0
+    if st == "wrong": y = 650 - 260 * math.sin(math.pi * min(1, k * 1.3))
+    else: y = 650 - 280 * min(1, k * 1.6)
+    flip = st == "wrong" and int(t * 0.8) % 2 == 1
+    if st == "usbc":
+        P.rect(360, y - 130, 640, y + 20, fill=FILL2, outline=CY, w=5, r=40)
+    else:
+        P.rect(320, y - 140, 680, y, fill=FILL2, outline=GREEN, w=5, r=4)
+        yb = y - 100 if not flip else y - 40
+        P.rect(340, yb - 25, 660, yb + 25, fill=WHITE if not flip else YEL, outline=None)
+    P.rect(380, y, 620, y + 260, fill=FILL, outline=METAL, w=5, r=14); P.line([(500, y + 260), (500, 1000)], fill=METAL, w=22)
+    if st == "wrong" and k > 0.25 and k < 0.6: P.text(820, 420, "X", 120, fill=RED)
+    if st != "wrong" and k > 0.6: P.text(820, 420, "OK", 90, fill=GREEN)
+    return {"port": (220, 40, 780, 400), "plug": (280, 300, 720, 950), "all": (150, 30, 900, 980)}
+
+def runes(P, t, sc):
+    """Bluetooth's runes: mode H (Hagall), B (Bjarkan), both side by side, or merge (the logo)."""
+    mode = sc.get("mode", "merge")
+    def hag(cx, col, w=16):
+        P.line([(cx, 220), (cx, 780)], fill=col, w=w); P.line([(cx - 150, 380), (cx + 150, 620)], fill=col, w=w); P.line([(cx + 150, 380), (cx - 150, 620)], fill=col, w=w)
+    def bjk(cx, col, w=16):
+        P.line([(cx, 220), (cx, 780)], fill=col, w=w)
+        P.line([(cx, 220), (cx + 170, 360), (cx, 500), (cx + 170, 640), (cx, 780)], fill=col, w=w)
+    if mode == "H": hag(500, YEL); P.text(500, 880, "H  (HAGALL)", 48, fill=YEL)
+    elif mode == "B": bjk(440, CY); P.text(500, 880, "B  (BJARKAN)", 48, fill=CY)
+    elif mode == "both": hag(290, YEL); bjk(640, CY); P.text(290, 880, "H", 60, fill=YEL); P.text(700, 880, "B", 60, fill=CY)
+    else:
+        f = min(1, max(0, t - 0.4) / 1.2)
+        P.rect(310, 140, 690, 860, fill=(20, 70, 160) if f > 0.6 else None, outline=CY if f > 0.6 else None, w=6, r=190)
+        hag(500 - 180 * (1 - f), YEL if f < 1 else WHITE, 14); bjk(470 + 200 * (1 - f), CY if f < 1 else WHITE, 14)
+        if f >= 1: P.text(500, 940, "H + B", 48, fill=WHITE)
+    return {"rune": (150, 180, 850, 920), "logo": (260, 120, 740, 980)}
+
+def router(P, t, sc):
+    P.rect(260, 640, 740, 800, fill=FILL, outline=METAL, w=6, r=20)
+    for x in (330, 670): P.line([(x, 640), (x, 420)], fill=METAL, w=14)
+    for i in range(5): P.circle(360 + i * 70, 720, 12, fill=GREEN if blink(t, 2, i * 0.2) else FILL2, outline=None)
+    for k in range(4):
+        f = (t * 0.6 + k / 4) % 1; r = 80 + 420 * f
+        a = [(500 + r * math.cos(math.radians(d)), 600 - r * math.sin(math.radians(d))) for d in range(40, 141, 5)]
+        if f < 0.95: P.line(a, fill=CY if f < 0.6 else (40, 110, 140), w=10)
+    P.text(500, 880, sc.get("label", "Wi-Fi"), 60, fill=CY)
+    return {"router": (220, 380, 780, 830), "waves": (100, 60, 900, 640)}
+
+def brick_phone(P, t, sc):
+    P.line([(600, 230), (600, 60)], fill=METAL, w=18); P.circle(600, 55, 16, fill=METAL, outline=None)
+    P.rect(360, 220, 640, 960, fill=FILL, outline=METAL, w=8, r=30)
+    P.rect(390, 270, 610, 420, fill=(150, 190, 120), outline=(60, 90, 50), w=4, r=6)
+    lines = sc.get("screen", "").split("\n"); n = int(t * 14)
+    shown = []
+    for l in lines: shown.append(l[:max(0, n)]); n -= len(l)
+    for i, l in enumerate(shown): P.text(400, 300 + i * 40, l, 30, fill=(20, 40, 20), anchor="lm")
+    for r in range(4):
+        for c in range(3): P.rect(400 + c * 75, 470 + r * 95, 460 + c * 75, 530 + r * 95, fill=FILL2, outline=(60, 110, 90), w=3, r=8)
+    P.text(500, 900, sc.get("label", "1992"), 36, fill=YEL)
+    return {"screen": (370, 250, 630, 440), "phone": (330, 30, 670, 980)}
+
+def mic_phone(P, t, sc):
+    P.rect(290, 60, 710, 940, fill=FILL, outline=METAL, w=8, r=50); P.rect(315, 130, 685, 860, fill=DARK, outline=(60, 110, 90), w=3, r=20)
+    on = sc.get("listening", True); col = RED if on else GREEN
+    P.rect(450, 330, 550, 520, fill=None, outline=col, w=12, r=50)
+    P.line([(410, 470), (410, 520), (450, 570), (550, 570), (590, 520), (590, 470)], fill=col, w=10); P.line([(500, 570), (500, 640)], fill=col, w=10)
+    P.line([(450, 640), (550, 640)], fill=col, w=10)
+    if on:
+        for k in range(3):
+            f = (t * 0.9 + k / 3) % 1; r = 130 + 160 * f
+            for sgn in (-1, 1):
+                a = [(500 + sgn * r * math.cos(math.radians(d)), 450 - r * math.sin(math.radians(d))) for d in range(-35, 36, 5)]
+                P.line(a, fill=col, w=6)
+    else: P.line([(400, 300), (600, 680)], fill=RED, w=12)
+    P.text(500, 760, sc.get("label", "LISTENING?"), 40, fill=col)
+    return {"mic": (360, 280, 640, 700), "phone": (280, 50, 720, 950)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone]}

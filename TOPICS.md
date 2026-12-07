@@ -30,6 +30,11 @@
 | 24 | PC parts: the motherboard | episodes/ep24_motherboard_explained.json |
 | 25 | PC parts: the case (airflow) | episodes/ep25_pc_case_explained.json |
 | 26 | PC parts: SSD vs HDD | episodes/ep26_ssd_vs_hdd_explained.json |
+| 27 | Why USB never fits the first time | episodes/ep27_why_usb_never_fits.json |
+| 28 | Wi-Fi doesn't stand for anything | episodes/ep28_wifi_means_nothing.json |
+| 29 | First text message said Merry Christmas | episodes/ep29_first_text_merry_christmas.json |
+| 30 | Bluetooth named after a Viking king | episodes/ep30_bluetooth_viking_king.json |
+| 31 | Is your phone listening to you? | episodes/ep31_is_your_phone_listening.json |
 
 ## Priority list (researched 2026-12-04, make these first)
 

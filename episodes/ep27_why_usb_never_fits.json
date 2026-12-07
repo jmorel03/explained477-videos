@@ -1,0 +1,89 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY USB NEVER FITS\nTHE FIRST TIME",
+ "scenes": [
+  {
+   "draw": "usb_plug",
+   "state": "wrong",
+   "cam": [
+    "all"
+   ],
+   "say": "Why does USB never go in the first time?"
+  },
+  {
+   "draw": "usb_plug",
+   "state": "wrong",
+   "cam": [
+    "plug"
+   ],
+   "show": "FLIP. FLIP. FLIP.",
+   "say": "You try it. It doesn't fit. You flip it. Still doesn't fit. You flip it back, and suddenly it works."
+  },
+  {
+   "draw": "big_text",
+   "big": "1996",
+   "sub": "USB IS BORN",
+   "say": "USB was created by a team at Intel led by Ajay Bhatt, and it launched in nineteen ninety-six to replace a mess of different plugs."
+  },
+  {
+   "draw": "big_text",
+   "big": "2X THE COST",
+   "sub": "WHY IT ISN'T REVERSIBLE",
+   "fx": "shake",
+   "say": "So why isn't it reversible? Bhatt later explained that making it work both ways would have needed twice the wires and circuits, which meant double the cost."
+  },
+  {
+   "draw": "big_text",
+   "big": "CHEAP\nWINS",
+   "sub": "EVERY COMPANY HAD TO AGREE",
+   "say": "Back then, USB only worked if every company agreed to use it, and keeping it cheap is how they won everyone over. It worked. Billions of devices use it."
+  },
+  {
+   "draw": "usb_plug",
+   "state": "right",
+   "cam": [
+    "port"
+   ],
+   "show": "WHY TRY 3 WORKS",
+   "say": "So why does it feel like it takes three tries? Often your first try was the right way, it just didn't line up, so you flipped it."
+  },
+  {
+   "draw": "usb_plug",
+   "state": "right",
+   "cam": [
+    "plug"
+   ],
+   "show": "THE TRICK",
+   "say": "Here's a trick. On most cables, the side with the USB symbol is meant to face up."
+  },
+  {
+   "draw": "usb_plug",
+   "state": "usbc",
+   "cam": [
+    "all"
+   ],
+   "show": "USB-C",
+   "say": "The real fix arrived in twenty fourteen with USB-C. It's oval, and it works either way up."
+  },
+  {
+   "draw": "big_text",
+   "big": "EU LAW",
+   "sub": "USB-C REQUIRED",
+   "say": "It caught on so well that the European Union made USB-C the required charging port for new phones sold there. That's a big reason iPhones switched."
+  },
+  {
+   "draw": "big_text",
+   "big": "HIS BIGGEST\nANNOYANCE",
+   "sub": "THE INVENTOR AGREES",
+   "say": "Even the inventor says the flipping is his biggest annoyance with it."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
