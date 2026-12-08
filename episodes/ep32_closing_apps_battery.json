@@ -1,0 +1,28 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "CLOSING APPS\nWON'T SAVE BATTERY",
+ "scenes": [
+  {"draw": "phone", "cam": ["screen"], "screen": "SWIPE\nTO CLOSE", "level": 15, "show": "THE MYTH", "fx": "shake",
+   "say": "Swiping your apps closed won't save your battery. Here's what Apple says."},
+  {"draw": "big_text", "big": "NO AND NO", "sub": "APPLE'S IOS CHIEF, 2016",
+   "say": "In twenty sixteen, a customer asked Apple's software chief, Craig Federighi, whether closing apps saves battery. His answer was short: no, and no."},
+  {"draw": "battery", "from": 100, "to": 72, "cam": ["cell"], "label": "BACKGROUND?", "show": "WHAT DRAINS IT",
+   "say": "Real battery drain comes from apps doing work, like checking your location, syncing files or playing audio."},
+  {"draw": "big_text", "big": "SWIPED APPS\nARE PAUSED", "sub": "THEY USE NEARLY NO POWER",
+   "say": "Apps you've swiped away were already paused by iOS. Closing them frees almost no power, because they weren't running anyway."},
+  {"draw": "phone", "cam": ["screen"], "screen": "FROZEN?\nTHEN CLOSE", "level": 60, "show": "WHEN TO CLOSE",
+   "say": "Apple's support page says to close an app only when it's frozen or acting up. For everything else, leave it alone."},
+  {"draw": "big_text", "big": "THE SWITCHER\nIS A PREVIEW", "sub": "SNAPSHOTS, NOT A PARKING LOT",
+   "say": "That row of cards is a set of saved snapshots, so the app can open fast. It isn't a row of running apps eating your power."},
+  {"draw": "bars", "cam": ["wide"], "title": "EXAMPLE, NOT YOUR PHONE", "items": [["APP A", 40, "40%"], ["APP B", 25, "25%"], ["APP C", 3, "3%"]], "show": "THE REAL CHECK",
+   "say": "The real check is in Settings, then Battery. It lists which apps used the most power over the last day, and the last ten days."},
+  {"draw": "big_text", "big": "THE ONE\nEXCEPTION", "sub": "A BUGGY APP",
+   "say": "The one real exception is a buggy app that keeps burning power in the background. Closing that one can help, so check the list first."},
+  {"draw": "phone", "cam": ["screen"], "screen": "BATTERY\nSETTINGS", "level": 80, "show": "THE FIX",
+   "say": "If one app is at the top of that list every day, update it, reinstall it, or report the bug to its developer."},
+  {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."}
+ ]
+}

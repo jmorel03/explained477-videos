@@ -1,0 +1,28 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "TYPE THIS CODE\nON YOUR PHONE",
+ "scenes": [
+  {"draw": "phone", "cam": ["screen"], "screen": "STAR HASH\nZERO SIX HASH", "level": 85, "show": "THE CODE", "fx": "shake",
+   "say": "Type star, hash, zero six, hash into your phone's dialer. It shows a number that identifies your phone."},
+  {"draw": "big_text", "big": "15 DIGITS", "sub": "YOUR PHONE'S IMEI",
+   "say": "That number is the IMEI, short for International Mobile Equipment Identity. It's a fifteen digit code unique to your device."},
+  {"draw": "phone", "cam": ["screen"], "screen": "IMEI\nFIFTEEN DIGITS", "level": 85, "show": "WHAT IT'S FOR",
+   "say": "Carriers can use it to block a stolen phone from joining their network. Police reports and insurance claims usually ask for it."},
+  {"draw": "big_text", "big": "EIGHT DIGITS\nIDENTIFY MODEL", "sub": "THE REST IDENTIFY YOUR PHONE",
+   "say": "The first eight digits identify the phone's model. The rest of the number identifies that one specific device."},
+  {"draw": "phone", "cam": ["screen"], "screen": "NUMBER\nPOPS UP", "level": 85, "show": "WHEN IT WORKS",
+   "say": "When the code works, the number appears on screen as soon as you finish typing it. You don't need to press call."},
+  {"draw": "big_text", "big": "TWO SIM?", "sub": "TWO NUMBERS APPEAR",
+   "say": "If your phone has two SIM slots, the code shows two different IMEI numbers, one for each slot."},
+  {"draw": "phone", "cam": ["screen"], "screen": "NOTHING?\nTRY SETTINGS", "level": 85, "show": "NO CODE?",
+   "say": "If the code does nothing, try your phone app's dialer. Some dialer apps don't support it. Otherwise, go to Settings, then About phone."},
+  {"draw": "big_text", "big": "WRITE IT\nDOWN NOW", "sub": "BEFORE YOU LOSE THE PHONE",
+   "say": "Save it now, in a note or a photo. If your phone is ever stolen, you'll need that number to report it."},
+  {"draw": "phone", "cam": ["screen"], "screen": "NOT A\nPASSWORD", "level": 85, "show": "KEEP IT PRIVATE",
+   "say": "The IMEI isn't a password, but it identifies your device, so don't post it publicly."},
+  {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."}
+ ]
+}

@@ -35,23 +35,23 @@
 | 29 | First text message said Merry Christmas | episodes/ep29_first_text_merry_christmas.json |
 | 30 | Bluetooth named after a Viking king | episodes/ep30_bluetooth_viking_king.json |
 | 31 | Is your phone listening to you? | episodes/ep31_is_your_phone_listening.json |
+| 32 | Closing apps doesn't save battery (Apple's 2016 "no and no") | episodes/ep32_closing_apps_battery.json |
+| 33 | Why your phone dies in the cold (Apple's 0 to 35 C range) | episodes/ep33_phone_dies_in_cold.json |
+| 34 | Passkeys: your next login has no password | episodes/ep34_passkeys_no_password.json |
+| 35 | Public USB chargers: what the FBI and FCC warned (no proven cases) | episodes/ep35_public_usb_charger_risk.json |
+| 36 | Type *#06# to see your phone's IMEI | episodes/ep36_imei_dial_code.json |
+| 37 | ChatGPT doesn't know anything: it guesses the next word | episodes/ep37_chatgpt_guesses_next_word.json |
 
-## Priority list (researched 2026-12-04, make these first)
+## Priority list (updated 2026-12-08, make these first)
+
+Dec 8 update: ep32-37 went out on the 6-a-day run. Still untried: Spotify Wrapped (timely in December), Wi-Fi router placement, and airplane mode (Apple's pages disagree on Bluetooth, so verify before using). Dropped: "Macs can get viruses" (needs a fresh, sourced angle).
 
 What works on this account so far (TikTok views as of Dec 3): RAM forgets everything 1,162 · power button 872 (17 shares) · Ctrl+Alt+Delete 548 (24.5 s average watch). The winners all reveal a hidden secret behind something people use every day. Slow, broad explainers (How a PC works) got almost nothing. Web research says viral tech is driven by hidden phone features (the iPhone "secret button" video passed 1.6M views), contrarian "you've been doing it wrong" claims, and whatever people are searching right now (ChatGPT, passkeys, Wi-Fi 7, Spotify Wrapped).
 
-1. Your iPhone has a secret button on the back (Back Tap)
-2. Is your phone listening to you? (what studies found, what apps really track)
-3. ChatGPT doesn't "know" anything: it guesses the next word
-4. Closing your apps doesn't save battery (Apple and Google both say so)
-5. How Spotify Wrapped knows your taste (timely in December)
-6. Why your phone dies faster in the cold (timely in winter)
-7. Passwords are dying: what passkeys are
-8. Never charge at a public USB port (juice jacking, FBI and FCC warnings)
-9. Why your Wi-Fi is slow: router placement mistakes
-10. Secret phone dial codes that really work (*#06# shows your IMEI)
-11. What airplane mode actually does
-12. Macs can get viruses
+1. Your iPhone has a secret button on the back (Back Tap). A draft exists as episodes/story01_iphone_back_tap.json but is not in the Made table yet
+2. How Spotify Wrapped knows your taste (timely in December)
+3. Why your Wi-Fi is slow: router placement mistakes
+4. What airplane mode actually does (verify Bluetooth first)
 
 ## Ideas (check facts before using)
 

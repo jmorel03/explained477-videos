@@ -1,0 +1,28 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "PUBLIC USB CHARGERS\nARE RISKY, FBI SAYS",
+ "scenes": [
+  {"draw": "usb_plug", "state": "wrong", "cam": ["wide"], "show": "THE WARNING", "fx": "shake",
+   "say": "The FBI and the FCC have both warned about free public phone charging ports. Here's why."},
+  {"draw": "big_text", "big": "JUICE\nJACKING", "sub": "THE SCARY NAME",
+   "say": "Juice jacking means a charging port secretly copies your data, or installs software, while your phone charges."},
+  {"draw": "usb_plug", "state": "usbc", "cam": ["wide"], "show": "THE PORT",
+   "say": "A USB cable can carry power and data at once. A malicious charging station could, in theory, use those data lines."},
+  {"draw": "big_text", "big": "ANY PROOF?", "sub": "FEW CASES ON RECORD",
+   "say": "Critics point out that few real cases are documented. Security experts say the risk is small on up-to-date phones."},
+  {"draw": "phone", "cam": ["screen"], "screen": "CHARGE\nONLY", "level": 40, "show": "THE PROMPT",
+   "say": "If your phone asks whether to share data or charge only, pick charge only. The FCC recommends that choice."},
+  {"draw": "phone", "cam": ["port"], "screen": "LOCK IT\nFIRST", "level": 40, "show": "BEFORE YOU PLUG IN",
+   "say": "Lock your phone first. Newer iPhones block most data connections while the phone is locked."},
+  {"draw": "usb_plug", "state": "right", "cam": ["wide"], "show": "THE SAFE WAY",
+   "say": "Carry your own cable and a small battery pack. That way you never depend on a stranger's port."},
+  {"draw": "big_text", "big": "WALL PLUG\nIS SAFER", "sub": "POWER ONLY, NO DATA",
+   "say": "A plain wall adapter sends power. It has no data path to exploit, so it's the safer choice."},
+  {"draw": "big_text", "big": "NO SPECIFIC\nINCIDENT", "sub": "FBI DENVER, APRIL 2023",
+   "say": "The FBI's warning came from its Denver office in April twenty twenty three, and it cited no specific attack behind it."},
+  {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."}
+ ]
+}

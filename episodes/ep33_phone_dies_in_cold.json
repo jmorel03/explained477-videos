@@ -1,0 +1,28 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY DOES YOUR\nPHONE DIE IN COLD?",
+ "scenes": [
+  {"draw": "battery", "from": 80, "to": 30, "cam": ["cell"], "label": "WINTER TEST", "show": "THE COLD DRAIN", "fx": "shake",
+   "say": "Phone dying fast outside? It's chemistry, and it isn't broken."},
+  {"draw": "big_text", "big": "BATTERIES\nHATE COLD", "sub": "CHEMISTRY SLOWS DOWN",
+   "say": "A phone battery makes power through chemical reactions. Cold slows those reactions down, so the battery can't push out as much current."},
+  {"draw": "phone", "cam": ["screen"], "screen": "ZERO TO\nTHIRTY FIVE C", "level": 35, "show": "APPLE'S RANGE",
+   "say": "Apple's official operating range for iPhones is zero to thirty five degrees Celsius, or thirty two to ninety five Fahrenheit."},
+  {"draw": "battery", "from": 60, "to": 15, "cam": ["cell"], "show": "OUTSIDE THE RANGE",
+   "say": "Outside that range, an iPhone can run down quickly. Apple says it may even shut off while the screen still shows charge."},
+  {"draw": "big_text", "big": "IT'S NOT\nBROKEN", "sub": "THE LOSS IS TEMPORARY",
+   "say": "Apple says the lost battery life comes back once the phone warms up. The cold is only a temporary drop."},
+  {"draw": "battery", "from": 15, "to": 70, "cam": ["cell"], "label": "WARM AGAIN", "show": "AFTER WARMING",
+   "say": "Bring it into a warm room, and the percentage can climb back up. Your battery feels normal again."},
+  {"draw": "big_text", "big": "DON'T CHARGE\nA COLD PHONE", "sub": "APPLE'S WARNING",
+   "say": "Apple also warns that a very cold phone may not charge at all. Let it warm up first, then plug it in."},
+  {"draw": "phone", "cam": ["screen"], "screen": "INSIDE\nPOCKET", "level": 70, "show": "THE TIP",
+   "say": "Keep it in an inside pocket, close to your body, instead of holding it in your bare hand in the wind."},
+  {"draw": "big_text", "big": "STORAGE\nIS DIFFERENT", "sub": "OFF, NOT IN USE",
+   "say": "Storage is a separate rule. Apple says a switched off phone can be kept between minus twenty and forty five degrees Celsius, so a freezing car is fine for a phone that's off."},
+  {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."}
+ ]
+}

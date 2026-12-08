@@ -1,0 +1,28 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "CHATGPT DOESN'T\nKNOW ANYTHING",
+ "scenes": [
+  {"draw": "keyboard", "press": ["G", "U", "E", "S", "S"], "cam": ["homerow"], "show": "THE TRICK", "fx": "shake",
+   "say": "ChatGPT doesn't look up answers. It guesses."},
+  {"draw": "big_text", "big": "NEXT WORD\nGUESSING", "sub": "THAT'S THE CORE JOB",
+   "say": "Language models are trained on huge amounts of text, with one goal: predict the next word in a sentence."},
+  {"draw": "keyboard", "press": ["M", "A", "T"], "cam": ["homerow"], "show": "AN EXAMPLE",
+   "say": "Given the words the cat sat on the, it picks a likely next word, like mat. Then it repeats that, one word at a time."},
+  {"draw": "big_text", "big": "FLUENT\nIS NOT TRUE", "sub": "SOUNDING RIGHT ISN'T KNOWING",
+   "say": "Predicting plausible words isn't the same as checking facts. That's why a chatbot can state a fake fact with total confidence."},
+  {"draw": "big_text", "big": "HALLUCINATION", "sub": "THE TECHNICAL WORD",
+   "say": "Researchers call those made up answers hallucinations. The training goal rewards a smooth continuation, not a verified one."},
+  {"draw": "big_text", "big": "WHY IT SOUNDS\nSO SURE", "sub": "TONE IS NOT EVIDENCE",
+   "say": "It sounds certain because most of its training text sounds certain. A confident tone tells you nothing about accuracy."},
+  {"draw": "phone", "cam": ["screen"], "screen": "VERIFY\nTHE SOURCE", "level": 70, "show": "WHAT TO DO",
+   "say": "Treat chatbot answers as a first draft. Check any name, date or number with a source you trust before repeating it."},
+  {"draw": "keyboard", "press": ["C", "H", "E", "C", "K"], "cam": ["homerow"], "show": "TAKE A MINUTE",
+   "say": "A quick check takes seconds, and it's the difference between a guess and a fact."},
+  {"draw": "big_text", "big": "TWO\nSTAGES", "sub": "TRAIN, THEN TUNE",
+   "say": "Models learn from text first. Then people rate their answers, and the model is tuned to give replies that are more helpful and polite."},
+  {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."}
+ ]
+}
