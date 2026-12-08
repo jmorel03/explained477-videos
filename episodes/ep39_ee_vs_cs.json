@@ -1,0 +1,86 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "ELECTRICAL ENGINEERING\nVS COMPUTER SCIENCE",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "EE\nvs\nCS",
+   "sub": "WHICH ONE IS FOR YOU?",
+   "say": "Electrical engineering or computer science? They sound similar, but they're very different degrees."
+  },
+  {
+   "draw": "big_text",
+   "big": "EE =\nHARDWARE",
+   "sub": "ELECTRICITY \u00b7 CIRCUITS \u00b7 CHIPS",
+   "say": "Electrical engineering is about electricity itself. Circuits, chips, power grids, motors and radios. The physical stuff that makes a computer actually run."
+  },
+  {
+   "draw": "big_text",
+   "big": "LOTS OF\nPHYSICS",
+   "sub": "CIRCUITS \u00b7 SIGNALS \u00b7 ELECTROMAGNETICS",
+   "say": "Expect a lot of physics and calculus, with classes like circuits, signals and systems, and electromagnetics."
+  },
+  {
+   "draw": "big_text",
+   "big": "CS =\nSOFTWARE",
+   "sub": "CODE \u00b7 ALGORITHMS \u00b7 DATA",
+   "tts": "Computer science is about computation. Writing code, designing algorithms, and building the software, apps and A.I. you use every day.",
+   "say": "Computer science is about computation. Writing code, designing algorithms, and building the software, apps and AI you use every day."
+  },
+  {
+   "draw": "big_text",
+   "big": "LOTS OF\nCODE",
+   "sub": "DATA STRUCTURES \u00b7 ALGORITHMS",
+   "say": "Expect a ton of programming, plus a different kind of math, like logic and discrete math."
+  },
+  {
+   "draw": "big_text",
+   "big": "WANT\nBOTH?",
+   "sub": "COMPUTER ENGINEERING",
+   "say": "Want both? There's a third option called computer engineering, which sits right in the middle, designing the hardware and the software that runs on it."
+  },
+  {
+   "draw": "bars",
+   "title": "MEDIAN PAY (BLS, MAY 2024)",
+   "items": [
+    [
+     "SOFTWARE DEVELOPERS",
+     133080,
+     "$133K"
+    ],
+    [
+     "ELECTRICAL ENGINEERS",
+     118780,
+     "$119K"
+    ]
+   ],
+   "cam": [
+    "all"
+   ],
+   "show": "THE MONEY",
+   "tts": "Now the money. According to the U.S. Bureau of Labor Statistics, software developers earned a median of about one hundred thirty-three thousand dollars a year. Electrical and electronics engineers, about one hundred nineteen thousand.",
+   "say": "Now the money. According to the U.S. Bureau of Labor Statistics, software developers earned a median of about $133,000 a year. Electrical and electronics engineers, about $119,000."
+  },
+  {
+   "draw": "big_text",
+   "big": "+15%",
+   "sub": "SOFTWARE DEV JOBS, 2024 TO 2034 (BLS)",
+   "say": "Software developer jobs are also projected to grow fifteen percent over the next decade, much faster than average."
+  },
+  {
+   "draw": "big_text",
+   "big": "BUILD IT\nOR\nCODE IT?",
+   "sub": "THE SIMPLE TEST",
+   "fx": "shake",
+   "say": "So here's the simple test. If you love figuring out how the physical thing works, go electrical. If you love making things happen with code, go computer science."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -42,6 +42,7 @@
 | 36 | Type *#06# to see your phone's IMEI | episodes/ep36_imei_dial_code.json |
 | 37 | ChatGPT doesn't know anything: it guesses the next word (rendered but NOT posted; replaced by ep38, free to reuse) | episodes/ep37_chatgpt_guesses_next_word.json |
 | 38 | The Windows XP Bliss hill is real (most viewed photo) | episodes/ep38_windows_xp_bliss_hill.json |
+| 39 | Electrical engineering vs computer science | episodes/ep39_ee_vs_cs.json |
 
 ## Priority list (updated 2026-12-08, make these first)
 
