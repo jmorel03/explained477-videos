@@ -1,0 +1,79 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE MOST VIEWED PHOTO\nIN HISTORY",
+ "scenes": [
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "screen": "> WINDOWS XP\n> BLISS.JPG",
+   "show": "YOU'VE SEEN IT",
+   "say": "You've almost definitely seen this hill. Bright green grass, blue sky, a few white clouds. It was the default wallpaper on Windows XP."
+  },
+  {
+   "draw": "big_text",
+   "big": "IT'S A\nREAL HILL",
+   "sub": "SONOMA COUNTY, CALIFORNIA",
+   "say": "And it's a real place. A hillside in Sonoma County, California, right next to Napa wine country.",
+   "tts": "And it's a real place. A hillside in Sonoma County, California, right next to Nappa wine country."
+  },
+  {
+   "draw": "big_text",
+   "big": "CHARLES\nO'REAR",
+   "sub": "FORMER NATIONAL GEOGRAPHIC PHOTOGRAPHER",
+   "say": "It was shot on film by Charles O'Rear, a former National Geographic photographer."
+  },
+  {
+   "draw": "big_text",
+   "big": "PULLED\nOVER",
+   "sub": "AFTER THE WINTER RAINS",
+   "say": "He was driving through the area after the winter rains had turned the hill bright green. He pulled over, set up his camera, and took a few shots."
+  },
+  {
+   "draw": "big_text",
+   "big": "STOCK\nPHOTO",
+   "sub": "CORBIS: OWNED BY BILL GATES",
+   "say": "He put it in a stock photo library. That library was later bought by Corbis, a company owned by Bill Gates. That's where Microsoft found it."
+  },
+  {
+   "draw": "big_text",
+   "big": "$ SECRET",
+   "sub": "ALL RIGHTS BOUGHT",
+   "say": "Microsoft bought all the rights. The price is secret, but O'Rear has said it was the second largest payment ever made to a photographer for a single image."
+  },
+  {
+   "draw": "big_text",
+   "big": "TOO VALUABLE\nTO SHIP",
+   "sub": "COURIERS SAID NO",
+   "fx": "shake",
+   "say": "Then came the problem. The original film was worth so much that delivery companies refused to insure it."
+  },
+  {
+   "draw": "big_text",
+   "big": "PLANE\nTICKET",
+   "sub": "HE DELIVERED IT HIMSELF",
+   "say": "So Microsoft bought him a plane ticket, and he flew to Seattle to hand deliver the film himself."
+  },
+  {
+   "draw": "big_text",
+   "big": "MOST\nVIEWED?",
+   "sub": "HUNDREDS OF MILLIONS OF PCs",
+   "say": "Windows XP ended up on hundreds of millions of computers, which is why Bliss is often called the most viewed photograph in history."
+  },
+  {
+   "draw": "big_text",
+   "big": "NOW:\nGRAPES",
+   "sub": "THE HILL TODAY",
+   "say": "And the hill today? It's covered in grapevines, so that perfect green field doesn't really look like that anymore."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
