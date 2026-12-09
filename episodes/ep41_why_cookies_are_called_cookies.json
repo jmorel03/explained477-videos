@@ -55,12 +55,6 @@
    "say": "He named it after a term he remembered from a college computing class. A magic cookie, a little packet of data a program receives and sends back unchanged."
   },
   {
-   "draw": "big_text",
-   "big": "LESS THAN\nA WEEK",
-   "sub": "TO BUILD IT",
-   "say": "According to Google's own history of cookies, he finished the work in less than a week."
-  },
-  {
    "draw": "browser",
    "url": "netscape.com",
    "cam": [
