@@ -1,0 +1,92 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY EMAIL USES\nTHE @ SIGN",
+ "scenes": [
+  {
+   "draw": "inbox",
+   "cam": [
+    "list"
+   ],
+   "show": "@",
+   "say": "The at sign in your email address was one engineer's quick decision."
+  },
+  {
+   "draw": "big_text",
+   "big": "1971",
+   "sub": "RAY TOMLINSON",
+   "say": "In nineteen seventy-one, Ray Tomlinson was an engineer at a company called B B N, which helped build the ARPANET, the network that grew into the internet.",
+   "tts": "In nineteen seventy-one, Ray Tomlinson was an engineer at a company called B B N, which helped build the arpa net, the network that grew into the internet."
+  },
+  {
+   "draw": "big_text",
+   "big": "SAME\nCOMPUTER",
+   "sub": "MESSAGES COULDN'T LEAVE",
+   "say": "Back then, people could already leave messages for each other, but only for users on the same computer."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "screen": "> SNDMSG\n> + CPYNET\n> = EMAIL",
+   "show": "TWO PROGRAMS",
+   "say": "Tomlinson took a messaging program and added code from a file transfer program, so a message could travel to a different computer."
+  },
+  {
+   "draw": "big_text",
+   "big": "USER ? HOST",
+   "sub": "NEEDED A SEPARATOR",
+   "say": "But an address needed two parts: which person, and which computer. He needed a symbol to go in between."
+  },
+  {
+   "draw": "keyboard",
+   "cam": [
+    "keyboard"
+   ],
+   "show": "THE @ KEY",
+   "say": "He picked the at sign. In his words, the user was at some other host, not on the local machine."
+  },
+  {
+   "draw": "big_text",
+   "big": "RARELY\nUSED",
+   "sub": "NO CONFUSION",
+   "say": "It also helped that the symbol was rarely used in computing back then, so it was unlikely to cause confusion."
+  },
+  {
+   "draw": "big_text",
+   "big": "SIDE BY\nSIDE",
+   "sub": "THE FIRST NETWORK EMAIL",
+   "say": "His first network emails went between two machines sitting right next to each other in the same room."
+  },
+  {
+   "draw": "big_text",
+   "big": "QWERTYUIOP?",
+   "sub": "WHAT DID IT SAY?",
+   "say": "What did the first one say? He didn't remember. He said it was forgettable, probably something like Q W E R T Y U I O P.",
+   "tts": "What did the first one say? He didn't remember. He said it was forgettable, probably something like, Q, W, E, R, T, Y, U, I, O, P."
+  },
+  {
+   "draw": "big_text",
+   "big": "DON'T TELL\nANYONE",
+   "sub": "REPORTEDLY",
+   "say": "When he showed a coworker, he reportedly said: don't tell anyone, this isn't what we're supposed to be working on.",
+   "fx": "shake"
+  },
+  {
+   "draw": "inbox",
+   "cam": [
+    "count"
+   ],
+   "show": "BILLIONS",
+   "say": "Today, billions of people have an email address, and every single one has his at sign in the middle."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

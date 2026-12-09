@@ -43,21 +43,28 @@
 | 37 | ChatGPT doesn't know anything: it guesses the next word (rendered but NOT posted; replaced by ep38, free to reuse) | episodes/ep37_chatgpt_guesses_next_word.json |
 | 38 | The Windows XP Bliss hill is real (most viewed photo) | episodes/ep38_windows_xp_bliss_hill.json |
 | 39 | Electrical engineering vs computer science | episodes/ep39_ee_vs_cs.json |
+| 40 | Google's name is a typo (googol, BackRub, Sean Anderson) | episodes/ep40_google_name_typo.json |
+| 41 | Why browser cookies are called cookies (Lou Montulli, magic cookie) | episodes/ep41_why_cookies_are_called_cookies.json |
+| 42 | Why email uses the @ sign (Ray Tomlinson, 1971) | episodes/ep42_why_email_uses_at_sign.json |
+| 43 | QWERTY wasn't made to slow you down (telegraph operators) | episodes/ep43_qwerty_myth.json |
+| 44 | The first mouse was made of wood (Engelbart, Bill English) | episodes/ep44_first_mouse_was_wood.json |
+| 45 | The power symbol is a 1 and a 0 (IEC on/off/standby) | episodes/ep45_power_symbol_meaning.json |
 
-## Priority list (updated 2026-12-08, make these first)
+## Priority list (updated 2026-12-09, make these first)
 
-Dec 8 update: ep32-37 went out on the 6-a-day run. Still untried: Spotify Wrapped (timely in December), Wi-Fi router placement, and airplane mode (Apple's pages disagree on Bluetooth, so verify before using). Dropped: "Macs can get viruses" (needs a fresh, sourced angle).
+Dec 9 update: Buffer metrics (Dec 8 night) show origin stories winning: "Why junk email is called spam" 1,775 views; Wi-Fi doesn't stand for anything 294 views, 28 s average watch; USB never fits 258 views, 26 s; Ctrl+Alt+Delete 686 views, 26 s. Phone-tip videos (closing apps, phone listening) did about 100-130 views. So ep40-45 were all "why is X called Y / hidden origin" stories. New drawings: `wood_mouse`, `cookie` (`data`), `power_symbols` (`mode`: on, off, toggle, standby, merge, all).
 
-What works on this account so far (TikTok views as of Dec 3): RAM forgets everything 1,162 · power button 872 (17 shares) · Ctrl+Alt+Delete 548 (24.5 s average watch). The winners all reveal a hidden secret behind something people use every day. Slow, broad explainers (How a PC works) got almost nothing. Web research says viral tech is driven by hidden phone features (the iPhone "secret button" video passed 1.6M views), contrarian "you've been doing it wrong" claims, and whatever people are searching right now (ChatGPT, passkeys, Wi-Fi 7, Spotify Wrapped).
+What works on this account: origin stories and hidden secrets behind things everyone uses every day, with a bold claim hook. Slow, broad explainers (How a PC works) got almost nothing.
 
 1. Your iPhone has a secret button on the back (Back Tap). A draft exists as episodes/story01_iphone_back_tap.json but is not in the Made table yet
-2. How Spotify Wrapped knows your taste (timely in December)
-3. Why your Wi-Fi is slow: router placement mistakes
-4. What airplane mode actually does (verify Bluetooth first)
+2. Why it's called a "hashtag" / the # on phones (verify the Chris Messina 2007 story)
+3. Why Amazon, Apple, Python and other tech names (pick one origin with a surprising story; verify)
+4. How Spotify Wrapped knows your taste (timely in December)
+5. Why the Bluetooth/USB/Wi-Fi logos look the way they do (USB trident, verify)
+6. What airplane mode actually does (verify Bluetooth first)
 
 ## Ideas (check facts before using)
 
-- The first computer mouse was made of wood (Douglas Engelbart)
 - The Y2K bug, and the year 2038 problem
 - Why computers count in binary
 - Why SSDs are so much faster than hard drives
@@ -65,7 +72,6 @@ What works on this account so far (TikTok views as of Dec 3): RAM forgets everyt
 - CPU vs GPU: why games need a graphics card
 - Why a PC needs a power supply instead of just a plug (AC vs DC)
 - Bits vs bytes, and why internet speed uses bits
-- Why browser cookies are called cookies
 - How a CPU fits billions of transistors
 - Why Wi-Fi has 2.4 GHz and 5 GHz bands
 - Why Wi-Fi gets slower through walls

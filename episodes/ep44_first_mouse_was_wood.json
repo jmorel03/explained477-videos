@@ -1,0 +1,93 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE FIRST MOUSE WAS\nMADE OF WOOD",
+ "scenes": [
+  {
+   "draw": "wood_mouse",
+   "cam": [
+    "mouse"
+   ],
+   "show": "WOOD",
+   "say": "The first computer mouse was a block of wood."
+  },
+  {
+   "draw": "big_text",
+   "big": "DOUG\nENGELBART",
+   "sub": "STANFORD RESEARCH INSTITUTE",
+   "say": "In the nineteen sixties, Doug Engelbart, an engineer at the Stanford Research Institute in California, wanted a better way to point at things on a screen."
+  },
+  {
+   "draw": "wood_mouse",
+   "cam": [
+    "wheels"
+   ],
+   "show": "TWO WHEELS",
+   "say": "His engineer Bill English built the prototype. Inside the wooden block were two metal wheels at right angles. One tracked up and down, the other side to side."
+  },
+  {
+   "draw": "wood_mouse",
+   "cam": [
+    "button"
+   ],
+   "show": "ONE BUTTON",
+   "say": "And on top, just one button."
+  },
+  {
+   "draw": "wood_mouse",
+   "cam": [
+    "tail"
+   ],
+   "show": "THE TAIL",
+   "say": "So why mouse? The cord came out the back, like a tail. Engelbart said it just looked like a mouse with a tail, so they all called it that."
+  },
+  {
+   "draw": "big_text",
+   "big": "1968",
+   "sub": "THE MOTHER OF ALL DEMOS",
+   "say": "In nineteen sixty-eight, Engelbart showed it to a crowd in San Francisco, in a presentation now called the Mother of All Demos."
+  },
+  {
+   "draw": "big_text",
+   "big": "LINKS\nVIDEO CALLS",
+   "sub": "ALSO SHOWN IN 1968",
+   "say": "In that same demo, he showed clickable links, a live video link, and two people working on the same document. In nineteen sixty-eight.",
+   "tts": "In that same demo, he showed clickable links, a lyve video link, and two people working on the same document. In nineteen sixty-eight."
+  },
+  {
+   "draw": "big_text",
+   "big": "PATENT\nRAN OUT",
+   "sub": "GRANTED 1970",
+   "say": "The patent was granted in nineteen seventy. But the mouse was so far ahead of its time that the patent ran out before most people ever used one."
+  },
+  {
+   "draw": "big_text",
+   "big": "$40,000?",
+   "sub": "APPLE'S LICENSE",
+   "say": "Engelbart later said his institute licensed it to Apple for something like forty thousand dollars.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "$0",
+   "sub": "HIS ROYALTIES",
+   "say": "He himself never received any royalties for the mouse."
+  },
+  {
+   "draw": "wood_mouse",
+   "label": "WHEELS > BALL > LIGHT",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE NAME STUCK",
+   "say": "Later, Bill English swapped the wheels for a rolling ball. Today's mice track with light instead. But the name from that wooden block stuck."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

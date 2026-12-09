@@ -1,0 +1,101 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY ARE THEY\nCALLED COOKIES?",
+ "scenes": [
+  {
+   "draw": "cookie",
+   "cam": [
+    "cookie"
+   ],
+   "show": "COOKIES?",
+   "say": "Website cookies have nothing to do with food. Here's the real story."
+  },
+  {
+   "draw": "big_text",
+   "big": "1994",
+   "sub": "NETSCAPE",
+   "say": "In nineteen ninety-four, a twenty-three year old programmer named Lou Montulli worked at Netscape, an early web browser company."
+  },
+  {
+   "draw": "browser",
+   "url": "page 2 of 2",
+   "cam": [
+    "window"
+   ],
+   "show": "NO MEMORY",
+   "sub": "EVERY CLICK = STRANGER",
+   "say": "Back then, the web had no memory. Every time you clicked to a new page, the site treated you like a total stranger."
+  },
+  {
+   "draw": "big_text",
+   "big": "MCI",
+   "sub": "WANTED A SHOPPING CART",
+   "say": "That was a problem for MCI, a big phone company that wanted to sell things online. Without memory, a site couldn't even keep a shopping cart."
+  },
+  {
+   "draw": "cookie",
+   "data": "cart=123",
+   "cam": [
+    "data"
+   ],
+   "show": "THE FIX",
+   "say": "Montulli's fix: the website hands your browser a tiny note, like cart equals one two three. Your browser hands it back every time you visit."
+  },
+  {
+   "draw": "cookie",
+   "data": "magic cookie",
+   "cam": [
+    "cookie"
+   ],
+   "show": "THE NAME",
+   "sub": "OLD PROGRAMMER SLANG",
+   "say": "He named it after a term he remembered from a college computing class. A magic cookie, a little packet of data a program receives and sends back unchanged."
+  },
+  {
+   "draw": "big_text",
+   "big": "LESS THAN\nA WEEK",
+   "sub": "TO BUILD IT",
+   "say": "According to Google's own history of cookies, he finished the work in less than a week."
+  },
+  {
+   "draw": "browser",
+   "url": "netscape.com",
+   "cam": [
+    "url"
+   ],
+   "show": "FIRST COOKIE",
+   "sub": "OCTOBER 13, 1994",
+   "say": "Guinness World Records dates the first use to October thirteenth, nineteen ninety-four, on Netscape's own site, checking if visitors had been there before."
+  },
+  {
+   "draw": "big_text",
+   "big": "TRACKING",
+   "sub": "THE TWIST",
+   "say": "Then came the twist. Ad companies learned to use cookies to follow you from site to site. That's why ads for shoes you looked at once follow you everywhere.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "NO PERMANENT\nID",
+   "sub": "HIS PRIVATE OPTION",
+   "say": "The irony? Montulli says he rejected the idea of a permanent ID for every browser, because it could track you everywhere. Cookies were the more private choice."
+  },
+  {
+   "draw": "cookie",
+   "data": "accept all?",
+   "cam": [
+    "data"
+   ],
+   "show": "ACCEPT ALL?",
+   "say": "So next time a site asks you to accept all cookies, you know where that little note came from."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

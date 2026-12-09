@@ -1,0 +1,101 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "GOOGLE'S NAME\nIS A TYPO",
+ "scenes": [
+  {
+   "draw": "browser",
+   "url": "google.com",
+   "cam": [
+    "url"
+   ],
+   "show": "A TYPO?",
+   "say": "Google's name is a spelling mistake."
+  },
+  {
+   "draw": "big_text",
+   "big": "BACKRUB",
+   "sub": "THE FIRST NAME, 1996",
+   "say": "In nineteen ninety-six, two Stanford students, Larry Page and Sergey Brin, called their search engine BackRub."
+  },
+  {
+   "draw": "netpath",
+   "cam": [
+    "all"
+   ],
+   "show": "BACK LINKS",
+   "sub": "WHO LINKS TO YOU?",
+   "say": "The name came from back links. Their system ranked a web page by looking at all the other pages that linked back to it."
+  },
+  {
+   "draw": "big_text",
+   "big": "NEEDS A\nBIGGER NAME",
+   "sub": "1997",
+   "say": "By nineteen ninety-seven, they wanted a better name. So they brainstormed with friends in their office at Stanford."
+  },
+  {
+   "draw": "big_text",
+   "big": "GOOGOLPLEX?",
+   "sub": "SEAN ANDERSON'S IDEA",
+   "say": "A grad student named Sean Anderson suggested googolplex, an unimaginably huge number. Page liked it, but shortened it to googol."
+  },
+  {
+   "draw": "big_text",
+   "big": "10^100",
+   "sub": "A GOOGOL",
+   "say": "A googol is a one followed by a hundred zeros. That's more than the number of atoms in the observable universe."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "screen": "> CHECK DOMAIN\n> google.com\n> AVAILABLE",
+   "show": "THE TYPO",
+   "fx": "shake",
+   "say": "Anderson went to check if the web address was free. But he typed it wrong: G O O G L E, instead of G O O G O L.",
+   "tts": "Anderson went to check if the web address was free. But he typed it wrong. G, O, O, G, L, E. Instead of G, O, O, G, O, L."
+  },
+  {
+   "draw": "big_text",
+   "big": "PAGE\nLIKED IT",
+   "sub": "REGISTERED WITHIN HOURS",
+   "say": "Page liked the misspelling even better. Within hours, he registered google dot com."
+  },
+  {
+   "draw": "big_text",
+   "big": "SEPT 15\n1997",
+   "sub": "THE DOMAIN IS BORN",
+   "say": "That was September fifteenth, nineteen ninety-seven. The same typo is still the address today."
+  },
+  {
+   "draw": "big_text",
+   "big": "IT'S A\nVERB",
+   "sub": "DICTIONARIES, 2006",
+   "say": "Less than ten years later, the typo was so famous that dictionaries added google as a verb, meaning to search the web."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "g",
+    "o",
+    "o",
+    "g",
+    "l",
+    "e"
+   ],
+   "cam": [
+    "keyboard"
+   ],
+   "show": "ONE TYPO",
+   "say": "So every time you google something, you're saying a word that only exists because someone hit the wrong keys."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -941,7 +941,67 @@ def mic_phone(P, t, sc):
     P.text(500, 760, sc.get("label", "LISTENING?"), 40, fill=col)
     return {"mic": (360, 280, 640, 700), "phone": (280, 50, 720, 950)}
 
+WOOD = (190, 130, 70); WOOD2 = (120, 78, 40)
+
+def wood_mouse(P, t, sc):
+    """Engelbart's first mouse: a wooden block, two perpendicular wheels, one button, a cord tail."""
+    dx = 40 * math.sin(t * 1.3)
+    # cord "tail" out the back (top)
+    tail = [(500 + dx, 300)] + [(500 + dx + 60 * math.sin(k * 0.6 + t * 2), 300 - k * 28) for k in range(1, 9)]
+    P.line(tail, fill=METAL, w=10)
+    P.rect(330 + dx, 300, 670 + dx, 760, fill=WOOD2, outline=WOOD, w=8, r=30)
+    for k in range(6):
+        P.line([(350 + dx, 340 + k * 70), (650 + dx, 350 + k * 70)], fill=(140, 92, 50), w=3)
+    P.rect(560 + dx, 330, 640 + dx, 400, fill=RED, outline=WHITE, w=4, r=10)
+    # wheels (seen through the block): one vertical, one horizontal, spinning ticks
+    P.rect(390 + dx, 560, 430 + dx, 720, fill=DARK, outline=CY, w=5, r=12)
+    P.rect(450 + dx, 640, 620 + dx, 680, fill=DARK, outline=CY, w=5, r=12)
+    for k in range(4):
+        yy = 570 + ((k * 40 + t * 120) % 140); P.line([(394 + dx, yy), (426 + dx, yy)], fill=CY, w=3)
+        xx = 460 + ((k * 40 + t * 120) % 150); P.line([(xx, 644), (xx, 676)], fill=CY, w=3)
+    if sc.get("label"): P.text(500, 860, sc["label"], 48, fill=YEL)
+    return {"mouse": (300 + dx, 280, 700 + dx, 780), "wheels": (370 + dx, 540, 640 + dx, 740),
+            "button": (530 + dx, 300, 670 + dx, 430), "tail": (380, 40, 620, 320)}
+
+def cookie(P, t, sc):
+    """A browser cookie: a chocolate-chip cookie holding a little name=value note."""
+    for k in range(8):
+        a = k * math.pi / 4 + t * 0.4
+        P.text(500 + 400 * math.cos(a), 470 + 400 * math.sin(a), "01"[k % 2], 40, fill=(50, 110, 80))
+    P.circle(500, 470, 300, fill=(150, 100, 50), outline=(220, 170, 100), w=8)
+    for (x, y) in [(380, 330), (620, 360), (330, 520), (560, 610), (450, 660), (680, 540), (520, 300)]:
+        P.circle(x, y, 26, fill=(60, 35, 20), outline=None)
+    bob = 8 * math.sin(t * 3)
+    P.rect(300, 420 + bob, 700, 520 + bob, fill=DARK, outline=YEL, w=5, r=14)
+    P.text(500, 470 + bob, sc.get("data", "cart=123"), 46, fill=YEL)
+    if sc.get("label"): P.text(500, 880, sc["label"], 48, fill=YEL)
+    return {"cookie": (180, 150, 820, 790), "data": (280, 390, 720, 550)}
+
+def power_symbols(P, t, sc):
+    """IEC power symbols: line = on, circle = off, line in broken circle = standby/power."""
+    mode = sc.get("mode", "all")
+    def sym(cx, cy, kind, col):
+        if kind in ("on", "standby", "toggle"): P.line([(cx, cy - 110), (cx, cy - 10 if kind == "standby" else cy + 20 if kind == "toggle" else cy + 110)], fill=col, w=22)
+        if kind == "off": P.circle(cx, cy, 100, outline=col, w=22)
+        if kind == "toggle": P.circle(cx, cy, 110, outline=col, w=18)
+        if kind == "standby":
+            arc = [(cx + 100 * math.cos(math.radians(a)), cy + 100 * math.sin(math.radians(a))) for a in range(-55, 236, 8)]
+            P.line(arc, fill=col, w=22)
+    if mode == "all":
+        items = [(250, 240, "on", "ON"), (750, 240, "off", "OFF"), (500, 700, "standby", "POWER")]
+    elif mode == "merge":
+        f = min(1, t / 1.5)
+        items = [(250 + 250 * f, 450, "on", ""), (750 - 250 * f, 450, "off", "")] if f < 1 else [(500, 450, "standby", "1 + 0")]
+    else:
+        items = [(500, 450, mode, {"on": "1 = ON", "off": "0 = OFF", "standby": "STANDBY", "toggle": "ON / OFF"}[mode])]
+    for cx, cy, kind, lab in items:
+        P.circle(cx, cy, 170, fill=FILL, outline=METAL, w=6)
+        sym(cx, cy, kind if kind != "off" or mode != "merge" else "off", CY if kind != "standby" else YEL)
+        if lab: P.text(cx, cy + 215, lab, 52, fill=YEL)
+    return {"all": (40, 40, 960, 960), "left": (60, 50, 440, 490), "right": (560, 50, 940, 490), "bottom": (300, 510, 700, 960), "center": (300, 250, 700, 720)}
+
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols]}

@@ -1,0 +1,103 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "YOUR POWER BUTTON IS\nA 1 AND A 0",
+ "scenes": [
+  {
+   "draw": "power_button",
+   "cam": [
+    "icon"
+   ],
+   "show": "1 + 0",
+   "say": "The symbol on your power button is a one and a zero."
+  },
+  {
+   "draw": "power_symbols",
+   "mode": "on",
+   "cam": [
+    "center"
+   ],
+   "show": "LINE = ON",
+   "say": "It comes from an international standard for electrical symbols. A straight line means on."
+  },
+  {
+   "draw": "power_symbols",
+   "mode": "off",
+   "cam": [
+    "center"
+   ],
+   "show": "CIRCLE = OFF",
+   "say": "A circle means off."
+  },
+  {
+   "draw": "big_text",
+   "big": "1 AND 0",
+   "sub": "BINARY",
+   "say": "A line and a circle look just like a one and a zero, the two digits computers run on. That's how most people read it: one for on, zero for off."
+  },
+  {
+   "draw": "power_symbols",
+   "mode": "toggle",
+   "cam": [
+    "center"
+   ],
+   "show": "ON / OFF",
+   "say": "Put the line inside a closed circle, and you get a button that switches between on and fully off."
+  },
+  {
+   "draw": "power_symbols",
+   "mode": "merge",
+   "cam": [
+    "center"
+   ],
+   "show": "THE TWIST",
+   "fx": "shake",
+   "say": "But the symbol on your computer is different. The circle is broken, and the line pokes through the gap."
+  },
+  {
+   "draw": "power_symbols",
+   "mode": "standby",
+   "cam": [
+    "center"
+   ],
+   "show": "STANDBY",
+   "say": "In the official standard, that one means standby. The device isn't fully off, it's still connected to power."
+  },
+  {
+   "draw": "big_text",
+   "big": "1973",
+   "sub": "IEC 417",
+   "say": "These symbols were in the nineteen seventy-three edition of the international symbol list, and were used informally even earlier."
+  },
+  {
+   "draw": "power_symbols",
+   "mode": "all",
+   "cam": [
+    "all"
+   ],
+   "show": "ALL THREE",
+   "say": "Most people never learned the difference, so the broken circle just came to mean power."
+  },
+  {
+   "draw": "big_text",
+   "big": "MOON\n= SLEEP",
+   "sub": "IEEE 1621, 2004",
+   "say": "In two thousand four, an engineering standard tried to fix the confusion: the broken circle simply means power, and a crescent moon means sleep."
+  },
+  {
+   "draw": "power_button",
+   "cam": [
+    "button"
+   ],
+   "show": "PRESS IT",
+   "say": "So every time you turn on your computer, you're pressing a one and a zero."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

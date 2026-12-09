@@ -1,0 +1,113 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "QWERTY WASN'T MADE\nTO SLOW YOU DOWN",
+ "scenes": [
+  {
+   "draw": "keyboard",
+   "press": [
+    "q",
+    "w",
+    "e",
+    "r",
+    "t",
+    "y"
+   ],
+   "cam": [
+    "keyboard"
+   ],
+   "show": "THE MYTH",
+   "say": "Your keyboard wasn't made to slow you down. That story is probably a myth."
+  },
+  {
+   "draw": "big_text",
+   "big": "1870s",
+   "sub": "CHRISTOPHER SHOLES",
+   "say": "The layout comes from the typewriter of Christopher Latham Sholes, an inventor in Milwaukee, back in the eighteen seventies."
+  },
+  {
+   "draw": "big_text",
+   "big": "JAMMED\nKEYS?",
+   "sub": "THE POPULAR STORY",
+   "say": "The popular story goes like this: early typewriters jammed when you typed fast, so Sholes scrambled the letters to slow people down."
+  },
+  {
+   "draw": "big_text",
+   "big": "\"NONSENSE\"",
+   "sub": "KYOTO UNIVERSITY",
+   "say": "But two researchers at Kyoto University, Koichi and Motoko Yasuoka, studied the history of the layout and called that idea nonsense.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "TELEGRAPH\nOPERATORS",
+   "sub": "THE FIRST USERS",
+   "say": "They found the layout changed over several years, shaped by some of its first serious users: telegraph operators writing down Morse code."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "s",
+    "e",
+    "z"
+   ],
+   "cam": [
+    "homerow",
+    "keyboard"
+   ],
+   "show": "Z NEAR S + E",
+   "say": "In American Morse code, the letter Z sounds almost the same as S followed by E. So operators wanted Z, S and E close together, to type them quickly."
+  },
+  {
+   "draw": "big_text",
+   "big": "REMINGTON",
+   "sub": "1873",
+   "say": "In eighteen seventy-three, the gun maker Remington signed a deal to manufacture Sholes's typewriter, and the keyboard went out to the world."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "t",
+    "y",
+    "p",
+    "e",
+    "w",
+    "r",
+    "i"
+   ],
+   "cam": [
+    "keyboard"
+   ],
+   "show": "TOP ROW",
+   "say": "Fun fact: you can type the word typewriter using only the top row of letters."
+  },
+  {
+   "draw": "big_text",
+   "big": "DVORAK\n1936",
+   "sub": "FASTER? STILL DEBATED",
+   "say": "In nineteen thirty-six, August Dvorak patented a layout he claimed was faster. People still argue about how much it really helps."
+  },
+  {
+   "draw": "big_text",
+   "big": "150 YEARS",
+   "sub": "STILL HERE",
+   "say": "But by then, millions of people had already learned QWERTY. Switching was too much work, so the layout stuck for about a hundred and fifty years.",
+   "tts": "But by then, millions of people had already learned querty. Switching was too much work, so the layout stuck for about a hundred and fifty years."
+  },
+  {
+   "draw": "keyboard",
+   "cam": [
+    "homerow"
+   ],
+   "show": "YOUR KEYS",
+   "say": "So the letters under your fingers weren't built to slow you down. They're likely a leftover from Morse code."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
