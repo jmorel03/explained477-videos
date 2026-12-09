@@ -26,7 +26,8 @@
    ],
    "show": "NO MEMORY",
    "sub": "EVERY CLICK = STRANGER",
-   "say": "Back then, the web had no memory. Every time you clicked to a new page, the site treated you like a total stranger."
+   "say": "Back then, the web had no memory. Every time you clicked to a new page, the site treated you like a total stranger.",
+   "incognito": false
   },
   {
    "draw": "big_text",
@@ -63,11 +64,12 @@
    "draw": "browser",
    "url": "netscape.com",
    "cam": [
-    "url"
+    "window"
    ],
    "show": "FIRST COOKIE",
    "sub": "OCTOBER 13, 1994",
-   "say": "Guinness World Records dates the first use to October thirteenth, nineteen ninety-four, on Netscape's own site, checking if visitors had been there before."
+   "say": "Guinness World Records dates the first use to October thirteenth, nineteen ninety-four, on Netscape's own site, checking if visitors had been there before.",
+   "incognito": false
   },
   {
    "draw": "big_text",

@@ -8,10 +8,11 @@
    "draw": "browser",
    "url": "google.com",
    "cam": [
-    "url"
+    "window"
    ],
    "show": "A TYPO?",
-   "say": "Google's name is a spelling mistake."
+   "say": "Google's name is a spelling mistake.",
+   "incognito": false
   },
   {
    "draw": "big_text",
