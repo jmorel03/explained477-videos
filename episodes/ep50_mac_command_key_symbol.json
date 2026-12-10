@@ -1,0 +1,99 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE MAC COMMAND KEY\nIS A SIGHTSEEING SIGN",
+ "scenes": [
+  {
+   "draw": "cmd_symbol",
+   "cam": [
+    "key"
+   ],
+   "show": "COMMAND",
+   "say": "The weird symbol on the Mac command key is a sign for tourist attractions.",
+   "mode": "key"
+  },
+  {
+   "draw": "big_text",
+   "big": "1983",
+   "sub": "BUILDING THE FIRST MAC",
+   "say": "While the first Macintosh was being built, the shortcut key, and every shortcut in the menus, showed a little Apple logo."
+  },
+  {
+   "draw": "apple_logo",
+   "cam": [
+    "logo"
+   ],
+   "show": "TOO MANY APPLES",
+   "say": "Steve Jobs hated it. According to team member Andy Hertzfeld, he said there were too many Apples on the screen, and they were taking the Apple logo in vain.",
+   "mode": "bite",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "SUSAN KARE",
+   "sub": "THE MAC'S ICON ARTIST",
+   "say": "So the job went to the artist who drew the original Mac icons, like the trash can and the happy Mac."
+  },
+  {
+   "draw": "big_text",
+   "big": "SYMBOL\nDICTIONARY",
+   "sub": "SHORT ON TIME",
+   "say": "With little time left, she flipped through a dictionary of symbols."
+  },
+  {
+   "draw": "cmd_symbol",
+   "cam": [
+    "glyph"
+   ],
+   "show": "LOOPED SQUARE",
+   "say": "She found this looped square. To her, it looked a bit like a four leaf clover.",
+   "mode": "glyph"
+  },
+  {
+   "draw": "cmd_symbol",
+   "cam": [
+    "sign"
+   ],
+   "show": "SWEDEN",
+   "say": "In Sweden, the same symbol was used on signs to point out an interesting attraction.",
+   "mode": "sign"
+  },
+  {
+   "draw": "big_text",
+   "big": "PLACE OF\nINTEREST SIGN",
+   "sub": "ITS OFFICIAL NAME",
+   "say": "Even today, its official name in the Unicode standard is literally: place of interest sign."
+  },
+  {
+   "draw": "big_text",
+   "big": "SAINT JOHN'S\nARMS",
+   "sub": "ALSO CALLED A BOWEN KNOT",
+   "say": "It's an old symbol, also known as Saint John's Arms, or a Bowen knot."
+  },
+  {
+   "draw": "cmd_symbol",
+   "cam": [
+    "key"
+   ],
+   "show": "BOTH SYMBOLS",
+   "say": "Funny enough, the Apple logo came back to the key in nineteen eighty six. Mac keyboards showed both symbols until Apple dropped the logo in two thousand seven.",
+   "mode": "both"
+  },
+  {
+   "draw": "cmd_symbol",
+   "cam": [
+    "glyph"
+   ],
+   "show": "COPY AND PASTE",
+   "say": "So every time you press command C, you're pressing a sign that once pointed tourists to a sight worth seeing.",
+   "mode": "glyph"
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE NOKIA RINGTONE\nIS FROM 1902",
+ "scenes": [
+  {
+   "draw": "brick_phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "NOKIA TUNE",
+   "say": "The most famous ringtone ever was written over a hundred years ago.",
+   "screen": "RING RING\n((( O )))",
+   "label": "RINGING"
+  },
+  {
+   "draw": "big_text",
+   "big": "1902",
+   "sub": "FRANCISCO TARREGA",
+   "say": "In nineteen oh two, Spanish guitarist Francisco Tárrega wrote a solo guitar piece called Gran Vals.",
+   "tts": "In nineteen oh two, Spanish guitarist Francisco Tah-reh-gah wrote a solo guitar piece called Grahn Vahls."
+  },
+  {
+   "draw": "big_text",
+   "big": "GRAN VALS",
+   "sub": "A GUITAR WALTZ",
+   "say": "Gran Vals means grand waltz. And hidden inside it is a tiny phrase, just a few seconds long.",
+   "tts": "Grahn Vahls means grand waltz. And hidden inside it is a tiny phrase, just a few seconds long."
+  },
+  {
+   "draw": "big_text",
+   "big": "BARS\n13 TO 16",
+   "sub": "THE FAMOUS PART",
+   "say": "It sits in bars thirteen to sixteen of the piece. Play it, and you'll hear an old Nokia ringing."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "show": "EARLY 90s",
+   "say": "In the early nineties, Nokia was picking sounds for its phones.",
+   "screen": "> NOKIA\n> PICK A\n> RINGTONE"
+  },
+  {
+   "draw": "big_text",
+   "big": "PUBLIC\nDOMAIN",
+   "sub": "COPYRIGHT HAD EXPIRED",
+   "say": "The secret reason they chose it? Tárrega died in nineteen oh nine, so his music was old enough to be free of copyright.",
+   "tts": "The secret reason they chose it? Tah-reh-gah died in nineteen oh nine, so his music was old enough to be free of copyright.",
+   "fx": "shake"
+  },
+  {
+   "draw": "brick_phone",
+   "cam": [
+    "phone"
+   ],
+   "show": "NOKIA 2110",
+   "say": "In nineteen ninety four, it shipped as a ringtone on the Nokia twenty one ten, listed as Grande Valse.",
+   "screen": "RINGTONES\n>GRANDE\n VALSE",
+   "label": "1994",
+   "tts": "In nineteen ninety four, it shipped as a ringtone on the Nokia twenty one ten, listed as Grahnd Vahls."
+  },
+  {
+   "draw": "big_text",
+   "big": "NOKIA TUNE",
+   "sub": "RENAMED IN 1998",
+   "say": "In nineteen ninety eight, Nokia renamed it the Nokia tune, and it became the company's signature sound."
+  },
+  {
+   "draw": "big_text",
+   "big": "1.8 BILLION",
+   "sub": "TIMES A DAY (2009 ESTIMATE)",
+   "say": "By two thousand nine, it was estimated the tune was heard about one point eight billion times every day."
+  },
+  {
+   "draw": "big_text",
+   "big": "20,000",
+   "sub": "TIMES EVERY SECOND",
+   "say": "That's roughly twenty thousand times every single second, somewhere in the world."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "CLASSICAL",
+   "say": "So every time an old Nokia rang in class, it was secretly playing a classical guitar waltz from nineteen oh two.",
+   "screen": "INCOMING\nCALL...",
+   "level": 60
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "AMAZON ALMOST HAD\nA CREEPY NAME",
+ "scenes": [
+  {
+   "draw": "browser",
+   "cam": [
+    "url"
+   ],
+   "show": "CADABRA.COM",
+   "say": "Amazon almost had a name that sounded like a dead body.",
+   "incognito": false,
+   "url": "cadabra.com"
+  },
+  {
+   "draw": "big_text",
+   "big": "1994",
+   "sub": "JEFF BEZOS",
+   "say": "In nineteen ninety four, Jeff Bezos started an online bookstore out of his garage near Seattle."
+  },
+  {
+   "draw": "big_text",
+   "big": "CADABRA",
+   "sub": "AS IN ABRACADABRA",
+   "say": "He wanted to call it Cadabra, as in abracadabra, a magic sounding name."
+  },
+  {
+   "draw": "big_text",
+   "big": "JULY 1994",
+   "sub": "REGISTERED AS CADABRA",
+   "say": "The company was even registered under that name in July nineteen ninety four."
+  },
+  {
+   "draw": "brick_phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "PHONE CALL",
+   "say": "But when he said it to his lawyer over the phone, the lawyer heard something else.",
+   "screen": "CADABRA?\nCADAVER?",
+   "label": "1994"
+  },
+  {
+   "draw": "big_text",
+   "big": "CADAVER",
+   "sub": "A DEAD BODY",
+   "say": "Cadaver. As in, a dead body.",
+   "fx": "shake"
+  },
+  {
+   "draw": "browser",
+   "cam": [
+    "window"
+   ],
+   "show": "RELENTLESS",
+   "say": "Bezos also liked the name Relentless. Friends said it sounded a bit sinister. But he kept the web address, and relentless dot com still takes you to Amazon today.",
+   "incognito": false,
+   "url": "relentless.com"
+  },
+  {
+   "draw": "big_text",
+   "big": "THE A PAGES",
+   "sub": "OF THE DICTIONARY",
+   "say": "So he opened a dictionary and went through the words starting with A."
+  },
+  {
+   "draw": "bars",
+   "cam": [
+    "all"
+   ],
+   "show": "BIGGEST RIVER",
+   "say": "He landed on Amazon, by far the biggest river on Earth, for what he hoped would be the biggest bookstore on Earth.",
+   "title": "RIVER WATER FLOW",
+   "items": [
+    [
+     "AMAZON",
+     209000,
+     "#1"
+    ],
+    [
+     "CONGO",
+     41000,
+     "#2"
+    ]
+   ]
+  },
+  {
+   "draw": "big_text",
+   "big": "A = TOP\nOF THE LIST",
+   "sub": "WEB LISTINGS WERE A TO Z",
+   "say": "It also started with A. Back then, many website lists were sorted alphabetically, so an A name showed up near the top."
+  },
+  {
+   "draw": "browser",
+   "cam": [
+    "url",
+    "page"
+   ],
+   "show": "AMAZON.COM",
+   "say": "Amazon opened in July nineteen ninety five, selling only books. Today it sells almost everything, under the name that replaced a dead body.",
+   "incognito": false,
+   "url": "amazon.com"
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

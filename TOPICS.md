@@ -49,19 +49,27 @@
 | 43 | QWERTY wasn't made to slow you down (telegraph operators) | episodes/ep43_qwerty_myth.json |
 | 44 | The first mouse was made of wood (Engelbart, Bill English) | episodes/ep44_first_mouse_was_wood.json |
 | 45 | The power symbol is a 1 and a 0 (IEC on/off/standby) | episodes/ep45_power_symbol_meaning.json |
+| 46 | Why Apple's logo has a bite (Rob Janoff: for scale, not a cherry; Turing myth) | episodes/ep46_why_apple_logo_has_a_bite.json |
+| 47 | Amazon was almost called Cadabra (sounded like cadaver; Relentless.com) | episodes/ep47_amazon_almost_called_cadabra.json |
+| 48 | The Nokia ringtone is from 1902 (Tarrega's Gran Vals, public domain) | episodes/ep48_nokia_ringtone_from_1902.json |
+| 49 | The Windows 95 startup sound was made on a Mac (Brian Eno, 3.25 s brief) | episodes/ep49_windows_95_sound_made_on_mac.json |
+| 50 | The Mac command key symbol is a "place of interest" sign (Susan Kare) | episodes/ep50_mac_command_key_symbol.json |
+| 51 | Twitter said hashtags were "for nerds" (Chris Messina, 2007) | episodes/ep51_hashtag_was_for_nerds.json |
 
-## Priority list (updated 2026-12-09, make these first)
+## Priority list (updated 2026-12-10, make these first)
 
-Dec 9 update: Buffer metrics (Dec 8 night) show origin stories winning: "Why junk email is called spam" 1,775 views; Wi-Fi doesn't stand for anything 294 views, 28 s average watch; USB never fits 258 views, 26 s; Ctrl+Alt+Delete 686 views, 26 s. Phone-tip videos (closing apps, phone listening) did about 100-130 views. So ep40-45 were all "why is X called Y / hidden origin" stories. New drawings: `wood_mouse`, `cookie` (`data`), `power_symbols` (`mode`: on, off, toggle, standby, merge, all).
+Dec 10 update: Buffer metrics (Dec 9 night) are still thin for the ep40-45 batch (most show under 25 views or no views yet, so it is too early to judge). Best performers overall stay origin stories: spam 1,775 views, Wi-Fi 302, USB 259, closing apps 180. So ep46-51 were all "hidden story behind something you use every day" (Apple logo, Amazon name, Nokia tune, Windows 95 sound, command key, hashtag). New drawings: `apple_logo` (`mode`: bite, rainbow, plain, cherry, newton; `animate`), `cmd_symbol` (`mode`: glyph, key, sign, both; `keytext`).
 
 What works on this account: origin stories and hidden secrets behind things everyone uses every day, with a bold claim hook. Slow, broad explainers (How a PC works) got almost nothing.
 
 1. Your iPhone has a secret button on the back (Back Tap). A draft exists as episodes/story01_iphone_back_tap.json but is not in the Made table yet
-2. Why it's called a "hashtag" / the # on phones (verify the Chris Messina 2007 story)
-3. Why Amazon, Apple, Python and other tech names (pick one origin with a surprising story; verify)
-4. How Spotify Wrapped knows your taste (timely in December)
+2. The first emoji (Shigetaka Kurita, 1999, 176 icons now in MoMA; verify)
+3. The first YouTube video was at a zoo ("Me at the zoo", 2005; verify)
+4. Why it's called "booting" a computer (bootstraps; verify)
 5. Why the Bluetooth/USB/Wi-Fi logos look the way they do (USB trident, verify)
-6. What airplane mode actually does (verify Bluetooth first)
+6. Why Python is named after Monty Python (Guido van Rossum; verify)
+7. How Spotify Wrapped knows your taste (timely in December)
+8. What airplane mode actually does (verify Bluetooth first)
 
 ## Ideas (check facts before using)
 

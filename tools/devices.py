@@ -1000,8 +1000,115 @@ def power_symbols(P, t, sc):
         if lab: P.text(cx, cy + 215, lab, 52, fill=YEL)
     return {"all": (40, 40, 960, 960), "left": (60, 50, 440, 490), "right": (560, 50, 940, 490), "bottom": (300, 510, 700, 960), "center": (300, 250, 700, 720)}
 
+def _apple_pts(cx, cy, sx, sy, n=90):
+    pts = []
+    for k in range(n):
+        a = 2 * math.pi * k / n - math.pi / 2
+        d_up = (a + math.pi / 2 + math.pi) % (2 * math.pi) - math.pi
+        d_dn = (a - math.pi / 2 + math.pi) % (2 * math.pi) - math.pi
+        r = 1 - 0.16 * math.exp(-(d_up / 0.28) ** 2) - 0.07 * math.exp(-(d_dn / 0.3) ** 2)
+        wide = 1 + 0.06 * math.sin(a) * -1
+        pts.append((cx + sx * r * math.cos(a) * wide, cy + sy * r * math.sin(a)))
+    return pts
+
+def _clip_band(pts, y0, y1):
+    def clip(poly, keep, inter):
+        out = []
+        for i, a in enumerate(poly):
+            b = poly[(i + 1) % len(poly)]
+            if keep(b):
+                if not keep(a): out.append(inter(a, b))
+                out.append(b)
+            elif keep(a): out.append(inter(a, b))
+        return out
+    def iy(y):
+        return lambda a, b: (a[0] + (b[0] - a[0]) * (y - a[1]) / ((b[1] - a[1]) or 1e-9), y)
+    q = clip(pts, lambda p: p[1] >= y0, iy(y0))
+    return clip(q, lambda p: p[1] <= y1, iy(y1)) if q else []
+
+RAINBOW = [(97, 187, 70), (253, 184, 39), (245, 130, 31), (224, 58, 62), (150, 61, 151), (0, 157, 220)]
+
+def apple_logo(P, t, sc, cx=500, cy=520, s=1.0, mode=None):
+    """An apple logo. mode: bite (outline with bite), rainbow (1977 stripes), plain (no bite),
+    cherry (small round fruit, for scale), newton (1976 tree sketch)."""
+    mode = mode or sc.get("mode", "bite")
+    if mode == "newton":
+        P.rect(140, 120, 860, 880, fill=(40, 34, 22), outline=(200, 170, 110), w=8, r=10)
+        P.rect(470, 450, 530, 760, fill=(90, 70, 40), outline=(200, 170, 110), w=4)
+        P.circle(500, 360, 220, fill=(30, 60, 30), outline=(200, 170, 110), w=6)
+        fy = 380 + ((t * 160) % 300); P.circle(620, fy, 22, fill=RED, outline=WHITE, w=3)
+        P.circle(640, 660, 30, fill=None, outline=(220, 200, 160), w=6)
+        P.line([(640, 690), (640, 760), (600, 760)], fill=(220, 200, 160), w=6)
+        P.line([(640, 710), (700, 690)], fill=(220, 200, 160), w=6)
+        P.rect(220, 790, 780, 850, fill=(120, 90, 50), outline=(220, 200, 160), w=4, r=6)
+        P.text(500, 820, "APPLE COMPUTER CO.", 30, fill=(240, 225, 190))
+        if sc.get("label"): P.text(500, 950, sc["label"], 44, fill=YEL)
+        return {"logo": (130, 110, 870, 890), "apple": (540, 300, 760, 520), "tree": (260, 120, 740, 600)}
+    if mode == "cherry":
+        bob = 10 * math.sin(t * 2.5)
+        for dx in (-90, 90):
+            P.line([(cx + dx, cy - 40 + bob), (cx, cy - 260 + bob)], fill=GREEN, w=8)
+            P.circle(cx + dx, cy + 40 + bob, 110, fill=(170, 30, 50), outline=RED, w=6)
+            P.circle(cx + dx - 40, cy + bob, 20, fill=(255, 150, 160), outline=None)
+        if sc.get("label"): P.text(500, 880, sc["label"], 52, fill=YEL)
+        return {"logo": (cx - 260, cy - 300, cx + 260, cy + 200)}
+    sx, sy = 250 * s, 270 * s
+    pts = _apple_pts(cx, cy, sx, sy)
+    if mode == "rainbow":
+        top, bot = cy - sy * 0.85, cy + sy
+        h = (bot - top) / 6
+        for k, col in enumerate(RAINBOW):
+            band = _clip_band(pts, top + k * h - (60 * s if k == 0 else 0), top + (k + 1) * h)
+            if len(band) > 2: P.poly(band, fill=col, outline=None, w=1)
+    else:
+        P.poly(pts, fill=FILL2, outline=GREEN, w=8)
+    # leaf
+    lx, ly = cx + 30 * s, cy - sy * 0.95
+    leaf = [(lx, ly), (lx + 40 * s, ly - 110 * s), (lx + 130 * s, ly - 150 * s), (lx + 90 * s, ly - 50 * s)]
+    P.poly(leaf, fill=RAINBOW[0] if mode == "rainbow" else FILL2, outline=None if mode == "rainbow" else GREEN, w=6)
+    if mode in ("bite", "rainbow"):
+        bite = min(1, max(0, t / 0.8)) if sc.get("animate") else 1
+        if bite > 0:
+            P.circle(cx + sx * 1.02, cy - sy * 0.1, 100 * s * bite, fill=DARK, outline=None)
+    if sc.get("label"): P.text(500, 900, sc["label"], 52, fill=YEL)
+    return {"logo": (cx - sx - 40, cy - sy - 170 * s, cx + sx + 40, cy + sy + 40),
+            "bite": (cx + sx * 0.55, cy - sy * 0.5, cx + sx * 1.3, cy + sy * 0.4)}
+
+def _cmd_glyph(P, cx, cy, s, col, w):
+    r = s * 0.55
+    for sx in (-1, 1):
+        P.line([(cx + sx * s, cy - s - r), (cx + sx * s, cy + s + r)], fill=col, w=w)
+        P.line([(cx - s - r, cy + sx * s), (cx + s + r, cy + sx * s)], fill=col, w=w)
+        for sy in (-1, 1):
+            P.circle(cx + sx * (s + r), cy + sy * (s + r), r, fill=None, outline=col, w=w)
+
+def cmd_symbol(P, t, sc):
+    """The Mac command symbol. mode: glyph (big symbol), key (keycap), sign (sightseeing road sign), both (key with apple + symbol)."""
+    mode = sc.get("mode", "glyph")
+    pulse = 1 + 0.03 * math.sin(t * 3)
+    if mode == "sign":
+        P.rect(485, 600, 515, 960, fill=METAL, outline=None)
+        P.rect(250, 150, 750, 650, fill=(30, 70, 150), outline=WHITE, w=14, r=20)
+        _cmd_glyph(P, 500, 400, 80 * pulse, WHITE, 18)
+        if sc.get("label"): P.text(500, 720, sc["label"], 48, fill=YEL)
+        return {"sign": (230, 130, 770, 670), "glyph": (300, 200, 700, 600), "post": (230, 130, 770, 960)}
+    if mode in ("key", "both"):
+        P.rect(230, 230, 770, 770, fill=FILL, outline=METAL, w=10, r=50)
+        P.rect(270, 260, 730, 700, fill=FILL2, outline=(60, 120, 90), w=4, r=36)
+        if mode == "both":
+            apple_logo(P, t, {}, cx=380, cy=410, s=0.28, mode="bite")
+            _cmd_glyph(P, 600, 400, 45, GREEN, 10)
+        else:
+            _cmd_glyph(P, 500, 430, 70 * pulse, GREEN, 14)
+        P.text(500, 640, sc.get("keytext", "command"), 44, fill=WHITE)
+        if sc.get("label"): P.text(500, 880, sc["label"], 48, fill=YEL)
+        return {"key": (210, 210, 790, 790), "glyph": (300, 260, 700, 620)}
+    _cmd_glyph(P, 500, 470, 130 * pulse, GREEN, 22)
+    if sc.get("label"): P.text(500, 880, sc["label"], 52, fill=YEL)
+    return {"glyph": (170, 140, 830, 800)}
+
 
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol]}

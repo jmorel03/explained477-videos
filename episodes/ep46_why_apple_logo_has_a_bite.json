@@ -1,0 +1,102 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY APPLE'S LOGO\nHAS A BITE",
+ "scenes": [
+  {
+   "draw": "apple_logo",
+   "cam": [
+    "bite"
+   ],
+   "show": "THE BITE",
+   "say": "The bite in Apple's logo isn't a computer joke, and it isn't a tribute.",
+   "mode": "bite"
+  },
+  {
+   "draw": "big_text",
+   "big": "BYTE?",
+   "sub": "THE POPULAR THEORY",
+   "say": "Lots of people think the bite is a pun on byte, a unit of computer data."
+  },
+  {
+   "draw": "big_text",
+   "big": "ALAN\nTURING?",
+   "sub": "THE FAVORITE MYTH",
+   "say": "Others say it honors Alan Turing, the code breaking genius who was found dead with a half eaten apple by his bed."
+  },
+  {
+   "draw": "apple_logo",
+   "cam": [
+    "wide",
+    "apple"
+   ],
+   "show": "1976",
+   "say": "But Apple's very first logo, from nineteen seventy six, wasn't a simple apple at all. It was a detailed drawing of Isaac Newton sitting under an apple tree.",
+   "mode": "newton"
+  },
+  {
+   "draw": "big_text",
+   "big": "TOO\nDETAILED",
+   "sub": "RONALD WAYNE'S DRAWING",
+   "say": "Co-founder Ronald Wayne drew it, but it was old fashioned and hard to read at small sizes."
+  },
+  {
+   "draw": "big_text",
+   "big": "ROB JANOFF",
+   "sub": "1977",
+   "say": "So in nineteen seventy seven, a young designer named Rob Janoff got the job of making a new one."
+  },
+  {
+   "draw": "apple_logo",
+   "cam": [
+    "logo"
+   ],
+   "show": "NO BITE",
+   "say": "He drew a simple apple shape. But a plain round fruit had a problem.",
+   "mode": "plain"
+  },
+  {
+   "draw": "apple_logo",
+   "cam": [
+    "wide"
+   ],
+   "show": "CHERRY?",
+   "say": "Shrunk down small, it could be mistaken for a cherry.",
+   "mode": "cherry"
+  },
+  {
+   "draw": "apple_logo",
+   "cam": [
+    "wide",
+    "bite"
+   ],
+   "show": "FOR SCALE",
+   "say": "So he took a bite out of it. In his own words, the bite was for scale, so people would get that it was an apple, not a cherry.",
+   "mode": "bite",
+   "animate": true,
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "URBAN\nLEGEND",
+   "sub": "JANOFF ON THE TURING STORY",
+   "say": "And the Turing story? Janoff called it a wonderful urban legend, and said the logo had nothing to do with it."
+  },
+  {
+   "draw": "apple_logo",
+   "cam": [
+    "logo"
+   ],
+   "show": "1977 TO 1998",
+   "say": "His version had rainbow stripes, and Apple used it for over twenty years. The colors changed later, but the bite never left.",
+   "mode": "rainbow"
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

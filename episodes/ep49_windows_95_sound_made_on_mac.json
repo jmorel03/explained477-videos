@@ -1,0 +1,92 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE WINDOWS SOUND\nWAS MADE ON A MAC",
+ "scenes": [
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "STARTUP SOUND",
+   "say": "The famous Windows ninety five startup sound was made on a Mac.",
+   "screen": "Starting\nWindows 95..."
+  },
+  {
+   "draw": "big_text",
+   "big": "BRIAN ENO",
+   "sub": "MUSICIAN AND PRODUCER",
+   "say": "It was composed by Brian Eno, a musician and record producer known for ambient music.",
+   "tts": "It was composed by Brian Eeno, a musician and record producer known for ambient music."
+  },
+  {
+   "draw": "big_text",
+   "big": "1994",
+   "sub": "MICROSOFT CALLS",
+   "say": "In nineteen ninety four, Microsoft's designers asked him for the sound people would hear every time their computer started."
+  },
+  {
+   "draw": "error_window",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE BRIEF",
+   "say": "Eno said the brief was a long list of words: inspiring, universal, optimistic, futuristic, sentimental, emotional.",
+   "title": "THE BRIEF",
+   "msg": "Inspiring. Universal.\nOptimistic. Futuristic.",
+   "tts": "Eeno said the brief was a long list of words: inspiring, universal, optimistic, futuristic, sentimental, emotional."
+  },
+  {
+   "draw": "big_text",
+   "big": "3.25\nSECONDS",
+   "sub": "THE TIME LIMIT",
+   "say": "And at the very bottom, it said: it must be three and a quarter seconds long.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "84",
+   "sub": "TINY PIECES OF MUSIC",
+   "say": "Eno ended up making eighty four tiny pieces of music.",
+   "tts": "Eeno ended up making eighty four tiny pieces of music."
+  },
+  {
+   "draw": "big_text",
+   "big": "ABOUT 6\nSECONDS",
+   "sub": "THE ONE THEY PICKED",
+   "say": "The one Microsoft chose runs about six seconds, almost twice the limit."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "show": "MADE ON A MAC",
+   "say": "The twist? He wrote it on a Mac. He later told the B B C: I've never used a PC in my life. I don't like them.",
+   "screen": "> WRITTEN ON:\n> A MAC",
+   "tts": "The twist? He wrote it on a Mac. He later told the B B C: I've never used a pee see in my life. I don't like them."
+  },
+  {
+   "draw": "big_text",
+   "big": "LIBRARY OF\nCONGRESS",
+   "sub": "NATIONAL RECORDING REGISTRY",
+   "say": "In twenty twenty five, the sound was added to the Library of Congress National Recording Registry."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "wide"
+   ],
+   "show": "WELCOME",
+   "say": "So the sound that welcomed millions of people to Windows was made by a man who didn't even like PCs.",
+   "screen": "Welcome to\nWindows 95"
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

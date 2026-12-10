@@ -1,0 +1,97 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "TWITTER SAID HASHTAGS\nWERE FOR NERDS",
+ "scenes": [
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "#",
+   "say": "Twitter once said hashtags were for nerds, and would never catch on.",
+   "screen": "#\nHASHTAG",
+   "level": 90
+  },
+  {
+   "draw": "big_text",
+   "big": "2007",
+   "sub": "CHRIS MESSINA",
+   "say": "In August two thousand seven, a designer named Chris Messina saw a problem with Twitter."
+  },
+  {
+   "draw": "big_text",
+   "big": "NO GROUPS",
+   "sub": "TWEETS WERE A MESS",
+   "say": "There was no easy way to follow every tweet about the same topic or event."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "show": "AUG 23, 2007",
+   "say": "On August twenty third, he tweeted: how do you feel about using pound for groups? As in, pound barcamp.",
+   "screen": "> how do you feel\n> about using #\n> for groups?\n> #barcamp"
+  },
+  {
+   "draw": "keyboard",
+   "cam": [
+    "3"
+   ],
+   "show": "THE # KEY",
+   "say": "He picked the pound sign partly because it was on the number pad of almost every cell phone back then.",
+   "press": [
+    "3"
+   ]
+  },
+  {
+   "draw": "big_text",
+   "big": "\"FOR NERDS\"",
+   "sub": "TWITTER'S REPLY",
+   "say": "Twitter wasn't interested. Messina later said they told him these things are for nerds, and they'd never catch on.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "HASH TAG",
+   "sub": "NAMED BY STOWE BOYD",
+   "say": "Days later, a writer named Stowe Boyd called them hash tags, and the name stuck."
+  },
+  {
+   "draw": "big_text",
+   "big": "#SANDIEGOFIRE",
+   "sub": "OCTOBER 2007",
+   "say": "That October, wildfires hit San Diego, and people used hashtag San Diego fire to follow updates in one place."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "phone"
+   ],
+   "show": "CLICKABLE",
+   "say": "In two thousand nine, Twitter gave in and turned hashtags into clickable links.",
+   "screen": "#\nTAP ME",
+   "level": 40
+  },
+  {
+   "draw": "big_text",
+   "big": "OXFORD\nDICTIONARY",
+   "sub": "ADDED IN 2014",
+   "say": "By twenty fourteen, hashtag was in the Oxford English Dictionary."
+  },
+  {
+   "draw": "big_text",
+   "big": "NO PATENT",
+   "sub": "FREE FOR EVERYONE",
+   "say": "Messina never patented it, so anyone can use it, including the hashtags under this video."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
