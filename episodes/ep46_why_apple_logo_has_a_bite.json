@@ -7,7 +7,7 @@
   {
    "draw": "apple_logo",
    "cam": [
-    "bite"
+    "logo"
    ],
    "show": "THE BITE",
    "say": "The bite in Apple's logo isn't a computer joke, and it isn't a tribute.",
@@ -28,8 +28,7 @@
   {
    "draw": "apple_logo",
    "cam": [
-    "wide",
-    "apple"
+    "wide"
    ],
    "show": "1976",
    "say": "But Apple's very first logo, from nineteen seventy six, wasn't a simple apple at all. It was a detailed drawing of Isaac Newton sitting under an apple tree.",

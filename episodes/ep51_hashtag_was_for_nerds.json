@@ -5,14 +5,10 @@
  "hook": "TWITTER SAID HASHTAGS\nWERE FOR NERDS",
  "scenes": [
   {
-   "draw": "phone",
-   "cam": [
-    "screen"
-   ],
-   "show": "#",
-   "say": "Twitter once said hashtags were for nerds, and would never catch on.",
-   "screen": "#\nHASHTAG",
-   "level": 90
+   "draw": "big_text",
+   "big": "#",
+   "sub": "\"FOR NERDS\"?",
+   "say": "Twitter once said hashtags were for nerds, and would never catch on."
   },
   {
    "draw": "big_text",
