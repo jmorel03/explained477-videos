@@ -1,0 +1,94 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE FIRST YOUTUBE\nVIDEO WAS AT A ZOO",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "ZOO",
+   "sub": "19 SECONDS",
+   "say": "The first YouTube video ever is nineteen seconds at a zoo."
+  },
+  {
+   "draw": "big_text",
+   "big": "APRIL 23\n2005",
+   "sub": "8:27 PM",
+   "say": "It went up on April twenty third, two thousand five, weeks before YouTube opened to the public. It was uploaded at eight twenty seven at night."
+  },
+  {
+   "draw": "big_text",
+   "big": "JAWED KARIM",
+   "sub": "CO-FOUNDER",
+   "say": "The star is Jawed Karim, one of YouTube's three co-founders, with Chad Hurley and Steve Chen."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "SAN DIEGO ZOO",
+   "say": "He's standing in front of the elephants at the San Diego Zoo.",
+   "screen": "ME AT THE ZOO\n0:19"
+  },
+  {
+   "draw": "big_text",
+   "big": "\"LONG TRUNKS\"",
+   "sub": "THE WHOLE REVIEW",
+   "say": "His big review? The cool thing about these guys is that they have really, really, really long trunks.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "THAT'S IT",
+   "sub": "THE END",
+   "say": "Then: And that's pretty much all there is to say. That's the whole video."
+  },
+  {
+   "draw": "big_text",
+   "big": "FILMED BY",
+   "sub": "A HIGH SCHOOL FRIEND",
+   "say": "His high school friend, Yakov Lapitsky, was holding the camera."
+  },
+  {
+   "draw": "big_text",
+   "big": "$1.65B",
+   "sub": "GOOGLE, 2006",
+   "say": "A year and a half later, Google bought YouTube for one point six five billion dollars."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "STILL ONLINE",
+   "say": "The zoo clip is still up today, with hundreds of millions of views.",
+   "screen": "ME AT\nTHE ZOO\n\n400M+\nVIEWS",
+   "level": 80
+  },
+  {
+   "draw": "big_text",
+   "big": "THE CAPTION",
+   "sub": "KARIM'S PROTEST",
+   "say": "And Karim uses its description as a protest sign. In twenty twenty one, when YouTube hid dislike counts, he edited it to call the change a stupid idea."
+  },
+  {
+   "draw": "big_text",
+   "big": "1 VIDEO",
+   "sub": "ON HIS CHANNEL",
+   "say": "Karim never posted anything else. His channel, named jawed, still holds just that one clip."
+  },
+  {
+   "draw": "big_text",
+   "big": "ELEPHANTS",
+   "sub": "STARTED IT ALL",
+   "say": "So every video on YouTube today traces back to a guy talking about elephant trunks."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

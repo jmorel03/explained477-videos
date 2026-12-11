@@ -1,0 +1,101 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WIKIPEDIA IS NAMED\nAFTER A SHUTTLE BUS",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "WIKI",
+   "sub": "A SHUTTLE BUS",
+   "say": "Wikipedia is named after an airport shuttle bus in Hawaii."
+  },
+  {
+   "draw": "big_text",
+   "big": "HONOLULU",
+   "sub": "AIRPORT",
+   "say": "Programmer Ward Cunningham landed at Honolulu airport, and a worker told him to take the Wiki Wiki Shuttle between terminals."
+  },
+  {
+   "draw": "big_text",
+   "big": "WIKI = QUICK",
+   "sub": "HAWAIIAN",
+   "say": "In Hawaiian, wiki means quick. Say it twice, wiki wiki, and it means very quick."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "EDIT THIS PAGE",
+   "say": "Years later, Cunningham built a website that anyone could edit, right in their browser.",
+   "screen": "[EDIT THIS PAGE]"
+  },
+  {
+   "draw": "big_text",
+   "big": "FOR CODERS",
+   "sub": "PORTLAND PATTERN REPOSITORY",
+   "say": "The first wiki was a place for programmers to share ideas about designing software."
+  },
+  {
+   "draw": "big_text",
+   "big": "QUICK WEB?",
+   "sub": "TOO BORING",
+   "say": "He didn't want to call it quick web. So he swapped in the fun word he remembered: WikiWikiWeb.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "MARCH 25\n1995",
+   "sub": "THE FIRST WIKI",
+   "say": "It went live on March twenty fifth, nineteen ninety five. The first wiki ever."
+  },
+  {
+   "draw": "big_text",
+   "big": "2001",
+   "sub": "WIKIPEDIA",
+   "say": "In January two thousand one, Jimmy Wales and Larry Sanger used the wiki idea to build a free encyclopedia."
+  },
+  {
+   "draw": "big_text",
+   "big": "NUPEDIA",
+   "sub": "TOO SLOW",
+   "say": "It began as a side project of Nupedia, an expert written encyclopedia that was moving way too slowly."
+  },
+  {
+   "draw": "big_text",
+   "big": "WIKI +\nENCYCLOPEDIA",
+   "sub": "= WIKIPEDIA",
+   "say": "They mashed the two words together: wiki plus encyclopedia."
+  },
+  {
+   "draw": "browser",
+   "cam": [
+    "wide"
+   ],
+   "show": "TODAY",
+   "say": "Today it's one of the most visited websites in the world, with millions of articles in English alone.",
+   "incognito": false,
+   "url": "wikipedia.org",
+   "title": "Wikipedia"
+  },
+  {
+   "draw": "big_text",
+   "big": "STILL RUNNING",
+   "sub": "THE WIKI WIKI BUS",
+   "say": "And the shuttle? Wiki Wiki buses still carry travelers between the terminals at Honolulu's airport."
+  },
+  {
+   "draw": "big_text",
+   "big": "A BUS RIDE",
+   "sub": "NAMED THE INTERNET'S\nENCYCLOPEDIA",
+   "say": "So the internet's biggest encyclopedia got its name from a bus ride."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

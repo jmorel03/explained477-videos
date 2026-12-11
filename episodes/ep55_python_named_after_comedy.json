@@ -1,0 +1,93 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "PYTHON ISN'T NAMED\nAFTER A SNAKE",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "NOT A SNAKE",
+   "sub": "PYTHON",
+   "say": "The Python coding language isn't named after a snake."
+  },
+  {
+   "draw": "big_text",
+   "big": "MONTY PYTHON",
+   "sub": "A COMEDY SHOW",
+   "say": "It's named after Monty Python's Flying Circus, the British comedy show."
+  },
+  {
+   "draw": "big_text",
+   "big": "CHRISTMAS\n1989",
+   "sub": "AMSTERDAM",
+   "say": "Over Christmas in nineteen eighty nine, Dutch programmer Guido van Rossum wanted a hobby project to keep him busy."
+  },
+  {
+   "draw": "big_text",
+   "big": "SHORT &\nMYSTERIOUS",
+   "sub": "THE NAME RULE",
+   "say": "The official Python F A Q says he wanted a name that was short, unique, and slightly mysterious."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "show": "HOBBY PROJECT",
+   "say": "His office was closed for the holidays, so he started writing a new programming language for fun.",
+   "screen": "> NEW LANGUAGE\n> NAME: ?"
+  },
+  {
+   "draw": "big_text",
+   "big": "\"IRREVERENT\"",
+   "sub": "HIS OWN WORDS",
+   "say": "He later wrote that he chose Python as a working title in a slightly irreverent mood, being a big fan of the show."
+  },
+  {
+   "draw": "big_text",
+   "big": "SPAM & EGGS",
+   "sub": "IN THE TUTORIALS",
+   "say": "The jokes never left. Python's own tutorials use spam and eggs as example names, straight from Monty Python sketches.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "1991",
+   "sub": "FIRST RELEASE",
+   "say": "He shared the first public version in February nineteen ninety one."
+  },
+  {
+   "draw": "big_text",
+   "big": "SNAKE LOGO",
+   "sub": "CAME LATER",
+   "say": "The snake look came later, once everyone assumed the name meant the animal."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "TODAY",
+   "say": "Today, Python is one of the most popular languages on Earth, and it powers a huge share of A I tools.",
+   "screen": "print('hi')\n> hi"
+  },
+  {
+   "draw": "big_text",
+   "big": "BDFL",
+   "sub": "BENEVOLENT DICTATOR\nFOR LIFE",
+   "say": "Van Rossum even got a joke title: Benevolent Dictator For Life. He gave it up in twenty eighteen."
+  },
+  {
+   "draw": "big_text",
+   "big": "COMEDY",
+   "sub": "RUNS THE WORLD",
+   "say": "So some of the most serious software on the planet is named after a comedy show."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

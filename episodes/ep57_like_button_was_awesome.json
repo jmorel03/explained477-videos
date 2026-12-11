@@ -1,0 +1,96 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE LIKE BUTTON WAS\nALMOST 'AWESOME'",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "AWESOME",
+   "sub": "NOT LIKE",
+   "say": "Facebook's Like button was almost called the Awesome button. And it almost never launched at all."
+  },
+  {
+   "draw": "big_text",
+   "big": "JULY 2007",
+   "sub": "THE FIRST VERSION",
+   "say": "In July two thousand seven, a small Facebook team, including engineer Andrew Bosworth, built a one click way to praise a post."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "WORKING NAME",
+   "say": "Its working name? The Awesome button.",
+   "screen": "AWESOME\nBUTTON",
+   "level": 70
+  },
+  {
+   "draw": "big_text",
+   "big": "REJECTED",
+   "sub": "BY ZUCKERBERG",
+   "say": "That November, they showed it to Mark Zuckerberg, and he said no.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "PRIVACY? ADS?",
+   "sub": "TOO MANY QUESTIONS",
+   "say": "He worried about privacy, Facebook's ad plans and a share button another team was building."
+  },
+  {
+   "draw": "big_text",
+   "big": "THE CURSE",
+   "sub": "OF THE AWESOME BUTTON",
+   "say": "It stalled for over a year. People inside even joked about the curse of the awesome button."
+  },
+  {
+   "draw": "big_text",
+   "big": "FRIENDFEED",
+   "sub": "OCTOBER 2007",
+   "say": "Meanwhile, a smaller site called FriendFeed launched its own Like button first. Bosworth later said nobody at Facebook even noticed."
+  },
+  {
+   "draw": "big_text",
+   "big": "FEB 9\n2009",
+   "sub": "LIKE LAUNCHES",
+   "say": "Facebook's version finally launched on February ninth, two thousand nine. Leah Pearlman, who was there for the first awesome button talks, announced it."
+  },
+  {
+   "draw": "big_text",
+   "big": "LIKE",
+   "sub": "ZUCKERBERG'S PICK",
+   "say": "And the name? Zuckerberg had always preferred Like over Awesome."
+  },
+  {
+   "draw": "browser",
+   "cam": [
+    "wide"
+   ],
+   "show": "EVERYWHERE",
+   "say": "Soon, Like buttons were showing up on websites all over the internet.",
+   "incognito": false,
+   "url": "any-website.com",
+   "title": "LIKE 1.2K"
+  },
+  {
+   "draw": "big_text",
+   "big": "2016",
+   "sub": "5 REACTIONS",
+   "say": "In twenty sixteen, it got five siblings: love, haha, wow, sad and angry."
+  },
+  {
+   "draw": "big_text",
+   "big": "ONE TAP",
+   "sub": "EVERYWHERE",
+   "say": "Every heart you tap on TikTok today comes from the same one tap idea that almost never shipped."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

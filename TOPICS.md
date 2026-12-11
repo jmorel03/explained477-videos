@@ -55,21 +55,28 @@
 | 49 | The Windows 95 startup sound was made on a Mac (Brian Eno, 3.25 s brief) | episodes/ep49_windows_95_sound_made_on_mac.json |
 | 50 | The Mac command key symbol is a "place of interest" sign (Susan Kare) | episodes/ep50_mac_command_key_symbol.json |
 | 51 | Twitter said hashtags were "for nerds" (Chris Messina, 2007) | episodes/ep51_hashtag_was_for_nerds.json |
+| 52 | Emoji started as 176 tiny pictures (Shigetaka Kurita, Docomo 1999, MoMA 2016; SoftBank 1997 earlier) | episodes/ep52_first_emoji_176_pictures.json |
+| 53 | The first YouTube video was at a zoo ("Me at the zoo", Jawed Karim, 2005) | episodes/ep53_first_youtube_video_zoo.json |
+| 54 | Why it's called "booting" a computer (bootstrap) | episodes/ep54_why_its_called_booting.json |
+| 55 | Python is named after Monty Python, not a snake (Guido van Rossum, 1989) | episodes/ep55_python_named_after_comedy.json |
+| 56 | Wikipedia is named after a Honolulu airport shuttle (Wiki Wiki, Ward Cunningham) | episodes/ep56_wikipedia_named_after_shuttle.json |
+| 57 | Facebook's Like button was almost the "Awesome" button (Bosworth, 2007-2009) | episodes/ep57_like_button_was_awesome.json |
 
-## Priority list (updated 2026-12-10, make these first)
+## Priority list (updated 2026-12-11, make these first)
 
-Dec 10 update: Buffer metrics (Dec 9 night) are still thin for the ep40-45 batch (most show under 25 views or no views yet, so it is too early to judge). Best performers overall stay origin stories: spam 1,775 views, Wi-Fi 302, USB 259, closing apps 180. So ep46-51 were all "hidden story behind something you use every day" (Apple logo, Amazon name, Nokia tune, Windows 95 sound, command key, hashtag). New drawings: `apple_logo` (`mode`: bite, rainbow, plain, cherry, newton; `animate`), `cmd_symbol` (`mode`: glyph, key, sign, both; `keytext`).
+Dec 11 update: Buffer metrics (Dec 10 night). Origin stories keep the best watch time: Google typo 351 views / 31 s avg, Apple logo 177 / 33 s, Amazon Cadabra 117 / 32 s, @ sign 128 / 26 s. QWERTY reached 1,337 views but only 7 s avg watch; EE vs CS 2,317 views but 4.5 s avg. Hidden-feature and how-to posts (IMEI code, passkeys) got almost nothing. So ep52-57 were all "why X is called Y / surprising story" (emoji, first YouTube video, booting, Python, wiki, Like button).
 
 What works on this account: origin stories and hidden secrets behind things everyone uses every day, with a bold claim hook. Slow, broad explainers (How a PC works) got almost nothing.
 
 1. Your iPhone has a secret button on the back (Back Tap). A draft exists as episodes/story01_iphone_back_tap.json but is not in the Made table yet
-2. The first emoji (Shigetaka Kurita, 1999, 176 icons now in MoMA; verify)
-3. The first YouTube video was at a zoo ("Me at the zoo", 2005; verify)
-4. Why it's called "booting" a computer (bootstraps; verify)
-5. Why the Bluetooth/USB/Wi-Fi logos look the way they do (USB trident, verify)
-6. Why Python is named after Monty Python (Guido van Rossum; verify)
-7. How Spotify Wrapped knows your taste (timely in December)
-8. What airplane mode actually does (verify Bluetooth first)
+2. Why Android versions were named after desserts (verify)
+3. Yahoo's name ("Yet Another Hierarchical Officious Oracle"; verify)
+4. The first website is still online (info.cern.ch, Tim Berners-Lee; verify)
+5. Ctrl+C / Ctrl+V and cut/paste came from Larry Tesler (verify)
+6. Why a computer virus / Trojan horse is called that (verify)
+7. Why the Bluetooth/USB logos look the way they do (USB trident, verify)
+8. How Spotify Wrapped knows your taste (timely in December)
+9. What airplane mode actually does (verify Bluetooth first)
 
 ## Ideas (check facts before using)
 

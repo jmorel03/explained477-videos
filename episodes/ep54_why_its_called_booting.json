@@ -1,0 +1,92 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY DO WE 'BOOT'\nA COMPUTER?",
+ "scenes": [
+  {
+   "draw": "power_button",
+   "cam": [
+    "wide"
+   ],
+   "show": "BOOT?",
+   "say": "Why do we say we boot a computer? It's named after a strap on a boot."
+  },
+  {
+   "draw": "big_text",
+   "big": "BOOTSTRAP",
+   "sub": "THE LOOP ON A BOOT",
+   "say": "Boot is short for bootstrap, the little loop at the back of a boot that helps you pull it on."
+  },
+  {
+   "draw": "big_text",
+   "big": "PULL YOURSELF UP",
+   "sub": "BY YOUR BOOTSTRAPS",
+   "say": "There's an old saying: pull yourself up by your own bootstraps. It means doing it all with no help."
+  },
+  {
+   "draw": "big_text",
+   "big": "IMPOSSIBLE",
+   "sub": "TRY IT",
+   "say": "But think about it. You can't lift yourself off the ground by pulling on your own boots.",
+   "fx": "shake"
+  },
+  {
+   "draw": "room_computer",
+   "cam": [
+    "panel",
+    "lights"
+   ],
+   "show": "1950s",
+   "say": "Early computers had the same problem. When you switched one on, its memory had no program in it at all."
+  },
+  {
+   "draw": "big_text",
+   "big": "CATCH-22",
+   "sub": "NEED A PROGRAM TO LOAD ONE",
+   "say": "And to load a program, a computer needs a program. So how does it ever start?"
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "show": "BOOTSTRAP LOADER",
+   "say": "The trick: a tiny starter program loads a bigger one, which loads the full system. The computer lifts itself up, step by step.",
+   "screen": "> LOADER\n> LOADING OS...\n> READY"
+  },
+  {
+   "draw": "big_text",
+   "big": "1953",
+   "sub": "BOOTSTRAP IN COMPUTING",
+   "say": "Computer people were calling this bootstrapping by at least nineteen fifty three."
+  },
+  {
+   "draw": "big_text",
+   "big": "BOOT",
+   "sub": "SHORTENED",
+   "say": "Then it got shorter: bootstrap loader, then bootstrap, then just boot."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide",
+    "cpu"
+   ],
+   "show": "STILL TODAY",
+   "say": "Your laptop still does it. Firmware wakes up first, hands off to a boot loader, and that loads your system."
+  },
+  {
+   "draw": "big_text",
+   "big": "REBOOT",
+   "sub": "DO IT AGAIN",
+   "say": "And reboot just means pulling the whole bootstrap trick one more time."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

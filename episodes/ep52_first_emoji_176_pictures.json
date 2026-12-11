@@ -1,0 +1,95 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "EMOJI STARTED AS\n176 TINY PICTURES",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "176",
+   "sub": "12 x 12 PIXELS",
+   "say": "Emoji started as one hundred seventy six tiny pictures."
+  },
+  {
+   "draw": "brick_phone",
+   "cam": [
+    "phone",
+    "screen"
+   ],
+   "show": "JAPAN, 1999",
+   "say": "In nineteen ninety nine, the Japanese phone company NTT Docomo was launching i-mode, internet for mobile phones.",
+   "screen": "i-mode",
+   "label": "1999"
+  },
+  {
+   "draw": "big_text",
+   "big": "250",
+   "sub": "CHARACTER LIMIT",
+   "say": "Messages were capped at about two hundred fifty characters, so every symbol counted."
+  },
+  {
+   "draw": "big_text",
+   "big": "KURITA",
+   "sub": "AGE 25",
+   "say": "The job of drawing pictures for it went to Shigetaka Kurita, a twenty five year old on the i-mode team."
+  },
+  {
+   "draw": "big_text",
+   "big": "12 x 12",
+   "sub": "PIXELS EACH",
+   "say": "Each picture had to fit in a grid just twelve pixels wide and twelve pixels tall."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "WEATHER + MANGA",
+   "say": "He borrowed ideas from weather forecast symbols, street signs and manga, like a light bulb for an idea.",
+   "screen": "SUN\nRAIN\nHEART\nIDEA",
+   "level": 60
+  },
+  {
+   "draw": "big_text",
+   "big": "1 MONTH",
+   "sub": "TO MAKE THE SET",
+   "say": "Reports say he drew the whole set in about a month to hit his deadline."
+  },
+  {
+   "draw": "big_text",
+   "big": "E + MOJI",
+   "sub": "PICTURE + CHARACTER",
+   "say": "And the name? It's Japanese. E means picture, and moji means character. It has nothing to do with emotion.",
+   "fx": "shake",
+   "tts": "And the name? It's Japanese. Eh means picture, and moji means character. It has nothing to do with emotion."
+  },
+  {
+   "draw": "big_text",
+   "big": "SOFTBANK",
+   "sub": "1997",
+   "say": "Plot twist: a rival, SoftBank, had put emoji on a phone two years earlier. But Docomo's set became the famous one."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "WORLDWIDE",
+   "say": "In twenty ten, emoji were added to Unicode, the standard every phone and computer uses, so they work everywhere.",
+   "screen": "UNICODE\n2010"
+  },
+  {
+   "draw": "big_text",
+   "big": "MoMA",
+   "sub": "NEW YORK, 2016",
+   "say": "And in twenty sixteen, the Museum of Modern Art in New York added Kurita's original one hundred seventy six to its collection.",
+   "tts": "And in twenty sixteen, the Museum of Modern Art in New York added Kurita's original one hundred seventy six to its collection."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
