@@ -1,0 +1,96 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "YAHOO'S NAME IS\nACTUALLY AN INSULT",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "YAHOO!",
+   "sub": "AN INSULT",
+   "say": "Yahoo's name is actually an insult. And the founders picked it on purpose."
+  },
+  {
+   "draw": "big_text",
+   "big": "1994",
+   "sub": "STANFORD UNIVERSITY",
+   "say": "In January nineteen ninety four, two Stanford grad students, Jerry Yang and David Filo, started a list of their favorite websites."
+  },
+  {
+   "draw": "browser",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE FIRST NAME",
+   "incognito": false,
+   "url": "Jerry and David's Guide",
+   "say": "Its first name? Jerry and David's Guide to the World Wide Web. Not exactly catchy."
+  },
+  {
+   "draw": "big_text",
+   "big": "GULLIVER'S\nTRAVELS",
+   "sub": "1726",
+   "say": "So they picked a new word, one that goes back to Gulliver's Travels, a book from seventeen twenty six."
+  },
+  {
+   "draw": "big_text",
+   "big": "YAHOOS",
+   "sub": "FILTHY, BRUTISH CREATURES",
+   "say": "In that book, Yahoos are filthy, brutish creatures that look a lot like humans."
+  },
+  {
+   "draw": "big_text",
+   "big": "RUDE.\nUNCOUTH.",
+   "sub": "UNSOPHISTICATED",
+   "say": "By the early nineties, calling someone a yahoo meant they were rude, unsophisticated and uncouth. Filo and Yang said that's exactly why they liked it.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "YET ANOTHER\nHIERARCHICAL\nOFFICIOUS ORACLE",
+   "sub": "A JOKE, ADDED LATER",
+   "say": "Later they gave it a joke meaning: Yet Another Hierarchical Officious Oracle. But the word came first."
+  },
+  {
+   "draw": "big_text",
+   "big": "TAKEN",
+   "sub": "BY A BARBECUE SAUCE",
+   "say": "Then a problem. The name Yahoo was already trademarked, reportedly by a barbecue sauce."
+  },
+  {
+   "draw": "big_text",
+   "big": "YAHOO + !",
+   "sub": "ONE CHARACTER FIX",
+   "say": "Their fix? Add an exclamation point. That's why it's officially Yahoo with a bang."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "1995",
+   "screen": "> yahoo.com",
+   "say": "The yahoo dot com address arrived in January nineteen ninety five, and the company was incorporated that March."
+  },
+  {
+   "draw": "earth",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE WHOLE WEB",
+   "say": "Within a few years, Yahoo was one of the most visited sites on the entire internet."
+  },
+  {
+   "draw": "big_text",
+   "big": "AN INSULT",
+   "sub": "WORTH BILLIONS",
+   "say": "So one of the biggest names of the early web is a word for a rude, uncouth person. Picked on purpose."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

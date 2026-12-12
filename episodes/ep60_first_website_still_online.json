@@ -1,0 +1,107 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE FIRST WEBSITE\nIS STILL ONLINE",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "INFO.CERN.CH",
+   "sub": "STILL ONLINE",
+   "say": "The very first website is still online. You can visit it right now.",
+   "tts": "The very first website is still online. You can visit it right now."
+  },
+  {
+   "draw": "big_text",
+   "big": "CERN",
+   "sub": "NEAR GENEVA",
+   "say": "It was made by Tim Berners-Lee, a British scientist at CERN, the giant physics lab near Geneva.",
+   "tts": "It was made by Tim Berners-Lee, a British scientist at Sern, the giant physics lab near Geneva."
+  },
+  {
+   "draw": "big_text",
+   "big": "VAGUE BUT\nEXCITING",
+   "sub": "1989",
+   "say": "In nineteen eighty nine, he pitched a way to link documents across computers. His boss wrote on it: vague but exciting."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "wide"
+   ],
+   "show": "A NeXT COMPUTER",
+   "screen": "WorldWideWeb.app",
+   "say": "He wrote the first web browser and the first web server on a NeXT computer, from the company Steve Jobs started after leaving Apple.",
+   "tts": "He wrote the first web browser and the first web server on a Next computer, from the company Steve Jobs started after leaving Apple."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "THE STICKER",
+   "screen": "This machine is a server.\nDO NOT POWER IT DOWN!!",
+   "fx": "shake",
+   "say": "That machine became the world's first web server. A handwritten sticker on it said: This machine is a server. Do not power it down!"
+  },
+  {
+   "draw": "browser",
+   "cam": [
+    "url",
+    "page"
+   ],
+   "show": "THE FIRST PAGE",
+   "incognito": false,
+   "url": "info.cern.ch",
+   "say": "The first page lived at info dot cern dot ch. It explained what the World Wide Web was, and how to set up your own.",
+   "tts": "The first page lived at info dot sern dot C H. It explained what the World Wide Web was, and how to set up your own."
+  },
+  {
+   "draw": "big_text",
+   "big": "AUGUST 1991",
+   "sub": "OPEN TO THE WORLD",
+   "say": "In August nineteen ninety one, Berners-Lee told the outside world about the project, and anyone could try it."
+  },
+  {
+   "draw": "big_text",
+   "big": "FREE",
+   "sub": "APRIL 30, 1993",
+   "say": "Then on April thirtieth, nineteen ninety three, CERN put the web software in the public domain. Free for everyone. No fees.",
+   "tts": "Then on April thirtieth, nineteen ninety three, Sern put the web software in the public domain. Free for everyone. No fees."
+  },
+  {
+   "draw": "big_text",
+   "big": "LOST",
+   "sub": "THE 1990 VERSION",
+   "say": "But the page kept getting updated, and the very first nineteen ninety version was lost."
+  },
+  {
+   "draw": "big_text",
+   "big": "2013",
+   "sub": "RESTORED AT THE\nORIGINAL ADDRESS",
+   "say": "So in two thousand thirteen, CERN put it back at its original address, using the oldest copy they could find, from nineteen ninety two.",
+   "tts": "So in two thousand thirteen, Sern put it back at its original address, using the oldest copy they could find, from nineteen ninety two."
+  },
+  {
+   "draw": "earth",
+   "cam": [
+    "wide"
+   ],
+   "show": "1 BILLION+ SITES",
+   "say": "Today there are over a billion websites. And it all started with one page of plain text links."
+  },
+  {
+   "draw": "big_text",
+   "big": "STILL THERE",
+   "sub": "THE NeXT IS ON DISPLAY",
+   "say": "And that NeXT computer with the sticker? It's still at CERN, on display for visitors.",
+   "tts": "And that Next computer with the sticker? It's still at Sern, on display for visitors."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

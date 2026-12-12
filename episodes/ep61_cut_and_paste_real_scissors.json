@@ -1,0 +1,103 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "CUT AND PASTE USED\nREAL SCISSORS",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "CUT & PASTE",
+   "sub": "WITH REAL SCISSORS",
+   "say": "Cut and paste used to mean real scissors and real glue."
+  },
+  {
+   "draw": "big_text",
+   "big": "SCISSORS\n+ GLUE",
+   "sub": "PAPER EDITING",
+   "say": "Before computers, editors rearranged a manuscript by cutting out paragraphs with scissors and gluing them onto a new page."
+  },
+  {
+   "draw": "big_text",
+   "big": "PASTE-UP",
+   "sub": "NEWSPAPERS & MAGAZINES",
+   "say": "Newspapers did it too. Workers pasted text and photos onto boards to lay out every single page."
+  },
+  {
+   "draw": "big_text",
+   "big": "1973",
+   "sub": "XEROX PARC",
+   "say": "Then in nineteen seventy three, a computer scientist named Larry Tesler joined Xerox's research lab in Palo Alto."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "screen"
+   ],
+   "show": "MODES",
+   "screen": "-- COMMAND MODE --\n> _",
+   "say": "Back then, most text editors had modes. One mode for typing, another for commands. Hit a key in the wrong mode and you could wreck your work."
+  },
+  {
+   "draw": "big_text",
+   "big": "NO MODES",
+   "sub": "TESLER'S MISSION",
+   "say": "Tesler hated modes. His license plate literally said: NO MODES.",
+   "fx": "shake"
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "GYPSY, MID 1970s",
+   "screen": "GYPSY\n[CUT] [COPY] [PASTE]",
+   "say": "With Tim Mott, he built an editor called Gypsy. You just selected some text, picked cut or copy, then paste."
+  },
+  {
+   "draw": "big_text",
+   "big": "CUT. COPY.\nPASTE.",
+   "sub": "NAMED AFTER PAPER",
+   "say": "And he named those commands after the old paper trick: cut, copy and paste."
+  },
+  {
+   "draw": "keyboard",
+   "cam": [
+    "wide",
+    "combo"
+   ],
+   "press": [
+    "Ctrl",
+    "X",
+    "C",
+    "V"
+   ],
+   "show": "X  C  V",
+   "say": "Apple's Lisa and Macintosh made it standard, and the shortcuts landed on X, C and V, right next to each other. Windows kept them too."
+  },
+  {
+   "draw": "big_text",
+   "big": "EVERY DEVICE",
+   "sub": "PHONES, LAPTOPS, TABLETS",
+   "say": "Today almost every phone, laptop and tablet on Earth still uses his idea."
+  },
+  {
+   "draw": "big_text",
+   "big": "1945 - 2020",
+   "sub": "LARRY TESLER",
+   "say": "Tesler died in February twenty twenty, aged seventy four. Xerox wrote: your workday is easier thanks to his revolutionary ideas."
+  },
+  {
+   "draw": "big_text",
+   "big": "SCISSORS\n& GLUE",
+   "sub": "EVERY TIME YOU PASTE",
+   "say": "So every time you hit paste, you're using a trick that started with scissors and glue."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

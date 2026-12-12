@@ -61,21 +61,23 @@
 | 55 | Python is named after Monty Python, not a snake (Guido van Rossum, 1989) | episodes/ep55_python_named_after_comedy.json |
 | 56 | Wikipedia is named after a Honolulu airport shuttle (Wiki Wiki, Ward Cunningham) | episodes/ep56_wikipedia_named_after_shuttle.json |
 | 57 | Facebook's Like button was almost the "Awesome" button (Bosworth, 2007-2009) | episodes/ep57_like_button_was_awesome.json |
+| 58 | Android versions were a dessert menu (Cupcake to Pie, KitKat deal with Nestle, dropped at Android 10) | episodes/ep58_android_dessert_names.json |
+| 59 | Yahoo's name is an insult (Gulliver's Travels, backronym, ! added over a barbecue-sauce trademark) | episodes/ep59_yahoo_name_is_an_insult.json |
+| 60 | The first website is still online (info.cern.ch, NeXT "do not power down" sticker, restored 2013) | episodes/ep60_first_website_still_online.json |
+| 61 | Cut and paste used real scissors (paper editing, Larry Tesler, NO MODES, Gypsy) | episodes/ep61_cut_and_paste_real_scissors.json |
 
-## Priority list (updated 2026-12-11, make these first)
+## Priority list (updated 2026-12-12, make these first)
 
-Dec 11 update: Buffer metrics (Dec 10 night). Origin stories keep the best watch time: Google typo 351 views / 31 s avg, Apple logo 177 / 33 s, Amazon Cadabra 117 / 32 s, @ sign 128 / 26 s. QWERTY reached 1,337 views but only 7 s avg watch; EE vs CS 2,317 views but 4.5 s avg. Hidden-feature and how-to posts (IMEI code, passkeys) got almost nothing. So ep52-57 were all "why X is called Y / surprising story" (emoji, first YouTube video, booting, Python, wiki, Like button).
-
-What works on this account: origin stories and hidden secrets behind things everyone uses every day, with a bold claim hook. Slow, broad explainers (How a PC works) got almost nothing.
+Dec 12 update: Buffer metrics. Best recent: EE vs CS 4,313 views, QWERTY 1,757, Google typo 519, cookies 517, USB chargers 477, power symbol 365, Win 95 sound 290, Apple logo 233. Posts from Dec 11 (Mac command key, hashtag, YouTube zoo, Wikipedia, Like button) show 0-4 views, and two Dec 11 posts (emoji, Python) were blocked by TikTok as potential spam. Likely account-level suppression after the spam flag, so captions are now varied post to post (no fixed "line + emoji + same 5 hashtags" template). ep58-61 kept to origin stories (Android desserts, Yahoo, first website, cut and paste).
 
 1. Your iPhone has a secret button on the back (Back Tap). A draft exists as episodes/story01_iphone_back_tap.json but is not in the Made table yet
-2. Why Android versions were named after desserts (verify)
-3. Yahoo's name ("Yet Another Hierarchical Officious Oracle"; verify)
-4. The first website is still online (info.cern.ch, Tim Berners-Lee; verify)
-5. Ctrl+C / Ctrl+V and cut/paste came from Larry Tesler (verify)
-6. Why a computer virus / Trojan horse is called that (verify)
-7. Why the Bluetooth/USB logos look the way they do (USB trident, verify)
-8. How Spotify Wrapped knows your taste (timely in December)
+2. Why a computer virus / Trojan horse is called that (verify)
+3. Why the USB logo is a trident (verify)
+4. Spotify Wrapped: how it knows your taste (timely in December)
+5. Why it's called a "mouse" (Engelbart team, cord like a tail; verify)
+6. Why the Windows key / Start button exists, or why "Windows" (verify)
+7. Why Apple named the iPhone with a lowercase "i" (iMac 1998 "internet"; verify)
+8. Why Gmail launched on April Fools' Day 2004 (verify)
 9. What airplane mode actually does (verify Bluetooth first)
 
 ## Ideas (check facts before using)

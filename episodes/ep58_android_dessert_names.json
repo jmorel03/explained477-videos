@@ -1,0 +1,99 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "ANDROID WAS SECRETLY\nA DESSERT MENU",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "CUPCAKE",
+   "sub": "ANDROID 1.5",
+   "say": "Android versions were secretly a dessert menu, in alphabetical order."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "show": "APRIL 2009",
+   "screen": "CUPCAKE\nANDROID 1.5",
+   "level": 90,
+   "say": "It started in April two thousand nine, with Android one point five, called Cupcake."
+  },
+  {
+   "draw": "big_text",
+   "big": "C  D  E  F  G",
+   "sub": "CUPCAKE, DONUT, ECLAIR,\nFROYO, GINGERBREAD",
+   "say": "Then came Donut, Eclair, Froyo and Gingerbread. Each new version took the next letter of the alphabet."
+  },
+  {
+   "draw": "big_text",
+   "big": "H  I  J",
+   "sub": "HONEYCOMB, ICE CREAM\nSANDWICH, JELLY BEAN",
+   "say": "Honeycomb, Ice Cream Sandwich, Jelly Bean. Fans tried to guess the next treat months ahead."
+  },
+  {
+   "draw": "big_text",
+   "big": "WHY DESSERTS?",
+   "sub": "\"SO SWEET\"",
+   "say": "Why desserts? Google's own answer: these devices make our lives so sweet."
+  },
+  {
+   "draw": "big_text",
+   "big": "KEY LIME PIE?",
+   "sub": "EVERYONE'S GUESS FOR K",
+   "say": "For the letter K, everyone expected Key Lime Pie. Then Google surprised the world.",
+   "fx": "shake"
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "A REAL CANDY BAR",
+   "screen": "KITKAT\nANDROID 4.4",
+   "level": 60,
+   "say": "Android four point four was named KitKat, after Nestlé's chocolate bar.",
+   "tts": "Android four point four was named Kit Kat, after Nestlay's chocolate bar."
+  },
+  {
+   "draw": "big_text",
+   "big": "$0",
+   "sub": "NO MONEY CHANGED HANDS",
+   "say": "Google said no money changed hands. A Google exec cold called Nestlé's ad agency, and Nestlé said yes within about an hour.",
+   "tts": "Google said no money changed hands. A Google exec cold called Nestlay's ad agency, and Nestlay said yes within about an hour."
+  },
+  {
+   "draw": "big_text",
+   "big": "L  M  N  O  P",
+   "sub": "LOLLIPOP, MARSHMALLOW,\nNOUGAT, OREO, PIE",
+   "say": "Then Lollipop, Marshmallow, Nougat, Oreo, and finally Pie, Android nine, in two thousand eighteen."
+  },
+  {
+   "draw": "big_text",
+   "big": "Q = ?",
+   "sub": "ANDROID 10",
+   "say": "Next up was Q. Not many desserts start with Q. So in two thousand nineteen, Google dropped the names and just called it Android ten.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "LOST IN\nTRANSLATION",
+   "sub": "PIE ISN'T ALWAYS SWEET",
+   "say": "Google said the names didn't work in every language. In some places, a pie isn't even sweet."
+  },
+  {
+   "draw": "big_text",
+   "big": "STILL SECRET",
+   "sub": "QUINCE TART, BAKLAVA",
+   "say": "But the engineers never really stopped. Android ten was secretly Quince Tart, and Android sixteen was Baklava."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
