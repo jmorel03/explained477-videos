@@ -1,0 +1,120 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "EVERYONE THOUGHT\nGMAIL WAS A PRANK",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "GMAIL",
+   "sub": "A PRANK?",
+   "say": "When Gmail came out, people thought it was a joke."
+  },
+  {
+   "draw": "big_text",
+   "big": "APRIL 1\n2004",
+   "sub": "APRIL FOOLS' DAY",
+   "say": "Google announced it on April first, two thousand four. April Fools' Day."
+  },
+  {
+   "draw": "big_text",
+   "big": "PIGEONRANK",
+   "sub": "GOOGLE'S 2002 PRANK",
+   "say": "And Google was famous for April Fools' pranks. Two years earlier, it claimed its search results were ranked by trained pigeons."
+  },
+  {
+   "draw": "bars",
+   "cam": [
+    "wide"
+   ],
+   "show": "INBOX SIZE, 2004",
+   "title": "FREE EMAIL STORAGE",
+   "log": true,
+   "items": [
+    [
+     "HOTMAIL",
+     2,
+     "2 MB"
+    ],
+    [
+     "YAHOO",
+     4,
+     "4 MB"
+    ],
+    [
+     "GMAIL",
+     1000,
+     "1 GB"
+    ]
+   ],
+   "say": "Then look at the offer. Most free email gave you two to four megabytes. Gmail promised one gigabyte."
+  },
+  {
+   "draw": "big_text",
+   "big": "UP TO\n500x",
+   "sub": "FOR FREE",
+   "say": "That's up to five hundred times more space, for free. It sounded way too good to be true.",
+   "fx": "shake"
+  },
+  {
+   "draw": "inbox",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE OLD WAY",
+   "count": 999,
+   "rows": [
+    "Inbox full!",
+    "Delete old mail",
+    "Over quota",
+    "Message bounced"
+   ],
+   "say": "Back then, everyone spent time deleting emails just to stay under their limit.",
+   "tag": "FULL"
+  },
+  {
+   "draw": "big_text",
+   "big": "PAUL\nBUCHHEIT",
+   "sub": "STARTED GMAIL IN 2001",
+   "say": "Google engineer Paul Buchheit had been building it since two thousand one. He wanted you to search your mail, not delete it."
+  },
+  {
+   "draw": "big_text",
+   "big": "IT WAS\nREAL",
+   "sub": "NO JOKE",
+   "say": "Even reporters wondered if it was a prank. It wasn't."
+  },
+  {
+   "draw": "browser",
+   "cam": [
+    "wide"
+   ],
+   "show": "INVITE ONLY",
+   "incognito": false,
+   "url": "gmail.com",
+   "title": "Invitation",
+   "say": "And you couldn't just sign up. You needed an invite, and people sold Gmail invites on eBay for up to a hundred and fifty dollars."
+  },
+  {
+   "draw": "big_text",
+   "big": "BETA\n5 YEARS",
+   "sub": "UNTIL JULY 2009",
+   "say": "Gmail stayed labeled beta for over five years, until July two thousand nine."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "1.5 BILLION+",
+   "screen": "> gmail.com\n> 1,500,000,000+\n> users",
+   "say": "Today, well over a billion people use it. All from an announcement nobody believed."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -764,7 +764,7 @@ def inbox(P, t, sc):
         y = 210 + i * 100 - off
         if y < 195 or y > 820: continue
         P.rect(100, y, 900, y + 80, fill=FILL2, outline=(60, 50, 50), w=2, r=8)
-        P.rect(115, y + 20, 205, y + 60, fill=RED, outline=None, r=6); P.text(160, y + 40, "SPAM", 20, fill=WHITE)
+        P.rect(115, y + 20, 205, y + 60, fill=RED, outline=None, r=6); P.text(160, y + 40, sc.get("tag", "SPAM"), 20, fill=WHITE)
         P.text(230, y + 40, subs[i % len(subs)], 30, fill=WHITE, anchor="lm")
     return {"list": (90, 190, 910, 890), "row": (95, 200, 905, 300), "count": (600, 110, 920, 180)}
 

@@ -1,0 +1,99 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHO NAMED THE\nCOMPUTER VIRUS?",
+ "scenes": [
+  {
+   "draw": "big_text",
+   "big": "VIRUS",
+   "sub": "WHO NAMED IT?",
+   "say": "Who decided to call it a computer virus?"
+  },
+  {
+   "draw": "big_text",
+   "big": "NOV 1983",
+   "sub": "A SECURITY SEMINAR",
+   "say": "November nineteen eighty three. A grad student named Fred Cohen shows up at a weekly computer security seminar with a strange idea."
+  },
+  {
+   "draw": "retro_pc",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "THE IDEA",
+   "screen": "> copy myself\n> into the next\n> program",
+   "say": "A tiny program that hides inside other programs, and copies itself every time one of them runs."
+  },
+  {
+   "draw": "big_text",
+   "big": "LEN ADLEMAN",
+   "sub": "THE 'A' IN RSA ENCRYPTION",
+   "say": "His advisor, Len Adleman, one of the inventors of the encryption that still protects the web, heard it and said: call it a computer virus."
+  },
+  {
+   "draw": "big_text",
+   "big": "INFECT.\nCOPY.\nSPREAD.",
+   "sub": "JUST LIKE BIOLOGY",
+   "say": "Because that's exactly what a real virus does. It can't live alone. It gets inside a host, and makes the host build more copies."
+  },
+  {
+   "draw": "room_computer",
+   "cam": [
+    "wide"
+   ],
+   "show": "VAX 11/750",
+   "alarm": true,
+   "say": "Cohen wrote one in about eight hours and tested it on a shared university computer, with permission."
+  },
+  {
+   "draw": "error_window",
+   "cam": [
+    "wide",
+    "button"
+   ],
+   "show": "TOTAL CONTROL",
+   "title": "ACCESS GRANTED",
+   "msg": "All system rights",
+   "say": "In five attacks, it got full control of the system every time. The fastest took under five minutes.",
+   "fx": "shake"
+  },
+  {
+   "draw": "big_text",
+   "big": "UNDER 1 HOUR",
+   "sub": "THEN THEY SHUT IT DOWN",
+   "say": "On average, under thirty minutes. Soon after, the people running that computer stopped allowing his experiments."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "screen"
+   ],
+   "show": "1971: CREEPER",
+   "screen": "I'M THE CREEPER:\nCATCH ME IF\nYOU CAN!",
+   "say": "To be fair, self copying programs already existed. In nineteen seventy one, one called Creeper crawled across early networks printing: I'm the creeper, catch me if you can."
+  },
+  {
+   "draw": "floppy_525",
+   "cam": [
+    "wide"
+   ],
+   "show": "1982: ELK CLONER",
+   "disk_label": "ELK CLONER",
+   "say": "And in nineteen eighty two, a fifteen year old spread one on Apple two floppy disks that showed a poem on every fiftieth boot."
+  },
+  {
+   "draw": "big_text",
+   "big": "THE NAME\nSTUCK",
+   "sub": "SINCE 1983",
+   "say": "But none of them had a name for it. Adleman's one word stuck, and now everyone on Earth knows it."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
