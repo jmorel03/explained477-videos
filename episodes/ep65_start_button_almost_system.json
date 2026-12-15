@@ -1,0 +1,113 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE START BUTTON\nALMOST SAID 'SYSTEM'",
+ "scenes": [
+  {
+   "draw": "start_menu",
+   "mode": "start",
+   "cam": [
+    "button"
+   ],
+   "show": "START",
+   "say": "The Start button almost had a totally different name."
+  },
+  {
+   "draw": "start_menu",
+   "mode": "old",
+   "big": "???",
+   "cam": [
+    "wide"
+   ],
+   "show": "3 BUTTONS",
+   "say": "While Windows ninety five was being built, that corner had three little buttons: a flag, an eye, and a question mark."
+  },
+  {
+   "draw": "big_text",
+   "big": "SYSTEM\nFIND\nHELP",
+   "sub": "THE ORIGINAL BUTTONS",
+   "say": "They were called System, Find and Help."
+  },
+  {
+   "draw": "monitor",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "screen": "> booted.\n> now what?",
+   "show": "NOW WHAT?",
+   "say": "But in usability tests, people turned on the computer and just sat there. They had no idea what to click first."
+  },
+  {
+   "draw": "start_menu",
+   "mode": "start",
+   "cam": [
+    "wide",
+    "button"
+   ],
+   "show": "ONE WORD",
+   "say": "So the team gave the flag button a one-word label. Start."
+  },
+  {
+   "draw": "big_text",
+   "big": "THROUGH\nTHE ROOF",
+   "sub": "USABILITY SCORES",
+   "fx": "shake",
+   "say": "Microsoft engineer Raymond Chen said that one word sent their usability numbers through the roof."
+  },
+  {
+   "draw": "start_menu",
+   "mode": "open",
+   "hl": "Shut",
+   "cam": [
+    "menu",
+    "item"
+   ],
+   "show": "START TO STOP",
+   "say": "It also created a famous joke. To turn your computer off, you click Start."
+  },
+  {
+   "draw": "big_text",
+   "big": "START\n= STOP?",
+   "sub": "PEOPLE CLICKED IT ANYWAY",
+   "say": "But in testing, when people were asked to shut down, the first thing they clicked was Start anyway."
+  },
+  {
+   "draw": "big_text",
+   "big": "START\nME UP",
+   "sub": "THE ROLLING STONES",
+   "say": "Microsoft leaned in. It launched Windows ninety five with the Rolling Stones song Start Me Up."
+  },
+  {
+   "draw": "big_text",
+   "big": "$3M?\n$14M?",
+   "sub": "THE PRICE WAS NEVER CONFIRMED",
+   "say": "The price was never confirmed. Rumors said up to fourteen million dollars. Later reports said closer to three."
+  },
+  {
+   "draw": "big_text",
+   "big": "AUG 24\n1995",
+   "sub": "EMPIRE STATE BUILDING LIT UP",
+   "say": "On launch day, August twenty fourth, nineteen ninety five, the Empire State Building lit up in Windows colors."
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "Win"
+   ],
+   "cam": [
+    "wide",
+    "win"
+   ],
+   "show": "STILL HERE",
+   "say": "When Windows eight took the Start button away, people were so angry that Microsoft brought it back a year later."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHAT DOES THE 'i'\nIN iPHONE MEAN?",
+ "scenes": [
+  {
+   "draw": "phone",
+   "cam": [
+    "screen"
+   ],
+   "screen": "iPhone\nwhat is the i?",
+   "show": "THE 'i'",
+   "say": "What does the i in iPhone actually stand for?"
+  },
+  {
+   "draw": "big_text",
+   "big": "1998",
+   "sub": "9 YEARS BEFORE THE iPHONE",
+   "say": "The answer goes back to nineteen ninety eight, nine years before the first iPhone."
+  },
+  {
+   "draw": "imac",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "screen": "> hello (again)",
+   "label": "1998",
+   "show": "NEW MAC",
+   "say": "Apple was about to launch a colorful, all-in-one Mac built to get people online fast. It just needed a name."
+  },
+  {
+   "draw": "big_text",
+   "big": "MACMAN",
+   "sub": "STEVE JOBS' PICK",
+   "fx": "shake",
+   "say": "And Steve Jobs wanted to call it MacMan.",
+   "tts": "And Steve Jobs wanted to call it Mac Man."
+  },
+  {
+   "draw": "big_text",
+   "big": "KEN\nSEGALL",
+   "sub": "APPLE'S AD AGENCY",
+   "say": "Ken Segall, the creative director at Apple's ad agency, thought MacMan was a terrible name.",
+   "tts": "Ken Segall, the creative director at Apple's ad agency, thought Mac Man was a terrible name."
+  },
+  {
+   "draw": "big_text",
+   "big": "iMAC",
+   "sub": "i = INTERNET",
+   "say": "So he pitched iMac. The i meant internet, joined to the famous Mac name."
+  },
+  {
+   "draw": "error_window",
+   "cam": [
+    "wide"
+   ],
+   "title": "STEVE JOBS",
+   "msg": "iMac? I hate it.",
+   "show": "REJECTED",
+   "say": "Jobs hated it, and sent the team back for more names."
+  },
+  {
+   "draw": "big_text",
+   "big": "\"I DON'T\nHATE IT\"",
+   "sub": "...THIS WEEK",
+   "say": "A week later, Segall pitched iMac again. Jobs said: I don't hate it this week, but I don't like it either."
+  },
+  {
+   "draw": "imac",
+   "cam": [
+    "logo"
+   ],
+   "screen": "> iMac",
+   "logo_text": "iMac",
+   "show": "ON THE PROTOTYPE",
+   "say": "Then Segall heard that Jobs was showing people the name, already printed on the prototype."
+  },
+  {
+   "draw": "big_text",
+   "big": "INTERNET\nINDIVIDUAL\nINSTRUCT\nINFORM\nINSPIRE",
+   "say": "At the launch, Jobs said the i also meant individual, instruct, inform and inspire."
+  },
+  {
+   "draw": "phone",
+   "cam": [
+    "wide"
+   ],
+   "screen": "iBook\niPod\niPhone",
+   "show": "THE i STUCK",
+   "say": "That little i stuck. Then came the iBook, the iPod, and in two thousand seven, the iPhone."
+  },
+  {
+   "draw": "big_text",
+   "big": "CISCO",
+   "sub": "OWNED \"iPHONE\" FIRST",
+   "fx": "shake",
+   "say": "Plot twist: Cisco already owned the iPhone trademark, and sued Apple that same month. They settled about six weeks later."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

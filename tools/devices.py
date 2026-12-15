@@ -1107,8 +1107,73 @@ def cmd_symbol(P, t, sc):
     if sc.get("label"): P.text(500, 880, sc["label"], 52, fill=YEL)
     return {"glyph": (170, 140, 830, 800)}
 
+def imac(P, t, sc):
+    """1998 translucent iMac G3: rounded body, CRT screen, handle. Keys: screen, label, logo_text."""
+    body = sc.get("color") and tuple(sc["color"]) or CY
+    P.rect(170, 110, 830, 760, fill=(14, 52, 70), outline=body, w=7, r=120)
+    for k in range(7): P.line([(230 + k * 18, 170), (210 + k * 18, 700)], fill=(30, 90, 110), w=2)
+    P.rect(250, 170, 750, 540, fill=DARK, outline=GREEN, w=5, r=30)
+    draw_screen_text(P, 285, 205, 720, typed(sc, t), 40)
+    P.circle(500, 600, 22, fill=FILL2, outline=WHITE, w=3)
+    P.text(500, 660, sc.get("logo_text", "iMac"), 54, fill=WHITE)
+    P.rect(300, 715, 700, 745, fill=(20, 70, 90), outline=body, w=3, r=12)
+    P.poly([(380, 760), (620, 760), (660, 840), (340, 840)], fill=(14, 52, 70), outline=body, w=4)
+    P.rect(260, 840, 740, 870, fill=FILL2, outline=METAL, w=4, r=10)
+    if sc.get("label"): P.text(500, 945, sc["label"], 50, fill=YEL)
+    return {"screen": (250, 170, 750, 540), "logo": (380, 570, 620, 700), "imac": (170, 110, 830, 870)}
+
+def start_menu(P, t, sc):
+    """A 90s desktop. mode: 'old' (three buttons: flag, eye, ?), 'start' (Start button), 'open' (menu open).
+    Keys: button (label), hl (menu item to highlight), label."""
+    mode = sc.get("mode", "open")
+    P.rect(60, 120, 940, 860, fill=(10, 40, 44), outline=METAL, w=6, r=14)
+    for i, (y, nm) in enumerate([(190, "My Computer"), (300, "Recycle Bin")]):
+        P.rect(100, y - 30, 160, y + 20, fill=FILL2, outline=GREEN, w=3, r=4)
+        P.text(130, y + 45, nm, 18, fill=WHITE)
+    P.rect(60, 790, 940, 860, fill=(190, 190, 190), outline=(90, 90, 90), w=3)
+    parts = {"desktop": (60, 120, 940, 790), "taskbar": (60, 780, 940, 870)}
+    pulse = 0.5 + 0.5 * math.sin(t * 5)
+    if mode == "old":
+        for i, (x, g) in enumerate([(75, "flag"), (175, "eye"), (275, "?")]):
+            P.rect(x, 800, x + 85, 850, fill=(215, 215, 215), outline=(40, 40, 40), w=3)
+            cx = x + 42
+            if g == "flag":
+                for j, c in enumerate([(220, 60, 40), (60, 170, 60), (50, 90, 220), (240, 200, 40)]):
+                    P.rect(cx - 18 + (j % 2) * 19, 808 + (j // 2) * 17, cx - 1 + (j % 2) * 19, 823 + (j // 2) * 17, fill=c, outline=None)
+            elif g == "eye":
+                P.circle(cx, 825, 15, fill=WHITE, outline=(40, 40, 40), w=3); P.circle(cx, 825, 6, fill=(20, 20, 20), outline=None)
+            else:
+                P.text(cx, 825, "?", 36, fill=(20, 20, 20))
+        if t % 1.2 < 0.8: P.text(500, 460, sc.get("big", "???"), 130, fill=YEL)
+        parts["button"] = (60, 760, 380, 870)
+    else:
+        lab = sc.get("button", "Start")
+        P.rect(70, 800, 230, 850, fill=(215, 215, 215), outline=YEL if mode == "start" and pulse > 0.5 else (40, 40, 40), w=4)
+        for j, c in enumerate([(220, 60, 40), (60, 170, 60), (50, 90, 220), (240, 200, 40)]):
+            P.rect(82 + (j % 2) * 15, 810 + (j // 2) * 15, 95 + (j % 2) * 15, 822 + (j // 2) * 15, fill=c, outline=None)
+        P.text(165, 825, lab, 30, fill=(20, 20, 20))
+        P.text(880, 825, "8:24 AM", 22, fill=(20, 20, 20), anchor="rm")
+        parts["button"] = (60, 700, 400, 870)
+        if mode == "open":
+            items = sc.get("items", ["Programs", "Documents", "Settings", "Find", "Help", "Run...", "Shut Down..."])
+            n = len(items); h = 70; y0 = 790 - n * h - 10
+            P.rect(70, y0, 520, 795, fill=(215, 215, 215), outline=(40, 40, 40), w=4)
+            P.rect(70, y0, 120, 795, fill=(40, 40, 120), outline=None)
+            hl = sc.get("hl")
+            for i, it in enumerate(items):
+                y = y0 + 10 + i * h
+                if hl and it.startswith(hl) and pulse > 0.3:
+                    P.rect(125, y, 515, y + h - 6, fill=(20, 30, 140), outline=None)
+                    col = WHITE
+                else: col = (20, 20, 20)
+                P.text(150, y + h / 2 - 3, it, 34, fill=col, anchor="lm")
+                if hl and it.startswith(hl): parts["item"] = (60, y - 90, 560, y + h + 90)
+            parts["menu"] = (40, y0 - 20, 560, 870)
+    if sc.get("label"): P.text(500, 945, sc["label"], 50, fill=YEL)
+    return parts
+
 
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu]}

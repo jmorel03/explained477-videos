@@ -67,8 +67,12 @@
 | 61 | Cut and paste used real scissors (paper editing, Larry Tesler, NO MODES, Gypsy) | episodes/ep61_cut_and_paste_real_scissors.json |
 | 62 | Who named the computer virus (Fred Cohen, Len Adleman, Nov 1983; Creeper 1971, Elk Cloner 1982) | episodes/ep62_why_its_called_a_virus.json |
 | 63 | Everyone thought Gmail was a prank (April 1 2004, 1 GB vs 2-4 MB, PigeonRank, invites on eBay, beta until 2009) | episodes/ep63_gmail_april_fools.json |
+| 64 | What the i in iPhone means (1998 iMac, Jobs wanted MacMan, Ken Segall, "I don't hate it this week", Cisco trademark suit 2007) | episodes/ep64_what_the_i_in_iphone_means.json |
+| 65 | The Start button almost said "System" (Win 95 usability tests, Raymond Chen, click Start to shut down, Start Me Up, Windows 8 removal) | episodes/ep65_start_button_almost_system.json |
 
-## Priority list (updated 2026-12-14, make these first)
+## Priority list (updated 2026-12-15, make these first)
+
+Dec 15: ep64-65 origin stories (iPhone's "i", Start button). New drawings: `imac` (screen, logo_text, label; parts screen/logo/imac) and `start_menu` (mode old/start/open, hl, button; parts desktop/taskbar/button/menu/item). Trending now: Google Year in Search 2026, Spotify Wrapped, GTA 6. Removed done item 7 (iPhone lowercase i).
 
 Dec 14: videos are now posted by hand in the TikTok app (Buffer posts were flagged as spam). ep62-63 kept to origin stories (computer virus name, Gmail April Fools launch).
 
@@ -80,8 +84,7 @@ Dec 12 update: Buffer metrics. Best recent: EE vs CS 4,313 views, QWERTY 1,757, 
 4. Spotify Wrapped: how it knows your taste (timely in December)
 5. Why it's called a "mouse" (Engelbart team, cord like a tail; verify)
 6. Why the Windows key / Start button exists, or why "Windows" (verify)
-7. Why Apple named the iPhone with a lowercase "i" (iMac 1998 "internet"; verify)
-8. What airplane mode actually does (verify Bluetooth first)
+7. What airplane mode actually does (verify Bluetooth first)
 
 ## Ideas (check facts before using)
 
