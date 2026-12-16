@@ -70,8 +70,12 @@
 | 64 | What the i in iPhone means (1998 iMac, Jobs wanted MacMan, Ken Segall, "I don't hate it this week", Cisco trademark suit 2007) | episodes/ep64_what_the_i_in_iphone_means.json |
 | 65 | The Start button almost said "System" (Win 95 usability tests, Raymond Chen, click Start to shut down, Start Me Up, Windows 8 removal) | episodes/ep65_start_button_almost_system.json |
 | 66 | The real reason it's called 404 (room 404 at CERN is a myth; 4xx family order; 402 still reserved; 418 teapot) | episodes/ep66_404_room_myth.json |
+| 67 | Why it's called a Trojan horse (a trojan isn't a virus; Troy myth, Virgil's "Greeks bearing gifts", Dan Edwards/NSA, early 1970s, Ken Thompson 1984) | episodes/ep67_why_its_called_trojan_horse.json |
+| 68 | The USB logo is Neptune's trident (circle/square/arrow = any device, designer unknown, Ajay Bhatt, 7 companies, USB 1.0 Jan 1996, SS and battery marks) | episodes/ep68_usb_logo_sea_god_trident.json |
 
-## Priority list (updated 2026-12-15, make these first)
+## Priority list (updated 2026-12-16, make these first)
+
+Dec 16: ep67-68 origin stories (Trojan horse name, USB trident logo). New drawings: `trojan_horse` (mode closed/open/file, file, label; parts horse/head/hatch/wheels/file) and `usb_trident` (mode logo/neptune/ss/battery, hl shapes, label; parts logo/head/circle/square/base, neptune mode: all/neptune/usb). Buffer posting with the AI label on worked on Dec 16 (ep66 sent). Trending: Google Year in Search 2026, GTA 6, Game Awards. Removed done items 2 (Trojan) and 3 (USB trident).
 
 Dec 15: ep64-65 origin stories (iPhone's "i", Start button). New drawings: `imac` (screen, logo_text, label; parts screen/logo/imac) and `start_menu` (mode old/start/open, hl, button; parts desktop/taskbar/button/menu/item). Trending now: Google Year in Search 2026, Spotify Wrapped, GTA 6. Removed done item 7 (iPhone lowercase i).
 
@@ -80,8 +84,6 @@ Dec 14: videos are now posted by hand in the TikTok app (Buffer posts were flagg
 Dec 12 update: Buffer metrics. Best recent: EE vs CS 4,313 views, QWERTY 1,757, Google typo 519, cookies 517, USB chargers 477, power symbol 365, Win 95 sound 290, Apple logo 233. Posts from Dec 11 (Mac command key, hashtag, YouTube zoo, Wikipedia, Like button) show 0-4 views, and two Dec 11 posts (emoji, Python) were blocked by TikTok as potential spam. Likely account-level suppression after the spam flag, so captions are now varied post to post (no fixed "line + emoji + same 5 hashtags" template). ep58-61 kept to origin stories (Android desserts, Yahoo, first website, cut and paste).
 
 1. Your iPhone has a secret button on the back (Back Tap). A draft exists as episodes/story01_iphone_back_tap.json but is not in the Made table yet
-2. Why a Trojan horse is called that (virus name done in ep62; verify)
-3. Why the USB logo is a trident (verify)
 4. Spotify Wrapped: how it knows your taste (timely in December)
 5. Why it's called a "mouse" (Engelbart team, cord like a tail; verify)
 6. Why the Windows key / Start button exists, or why "Windows" (verify)

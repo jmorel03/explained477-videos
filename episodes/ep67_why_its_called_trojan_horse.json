@@ -1,0 +1,110 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "A TROJAN ISN'T\nEVEN A VIRUS",
+ "scenes": [
+  {
+   "draw": "trojan_horse",
+   "mode": "file",
+   "file": "FREE_GAME.EXE",
+   "cam": [
+    "wide"
+   ],
+   "show": "NOT A VIRUS",
+   "say": "A trojan isn't a virus. And its name comes from a story almost three thousand years old."
+  },
+  {
+   "draw": "big_text",
+   "big": "TROY",
+   "sub": "TEN YEARS OF WAR",
+   "say": "In Greek legend, the Greeks spent ten years trying to break into the city of Troy. The walls never fell."
+  },
+  {
+   "draw": "trojan_horse",
+   "mode": "closed",
+   "label": "A GIFT?",
+   "cam": [
+    "wide",
+    "head"
+   ],
+   "show": "THE GIFT",
+   "say": "So they built a giant wooden horse, left it outside the gates, and pretended to sail home."
+  },
+  {
+   "draw": "trojan_horse",
+   "mode": "open",
+   "cam": [
+    "hatch"
+   ],
+   "show": "HIDDEN INSIDE",
+   "fx": "shake",
+   "say": "The Trojans dragged it inside as a trophy. That night, soldiers hidden in its belly climbed out and opened the gates."
+  },
+  {
+   "draw": "big_text",
+   "big": "BEWARE OF\nGREEKS\nBEARING GIFTS",
+   "sub": "VIRGIL, THE AENEID",
+   "say": "One priest tried to warn them. In Virgil's version, he says he fears the Greeks even when they bring gifts. Nobody listened."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> run game.exe\n> loading...\n> :)",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "EARLY 1970s",
+   "say": "By the early nineteen seventies, programmers were already using the name. Security experts credit Dan Edwards, an MIT hacker who went to work for the NSA."
+  },
+  {
+   "draw": "trojan_horse",
+   "mode": "file",
+   "file": "FREE_GAME.EXE",
+   "cam": [
+    "file",
+    "wide"
+   ],
+   "show": "LOOKS HARMLESS",
+   "say": "The idea is simple. A program that looks useful, like a free game, but hides something nasty inside."
+  },
+  {
+   "draw": "big_text",
+   "big": "VIRUS\nVS\nTROJAN",
+   "sub": "NOT THE SAME THING",
+   "say": "Here's the difference. A virus copies itself into other files and spreads on its own. A trojan doesn't copy itself at all."
+  },
+  {
+   "draw": "inbox",
+   "cam": [
+    "wide",
+    "row"
+   ],
+   "show": "YOU OPEN IT",
+   "say": "It needs you to open the gate. A fake update, a cracked app, an email attachment. You click it, and it's inside."
+  },
+  {
+   "draw": "big_text",
+   "big": "1984",
+   "sub": "KEN THOMPSON'S WARNING",
+   "fx": "shake",
+   "say": "In a famous nineteen eighty four paper, Unix co-creator Ken Thompson showed a trojan could even hide inside the compiler that builds other programs."
+  },
+  {
+   "draw": "trojan_horse",
+   "mode": "closed",
+   "label": "CHECK THE GIFT",
+   "cam": [
+    "wide"
+   ],
+   "show": "STILL WORKS",
+   "say": "Thousands of years later, the trick still works. So if something free looks too good, check what's inside the horse."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

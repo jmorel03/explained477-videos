@@ -1173,7 +1173,94 @@ def start_menu(P, t, sc):
     return parts
 
 
+
+def trojan_horse(P, t, sc):
+    """Wooden Trojan horse on a wheeled platform. mode: closed, open (hatch open, hidden code spills out), file (on a download card). label under it."""
+    mode = sc.get("mode", "closed")
+    WOOD = (215, 150, 75); WOOD2 = (75, 48, 22)
+    bob = 4 * math.sin(t * 2)
+    # platform + wheels
+    P.rect(170, 720, 830, 770, fill=WOOD2, outline=WOOD, w=5, r=8)
+    for i, x in enumerate((240, 420, 580, 760)):
+        a = t * 2 + i
+        P.circle(x, 805, 42, fill=DARK, outline=WOOD, w=6)
+        P.line([(x - 42 * math.cos(a), 805 - 42 * math.sin(a)), (x + 42 * math.cos(a), 805 + 42 * math.sin(a))], fill=WOOD, w=4)
+    # legs
+    for x in (270, 340, 610, 680):
+        P.rect(x, 520 + bob, x + 42, 720, fill=WOOD2, outline=WOOD, w=5, r=6)
+    # body
+    P.rect(230, 360 + bob, 730, 540 + bob, fill=WOOD2, outline=WOOD, w=7, r=70)
+    for k in range(1, 5):
+        P.line([(260, 360 + bob + k * 36), (700, 360 + bob + k * 36)], fill=(90, 60, 30), w=3)
+    # neck + head
+    P.poly([(620, 390 + bob), (700, 180 + bob), (780, 200 + bob), (730, 420 + bob)], fill=WOOD2, outline=WOOD, w=6)
+    P.poly([(690, 150 + bob), (860, 210 + bob), (850, 270 + bob), (720, 250 + bob)], fill=WOOD2, outline=WOOD, w=6)
+    P.poly([(700, 150 + bob), (715, 95 + bob), (740, 160 + bob)], fill=WOOD2, outline=WOOD, w=5)
+    P.circle(760, 200 + bob, 10, fill=YEL, outline=None)
+    # mane + tail
+    for k in range(5):
+        P.line([(690 + k * 12, 190 + bob + k * 40), (660 + k * 12, 200 + bob + k * 40)], fill=WOOD, w=6)
+    P.line([(235, 400 + bob), (180, 470 + bob), (170, 560 + bob)], fill=WOOD, w=12)
+    # hatch
+    hx0, hy0, hx1, hy1 = 400, 420 + bob, 560, 520 + bob
+    if mode == "open":
+        P.rect(hx0, hy0, hx1, hy1, fill=DARK, outline=RED, w=5, r=6)
+        P.poly([(hx0, hy1), (hx1, hy1), (hx1 + 20, hy1 + 90), (hx0 + 20, hy1 + 90)], fill=WOOD2, outline=WOOD, w=4)
+        for i in range(4):
+            yy = hy1 + 40 + ((t * 120 + i * 60) % 180)
+            P.text(440 + i * 30, yy, "01"[i % 2], 34, fill=RED)
+        if blink(t, 2): P.text(480, 330 + bob, "!", 70, fill=RED)
+    else:
+        P.rect(hx0, hy0, hx1, hy1, fill=None, outline=(120, 80, 40), w=4, r=6)
+        P.circle(hx1 - 20, (hy0 + hy1) / 2, 7, fill=METAL, outline=None)
+    if mode == "file":
+        P.rect(300, 40, 700, 120, fill=FILL, outline=GREEN, w=5, r=14)
+        P.text(500, 80, sc.get("file", "FREE_GAME.EXE"), 34, fill=GREEN)
+    if sc.get("label"): P.text(500, 920, sc["label"], 52, fill=YEL)
+    return {"horse": (130, 60, 900, 870), "head": (640, 70, 900, 330), "hatch": (220, 300, 780, 760), "wheels": (170, 700, 830, 870), "file": (280, 20, 720, 150)}
+
+
+def _usb_logo(P, cx, cy, s, col, w):
+    def q(x, y): return (cx + x * s, cy + y * s)
+    P.line([q(0, 260), q(0, -200)], fill=col, w=w)
+    P.poly([q(0, -290), q(-55, -190), q(55, -190)], fill=col, outline=col, w=2)
+    P.circle(*q(0, 290), 50 * s, fill=col, outline=None)
+    P.line([q(0, 150), q(-150, 20), q(-150, -90)], fill=col, w=w)
+    P.circle(*q(-150, -125), 40 * s, fill=col, outline=None)
+    P.line([q(0, 90), q(150, -30), q(150, -110)], fill=col, w=w)
+    P.rect(*q(110, -190), *q(190, -110), fill=col, outline=None)
+
+
+def usb_trident(P, t, sc):
+    """The USB trident logo. mode: logo, neptune (classic sea-god trident next to it), ss (SuperSpeed), battery (charging port). label under it."""
+    mode = sc.get("mode", "logo")
+    pulse = 1 + 0.02 * math.sin(t * 3)
+    if mode == "neptune":
+        # classical trident on the left, USB logo on the right
+        P.line([(280, 860), (280, 260)], fill=YEL, w=16)
+        P.line([(170, 300), (170, 200), (170, 300), (390, 300), (390, 200)], fill=YEL, w=14)
+        P.line([(170, 300), (390, 300)], fill=YEL, w=14)
+        for x in (170, 280, 390):
+            P.poly([(x, 120), (x - 28, 200), (x + 28, 200)], fill=YEL, outline=YEL, w=2)
+        P.text(280, 930, "NEPTUNE", 42, fill=YEL)
+        _usb_logo(P, 700, 500, 0.95 * pulse, CY, 16)
+        P.text(700, 930, "USB", 42, fill=CY)
+        return {"all": (60, 60, 940, 980), "neptune": (100, 80, 460, 980), "usb": (500, 160, 900, 980)}
+    _usb_logo(P, 500, 470, 1.25 * pulse, CY, 20)
+    if mode == "ss": P.text(860, 450, "SS", 110, fill=YEL)
+    if mode == "battery":
+        P.rect(720, 160, 900, 260, fill=None, outline=YEL, w=8, r=10)
+        P.rect(900, 190, 920, 230, fill=YEL, outline=None)
+        P.rect(735, 175, 735 + 150 * (0.3 + 0.7 * ((t * 0.5) % 1)), 245, fill=YEL, outline=None)
+    hl = sc.get("hl")
+    if hl == "shapes":
+        for (x0, y0, x1, y1) in [(260, 210, 420, 370), (580, 170, 760, 340), (420, 760, 580, 920)]:
+            if blink(t, 1.5): P.dashed_rect(x0, y0, x1, y1)
+    if sc.get("label"): P.text(500, 960, sc["label"], 52, fill=YEL)
+    return {"logo": (130, 60, 870, 960), "head": (380, 60, 620, 300), "circle": (230, 190, 450, 390), "square": (560, 150, 780, 360), "base": (380, 740, 620, 940)}
+
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident]}

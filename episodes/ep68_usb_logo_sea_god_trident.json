@@ -1,0 +1,118 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE USB LOGO IS\nA SEA GOD'S WEAPON",
+ "scenes": [
+  {
+   "draw": "usb_trident",
+   "mode": "logo",
+   "cam": [
+    "wide"
+   ],
+   "show": "LOOK CLOSER",
+   "say": "That USB symbol on your laptop? It's a weapon. A sea god's trident."
+  },
+  {
+   "draw": "usb_trident",
+   "mode": "neptune",
+   "cam": [
+    "wide",
+    "neptune"
+   ],
+   "show": "NEPTUNE",
+   "say": "The symbol is widely said to be based on the trident of Neptune, the Roman god of the sea. Three prongs, one handle."
+  },
+  {
+   "draw": "usb_trident",
+   "mode": "logo",
+   "hl": "shapes",
+   "cam": [
+    "circle",
+    "square"
+   ],
+   "show": "3 SHAPES",
+   "say": "But look at the tips. Instead of spikes, it has an arrow, a circle and a square."
+  },
+  {
+   "draw": "big_text",
+   "big": "ANY\nDEVICE",
+   "sub": "ONE PORT FOR EVERYTHING",
+   "say": "The usual explanation is that the different shapes stand for all the different devices one port could connect. Mice, printers, cameras, drives."
+  },
+  {
+   "draw": "big_text",
+   "big": "WHO\nDREW IT?",
+   "sub": "NO KNOWN DESIGNER",
+   "fx": "shake",
+   "say": "And here's the strange part. Nobody seems to know who actually drew it. The logo came from the USB group itself, while it wrote the very first standard."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> serial port\n> parallel port\n> game port\n> ???",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "BEFORE USB",
+   "say": "Before USB, the back of a PC was a mess. Serial ports, parallel ports, game ports, each with its own cable."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide"
+   ],
+   "show": "AJAY BHATT",
+   "sub": "INTEL ENGINEER",
+   "say": "An Intel engineer named Ajay Bhatt was fed up. He called the old connections complex and very user unfriendly. His goal: plug it in, and it just works."
+  },
+  {
+   "draw": "big_text",
+   "big": "7\nCOMPANIES",
+   "sub": "INTEL, MICROSOFT, IBM AND MORE",
+   "say": "Seven companies, including Intel, Microsoft and IBM, built it together. USB one point oh came out in January nineteen ninety six.",
+   "tts": "Seven companies, including Intel, Microsoft and I B M, built it together. U S B one point oh came out in January nineteen ninety six."
+  },
+  {
+   "draw": "big_text",
+   "big": "$0",
+   "sub": "WHAT BHATT EARNED FROM IT",
+   "fx": "shake",
+   "say": "And Bhatt says he never made a penny from it. Intel owns the patent."
+  },
+  {
+   "draw": "usb_trident",
+   "mode": "ss",
+   "cam": [
+    "wide"
+   ],
+   "show": "SS = SUPERSPEED",
+   "say": "Today the trident still tells you things. SS next to it means SuperSpeed, a faster port.",
+   "tts": "Today the trident still tells you things. Ess ess next to it means SuperSpeed, a faster port."
+  },
+  {
+   "draw": "usb_trident",
+   "mode": "battery",
+   "cam": [
+    "logo"
+   ],
+   "show": "CHARGING PORT",
+   "say": "And a little battery next to it means that port can charge your phone, sometimes even while the laptop sleeps."
+  },
+  {
+   "draw": "usb_plug",
+   "state": "right",
+   "cam": [
+    "wide"
+   ],
+   "show": "NEPTUNE'S PLUG",
+   "say": "So every time you plug something in, you're aiming a sea god's weapon, drawn by someone nobody can name."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
