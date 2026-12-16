@@ -69,6 +69,7 @@
 | 63 | Everyone thought Gmail was a prank (April 1 2004, 1 GB vs 2-4 MB, PigeonRank, invites on eBay, beta until 2009) | episodes/ep63_gmail_april_fools.json |
 | 64 | What the i in iPhone means (1998 iMac, Jobs wanted MacMan, Ken Segall, "I don't hate it this week", Cisco trademark suit 2007) | episodes/ep64_what_the_i_in_iphone_means.json |
 | 65 | The Start button almost said "System" (Win 95 usability tests, Raymond Chen, click Start to shut down, Start Me Up, Windows 8 removal) | episodes/ep65_start_button_almost_system.json |
+| 66 | The real reason it's called 404 (room 404 at CERN is a myth; 4xx family order; 402 still reserved; 418 teapot) | episodes/ep66_404_room_myth.json |
 
 ## Priority list (updated 2026-12-15, make these first)
 

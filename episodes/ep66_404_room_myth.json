@@ -1,0 +1,92 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE REAL REASON\nIT'S CALLED 404",
+ "scenes": [
+  {
+   "draw": "error_window",
+   "title": "404",
+   "msg": "Page not found",
+   "cam": [
+    "wide"
+   ],
+   "show": "404",
+   "say": "You've seen this error a thousand times. But the famous story behind the number four oh four is fake."
+  },
+  {
+   "draw": "big_text",
+   "big": "ROOM\n404",
+   "sub": "THE STORY EVERYONE SHARES",
+   "say": "Here's the story you've heard. The first web servers sat in room four oh four at CERN, the lab where the web was born."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> fetching file...\n> file not found",
+   "show": "BY HAND?",
+   "say": "When a file was missing, someone in that room sent back: room four oh four, file not found."
+  },
+  {
+   "draw": "big_text",
+   "big": "MYTH",
+   "sub": "THERE WAS NO ROOM 404",
+   "fx": "shake",
+   "say": "Great story. Total myth. Robert Cailliau, who helped Tim Berners-Lee build the web, has said the number had nothing to do with a room.",
+   "tts": "Great story. Total myth. Robert Kai yo, who helped Tim Berners-Lee build the web, has said the number had nothing to do with a room."
+  },
+  {
+   "draw": "big_text",
+   "big": "2XX\n3XX\n4XX\n5XX",
+   "sub": "EVERY CODE HAS A FAMILY",
+   "say": "The real reason is a numbering system. Every reply a website sends has a three digit code, and the first digit tells you the family."
+  },
+  {
+   "draw": "big_text",
+   "big": "2 = OK\n3 = MOVED",
+   "sub": "THE FIRST DIGIT",
+   "say": "Two means it worked. Three means the page moved somewhere else."
+  },
+  {
+   "draw": "big_text",
+   "big": "4 = YOU\n5 = THEM",
+   "sub": "WHO MESSED UP",
+   "say": "Four means the problem is on your side, like a wrong link. Five means the website itself broke."
+  },
+  {
+   "draw": "big_text",
+   "big": "400 401\n402 403\n404",
+   "sub": "JUST NEXT IN LINE",
+   "say": "In the early web rules, the four hundreds went in order: bad request, unauthorized, payment required, forbidden. Then four oh four, not found."
+  },
+  {
+   "draw": "big_text",
+   "big": "402",
+   "sub": "PAYMENT REQUIRED",
+   "fx": "shake",
+   "say": "Look at four oh two. Payment required. Paying online was supposed to be built right into the web. Over thirty years later, that code is still reserved for future use."
+  },
+  {
+   "draw": "big_text",
+   "big": "418",
+   "sub": "I'M A TEAPOT",
+   "say": "And four eighteen means I'm a teapot. It started as an April Fools joke in nineteen ninety eight, and when people tried to remove it, programmers fought to save it."
+  },
+  {
+   "draw": "error_window",
+   "title": "404",
+   "msg": "Page not found",
+   "cam": [
+    "wide"
+   ],
+   "show": "NOT A ROOM",
+   "sub": "JUST A NUMBER IN A LIST",
+   "say": "So the next time you hit a four oh four, it's not a room. It's just the next number on the list."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
