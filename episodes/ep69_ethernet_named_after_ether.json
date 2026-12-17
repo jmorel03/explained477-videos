@@ -1,0 +1,117 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "ETHERNET IS NAMED\nAFTER A MISTAKE",
+ "scenes": [
+  {
+   "draw": "rj45",
+   "cam": [
+    "plug"
+   ],
+   "show": "NAMED AFTER NOTHING",
+   "say": "Ethernet is named after something that doesn't exist."
+  },
+  {
+   "draw": "big_text",
+   "big": "THE\nETHER",
+   "sub": "1800s PHYSICS",
+   "say": "In the eighteen hundreds, scientists believed space was filled with an invisible substance called the luminiferous ether."
+  },
+  {
+   "draw": "earth",
+   "cam": [
+    "wide"
+   ],
+   "show": "AN INVISIBLE OCEAN",
+   "say": "They thought light needed it to travel, the way sound needs air, or waves need water.",
+   "label": "LIGHT RIDES THE ETHER?"
+  },
+  {
+   "draw": "big_text",
+   "big": "1887",
+   "sub": "MICHELSON AND MORLEY",
+   "fx": "shake",
+   "say": "Then in eighteen eighty seven, Michelson and Morley tried to measure Earth moving through it. They found nothing. The ether wasn't there."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> XEROX PARC\n> 1973\n> LINK ALTOS...",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "XEROX PARC",
+   "say": "Fast forward to nineteen seventy three. At Xerox's lab in Palo Alto, Bob Metcalfe and David Boggs were wiring computers together."
+  },
+  {
+   "draw": "monitor",
+   "screen": "ALTO ALOHA\nNETWORK",
+   "cam": [
+    "screen"
+   ],
+   "show": "FIRST NAME",
+   "say": "Their network was first called the Alto Aloha Network, after the Alto computer and a radio network in Hawaii."
+  },
+  {
+   "draw": "big_text",
+   "big": "MAY 22\n1973",
+   "sub": "THE MEMO",
+   "say": "On May twenty second, Metcalfe wrote a memo that gave it a new name. The Ether Network."
+  },
+  {
+   "draw": "rj45",
+   "label": "ONE SHARED CABLE",
+   "cam": [
+    "cable",
+    "wide"
+   ],
+   "show": "CARRIES EVERYTHING",
+   "say": "Why ether? One shared cable carried every message to every computer, just like the ether was supposed to carry light everywhere."
+  },
+  {
+   "draw": "pc_tower",
+   "cam": [
+    "wide"
+   ],
+   "show": "ANY COMPUTER",
+   "say": "And dropping the word Alto made the point that it would work with any computer, not just Xerox machines."
+  },
+  {
+   "draw": "bars",
+   "title": "ETHERNET SPEED",
+   "log": true,
+   "items": [
+    [
+     "1973",
+     2.94,
+     "2.94 Mb/s"
+    ],
+    [
+     "TODAY",
+     800000,
+     "800 Gb/s"
+    ]
+   ],
+   "show": "THEN VS NOW",
+   "say": "The first version ran at under three megabits a second. Today's fastest Ethernet standard hits eight hundred gigabits."
+  },
+  {
+   "draw": "rj45",
+   "label": "ETHER + NET",
+   "cam": [
+    "contacts",
+    "wide"
+   ],
+   "show": "STILL HERE",
+   "fx": "shake",
+   "say": "So every time you plug in, you're using a cable named after an invisible ocean that physics proved was never there."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY DO WE SURF\nTHE INTERNET?",
+ "scenes": [
+  {
+   "draw": "browser",
+   "incognito": false,
+   "url": "surfing the internet...",
+   "cam": [
+    "url"
+   ],
+   "show": "WHY SURF?",
+   "say": "Why do we surf the internet? Blame a librarian."
+  },
+  {
+   "draw": "big_text",
+   "big": "1992",
+   "sub": "THE INTERNET IS A MYSTERY",
+   "say": "In nineteen ninety two, the internet was still a mystery to most people."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> LIVERPOOL, NY\n> PUBLIC LIBRARY\n> BBS ONLINE",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "A LIBRARIAN",
+   "say": "Jean Armour Polly was a librarian in Liverpool, New York. Back in nineteen eighty three, she set up a public computer bulletin board at her library."
+  },
+  {
+   "draw": "big_text",
+   "big": "WILSON\nLIBRARY\nBULLETIN",
+   "sub": "JUNE 1992",
+   "say": "Then a library magazine asked her to write a beginner's guide to the internet. She needed a title."
+  },
+  {
+   "draw": "monitor",
+   "screen": "   ~~~~\n INFORMATION\n   SURFER",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "THE MOUSEPAD",
+   "fx": "shake",
+   "say": "She looked down at her mousepad. It came from Apple's library, and it showed a surfer with the words Information Surfer."
+  },
+  {
+   "draw": "big_text",
+   "big": "SURFING\nTHE\nINTERNET",
+   "sub": "THE TITLE",
+   "say": "That was it. She called her article Surfing the Internet."
+  },
+  {
+   "draw": "earth",
+   "cam": [
+    "wide"
+   ],
+   "show": "WHY SURFING",
+   "say": "Why surfing? In her words, it was hard, you needed some skill to do it, but it was fun.",
+   "label": "HARD, BUT FUN"
+  },
+  {
+   "draw": "netpath",
+   "hl": [
+    "you",
+    "wifi",
+    "isp",
+    "site"
+   ],
+   "cam": [
+    "wide"
+   ],
+   "show": "IT SPREAD",
+   "say": "Her guide was shared all over the young internet, and the phrase spread with it."
+  },
+  {
+   "draw": "big_text",
+   "big": "MYTH",
+   "sub": "SHE DIDN'T INVENT IT",
+   "say": "But here's the twist. She didn't invent the phrase. Others had used it before her, and her own idea came from that mousepad."
+  },
+  {
+   "draw": "browser",
+   "incognito": false,
+   "url": "gutenberg.org/ebooks/49",
+   "cam": [
+    "wide",
+    "url"
+   ],
+   "show": "STILL ONLINE",
+   "say": "She's credited with making it popular. And her guide is still free online, as book number forty nine on Project Gutenberg."
+  },
+  {
+   "draw": "phone",
+   "screen": "SURF'S UP",
+   "cam": [
+    "wide"
+   ],
+   "show": "STILL SURFING",
+   "say": "So every time you surf the web, you're quoting a librarian's mousepad."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

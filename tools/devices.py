@@ -284,7 +284,7 @@ def earth(P, t, sc):
     a = t * 7.5 * 2 * math.pi / 2.0
     for k in range(12):
         aa = a - k * 0.06; P.circle(500 + 390 * math.cos(aa), 500 + 390 * math.sin(aa), 18 - k * 1.2, fill=(255, 240 - k * 10, 120), outline=None)
-    P.text(500, 940, "x7.5 / SECOND", 44, fill=YEL)
+    P.text(500, 940, sc.get("label", "x7.5 / SECOND"), 44, fill=YEL)
     return {"earth": (200, 200, 800, 800), "orbit": (90, 90, 910, 910)}
 
 def ruler(P, t, sc):
@@ -1260,7 +1260,23 @@ def usb_trident(P, t, sc):
     return {"logo": (130, 60, 870, 960), "head": (380, 60, 620, 300), "circle": (230, 190, 450, 390), "square": (560, 150, 780, 360), "base": (380, 740, 620, 940)}
 
 
+def rj45(P, t, sc):
+    """Ethernet (RJ45) plug on its cable with packets flowing. label; parts plug/contacts/clip/cable."""
+    P.rect(455, 560, 545, 1000, fill=FILL2, outline=CY, w=5, r=20)
+    for k in range(4):
+        f = (t * 0.5 + k / 4) % 1
+        P.rect(478, 960 - f * 380, 522, 990 - f * 380, fill=YEL, outline=None, r=6)
+    P.rect(400, 470, 600, 580, fill=FILL, outline=CY, w=6, r=14)
+    P.rect(330, 180, 670, 480, fill=DARK, outline=WHITE, w=6, r=10)
+    for i in range(8):
+        x = 360 + i * 40
+        P.rect(x, 200, x + 22, 300, fill=YEL, outline=None, r=3)
+        P.line([(x + 11, 300), (x + 11, 470)], fill=[(255,140,40),(255,255,255),(60,200,90),(60,120,255),(255,255,255),(60,200,90),(255,255,255),(150,90,40)][i], w=8)
+    P.poly([(440, 480), (560, 480), (530, 620), (470, 620)], fill=FILL2, outline=METAL, w=4)
+    P.text(500, 120, sc.get("label", "ETHERNET"), 56, fill=CY)
+    return {"plug": (290, 90, 710, 640), "contacts": (330, 170, 670, 320), "clip": (400, 460, 600, 640), "cable": (380, 560, 620, 1000)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45]}

@@ -72,8 +72,12 @@
 | 66 | The real reason it's called 404 (room 404 at CERN is a myth; 4xx family order; 402 still reserved; 418 teapot) | episodes/ep66_404_room_myth.json |
 | 67 | Why it's called a Trojan horse (a trojan isn't a virus; Troy myth, Virgil's "Greeks bearing gifts", Dan Edwards/NSA, early 1970s, Ken Thompson 1984) | episodes/ep67_why_its_called_trojan_horse.json |
 | 68 | The USB logo is Neptune's trident (circle/square/arrow = any device, designer unknown, Ajay Bhatt, 7 companies, USB 1.0 Jan 1996, SS and battery marks) | episodes/ep68_usb_logo_sea_god_trident.json |
+| 69 | Ethernet is named after the luminiferous ether (Michelson-Morley 1887, Metcalfe & Boggs, Xerox PARC, Alto Aloha Network, May 22 1973 memo, 2.94 Mb/s to 800 Gb/s) | episodes/ep69_ethernet_named_after_ether.json |
+| 70 | Why we "surf" the internet (Jean Armour Polly, Liverpool NY librarian, Apple Library "Information Surfer" mousepad, Wilson Library Bulletin June 1992, popularized not invented, Gutenberg ebook #49) | episodes/ep70_why_we_surf_the_internet.json |
 
-## Priority list (updated 2026-12-16, make these first)
+## Priority list (updated 2026-12-17, make these first)
+
+Dec 17: ep69-70 origin stories (Ethernet's name, "surfing the internet"). New drawing: `rj45` (label; parts plug/contacts/clip/cable); `earth` now takes `label`. Buffer: the Dec 16 Trojan post (AI label ON) was blocked by TikTok as potential spam, so Buffer auto-posting is paused; ep69-70 are for manual posting. The Dec 16 USB post was left in draft.
 
 Dec 16: ep67-68 origin stories (Trojan horse name, USB trident logo). New drawings: `trojan_horse` (mode closed/open/file, file, label; parts horse/head/hatch/wheels/file) and `usb_trident` (mode logo/neptune/ss/battery, hl shapes, label; parts logo/head/circle/square/base, neptune mode: all/neptune/usb). Buffer posting with the AI label on worked on Dec 16 (ep66 sent). Trending: Google Year in Search 2026, GTA 6, Game Awards. Removed done items 2 (Trojan) and 3 (USB trident).
 
