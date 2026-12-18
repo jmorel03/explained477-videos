@@ -74,8 +74,12 @@
 | 68 | The USB logo is Neptune's trident (circle/square/arrow = any device, designer unknown, Ajay Bhatt, 7 companies, USB 1.0 Jan 1996, SS and battery marks) | episodes/ep68_usb_logo_sea_god_trident.json |
 | 69 | Ethernet is named after the luminiferous ether (Michelson-Morley 1887, Metcalfe & Boggs, Xerox PARC, Alto Aloha Network, May 22 1973 memo, 2.94 Mb/s to 800 Gb/s) | episodes/ep69_ethernet_named_after_ether.json |
 | 70 | Why we "surf" the internet (Jean Armour Polly, Liverpool NY librarian, Apple Library "Information Surfer" mousepad, Wilson Library Bulletin June 1992, popularized not invented, Gutenberg ebook #49) | episodes/ep70_why_we_surf_the_internet.json |
+| 71 | Why it's called a cell phone (honeycomb cells, one big tower before, NYC ~12 channels/~600 users/2,000+ waiting 1983, Douglas Ring memo Dec 11 1947 with W. Rae Young's hexagons, channel reuse, handoff, Chicago Oct 1983) | episodes/ep71_why_its_called_a_cell_phone.json |
+| 72 | The hamburger menu icon was never a burger (Norm Cox, Xerox Star 1981, ~16x16 pixels, list of menu items, comeback ~2009 on phones, kebab/meatballs/bento) | episodes/ep72_hamburger_menu_icon.json |
 
-## Priority list (updated 2026-12-17, make these first)
+## Priority list (updated 2026-12-18, make these first)
+
+Dec 18: ep71-72 origin stories (cell phone name, hamburger menu icon). New drawings: `honeycomb` (mode one/cells/handoff, label; parts map/tower/cell) and `menu_icons` (mode hamburger/burger/star/all, label; parts icon, window in star, hamburger in all). Buffer auto-posting still paused (Dec 16 Trojan post spam-blocked with the AI label on), so ep71-72 are for manual posting. Skipped "why it's called a mouse": ep44 already covers it, removed from this list.
 
 Dec 17: ep69-70 origin stories (Ethernet's name, "surfing the internet"). New drawing: `rj45` (label; parts plug/contacts/clip/cable); `earth` now takes `label`. Buffer: the Dec 16 Trojan post (AI label ON) was blocked by TikTok as potential spam, so Buffer auto-posting is paused; ep69-70 are for manual posting. The Dec 16 USB post was left in draft.
 
@@ -89,7 +93,6 @@ Dec 12 update: Buffer metrics. Best recent: EE vs CS 4,313 views, QWERTY 1,757, 
 
 1. Your iPhone has a secret button on the back (Back Tap). A draft exists as episodes/story01_iphone_back_tap.json but is not in the Made table yet
 4. Spotify Wrapped: how it knows your taste (timely in December)
-5. Why it's called a "mouse" (Engelbart team, cord like a tail; verify)
 6. Why the Windows key / Start button exists, or why "Windows" (verify)
 7. What airplane mode actually does (verify Bluetooth first)
 

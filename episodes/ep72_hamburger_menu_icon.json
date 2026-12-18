@@ -1,0 +1,105 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THAT 3-LINE ICON\nWAS NEVER A BURGER",
+ "scenes": [
+  {
+   "draw": "menu_icons",
+   "mode": "hamburger",
+   "label": "MENU",
+   "cam": [
+    "icon"
+   ],
+   "show": "NOT A BURGER",
+   "say": "That three line menu icon was never meant to be a hamburger."
+  },
+  {
+   "draw": "phone",
+   "screen": "=  MENU\n\nHOME\nSETTINGS\nPROFILE",
+   "cam": [
+    "wide"
+   ],
+   "show": "EVERYWHERE",
+   "say": "It's on almost every app and website. Tap it, and a menu slides out."
+  },
+  {
+   "draw": "big_text",
+   "big": "1981",
+   "sub": "XEROX STAR",
+   "say": "It was drawn in nineteen eighty one by a designer named Norm Cox, for the Xerox Star, one of the first computers sold with windows, icons and a mouse."
+  },
+  {
+   "draw": "menu_icons",
+   "mode": "star",
+   "label": "XEROX STAR",
+   "cam": [
+    "wide",
+    "icon"
+   ],
+   "show": "THE FIRST ONE",
+   "say": "Cox needed a symbol for a menu of choices, a lot like what pops up today when you right click."
+  },
+  {
+   "draw": "big_text",
+   "big": "16 x 16",
+   "sub": "PIXELS TO WORK WITH",
+   "say": "He had a tiny space to draw in, about sixteen by sixteen pixels, maybe less. So he kept it dead simple."
+  },
+  {
+   "draw": "monitor",
+   "screen": " OPEN\n COPY\n MOVE",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "A LIST",
+   "say": "Three lines, stacked like the items in a list. The message was simple: there's a list hiding here."
+  },
+  {
+   "draw": "menu_icons",
+   "mode": "burger",
+   "label": "HAMBURGER?",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE NICKNAME",
+   "fx": "shake",
+   "say": "Then people looked at it and saw something else. A bun, a patty, and another bun. The nickname hamburger stuck."
+  },
+  {
+   "draw": "browser",
+   "incognito": false,
+   "url": "m.everysite.com",
+   "title": "=",
+   "cam": [
+    "wide",
+    "url"
+   ],
+   "show": "COMEBACK",
+   "say": "For years it was rare. Then, around two thousand nine, phone screens were tiny, designers needed to hide their menus, and Cox's old icon came back everywhere."
+  },
+  {
+   "draw": "menu_icons",
+   "mode": "all",
+   "cam": [
+    "wide",
+    "hamburger"
+   ],
+   "show": "THE FOOD MENU",
+   "say": "And it brought friends. Three dots stacked up are a kebab. Three dots in a row are meatballs. And a grid of squares is a bento box."
+  },
+  {
+   "draw": "big_text",
+   "big": "MENU",
+   "sub": "NOT A BURGER",
+   "say": "So the most famous food icon on your phone was never food. It was a menu that just happened to look like lunch."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY IS IT CALLED\nA CELL PHONE?",
+ "scenes": [
+  {
+   "draw": "honeycomb",
+   "mode": "cells",
+   "cam": [
+    "cell"
+   ],
+   "show": "HONEYCOMB",
+   "say": "Your cell phone is named after a honeycomb."
+  },
+  {
+   "draw": "honeycomb",
+   "mode": "one",
+   "label": "ONE BIG TOWER",
+   "cam": [
+    "wide",
+    "tower"
+   ],
+   "show": "BEFORE",
+   "say": "Before cell phones, car phones talked to one huge tower in the middle of the city."
+  },
+  {
+   "draw": "big_text",
+   "big": "12",
+   "sub": "CHANNELS FOR NEW YORK CITY",
+   "say": "That tower only had a handful of channels. In nineteen eighty three, New York City had about twelve, shared by around six hundred customers."
+  },
+  {
+   "draw": "big_text",
+   "big": "2,000+",
+   "sub": "ON THE WAITING LIST",
+   "say": "At least two thousand more people were stuck on a waiting list."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> BELL LABS MEMO\n> DEC 11, 1947\n> D. H. RING",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "THE MEMO",
+   "say": "But the fix had been sitting in a memo since December eleventh, nineteen forty seven. Bell Labs engineer Douglas Ring wrote it up, building on an idea from his colleague Rae Young."
+  },
+  {
+   "draw": "honeycomb",
+   "mode": "cells",
+   "label": "CELLS",
+   "cam": [
+    "wide",
+    "cell"
+   ],
+   "show": "THE IDEA",
+   "fx": "shake",
+   "say": "Forget one big tower. Cover the city in lots of small zones, each with its own low power tower. On a map, they look like hexagons, like the cells of a honeycomb."
+  },
+  {
+   "draw": "router",
+   "label": "SAME CHANNELS",
+   "cam": [
+    "wide",
+    "waves"
+   ],
+   "show": "REUSE",
+   "say": "Each tower is weak, so a zone far away can reuse the same channels. Now one city can carry thousands of calls at once."
+  },
+  {
+   "draw": "honeycomb",
+   "mode": "handoff",
+   "label": "HANDOFF",
+   "cam": [
+    "wide"
+   ],
+   "show": "HANDOFF",
+   "say": "And when you drive from one cell into the next, your call is handed off to the next tower without hanging up."
+  },
+  {
+   "draw": "brick_phone",
+   "screen": "CHICAGO\n1983",
+   "label": "OCT 1983",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "FINALLY",
+   "say": "But the tech took decades to catch up. America's first commercial cellular service didn't launch until October nineteen eighty three, in Chicago."
+  },
+  {
+   "draw": "big_text",
+   "big": "CELLULAR",
+   "sub": "= MADE OF CELLS",
+   "say": "Cellular just means made of cells. Cellular phone became cell phone."
+  },
+  {
+   "draw": "phone",
+   "screen": "5G\nCELL 4 > CELL 5",
+   "cam": [
+    "wide"
+   ],
+   "show": "RIGHT NOW",
+   "say": "And right now, your phone is still hopping from cell to cell, like a bee across a honeycomb."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

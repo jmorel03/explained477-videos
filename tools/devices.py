@@ -1276,7 +1276,91 @@ def rj45(P, t, sc):
     P.text(500, 120, sc.get("label", "ETHERNET"), 56, fill=CY)
     return {"plug": (290, 90, 710, 640), "contacts": (330, 170, 670, 320), "clip": (400, 460, 600, 640), "cable": (380, 560, 620, 1000)}
 
+def honeycomb(P, t, sc):
+    """Cell network. mode one (one big city tower), cells (hexagon grid, a tower per cell), handoff (a car's call passes cell to cell). label; parts map/tower/cell."""
+    mode = sc.get("mode", "cells")
+    def tower(x, y, s, col):
+        P.line([(x - 22 * s, y + 60 * s), (x, y - 40 * s), (x + 22 * s, y + 60 * s)], fill=col, w=6 * s)
+        P.line([(x - 14 * s, y + 25 * s), (x + 14 * s, y + 25 * s)], fill=col, w=4 * s)
+        P.circle(x, y - 46 * s, 9 * s, fill=col, outline=None)
+    if mode == "one":
+        P.rect(90, 120, 910, 860, fill=FILL, outline=(40, 90, 70), w=4, r=20)
+        for k in range(4):
+            f = (t * 0.4 + k / 4) % 1; r = 40 + 420 * f
+            P.circle(500, 470, r, outline=CY if f < 0.7 else (40, 110, 140), w=6)
+        tower(500, 470, 2.4, YEL)
+        for i, (x, y) in enumerate([(220, 230), (780, 260), (250, 720), (760, 700), (380, 300), (640, 640)]):
+            busy = i < 2 or blink(t, 1, i * 0.3)
+            P.rect(x - 18, y - 30, x + 18, y + 30, fill=DARK, outline=RED if not busy else GREEN, w=4, r=6)
+        if sc.get("label"): P.text(500, 930, sc["label"], 54, fill=YEL)
+        return {"map": (60, 90, 940, 900), "tower": (360, 300, 640, 640), "cell": (260, 200, 740, 740)}
+    R = 105; w = R * math.sqrt(3)
+    cols = [CY, YEL, GREEN]
+    centers = []
+    for row in range(-2, 3):
+        for c in range(-2, 3):
+            x = 500 + c * w + (w / 2 if row % 2 else 0); y = 470 + row * R * 1.5
+            if 60 < x < 940 and 70 < y < 880: centers.append((x, y, (c + row * 2) % 3 if row % 2 == 0 else (c + row * 2 + 1) % 3))
+    carx = 150 + (t * 110) % 700
+    for (x, y, k) in centers:
+        pts = [(x + R * math.cos(math.radians(60 * i + 30)), y + R * math.sin(math.radians(60 * i + 30))) for i in range(6)]
+        on = mode == "handoff" and abs(x - carx) < w / 2 and abs(y - 470) < R
+        P.poly(pts, fill=FILL2 if on else FILL, outline=cols[k] if mode == "cells" else (YEL if on else (60, 120, 100)), w=5)
+        tower(x, y, 0.8, cols[k] if mode == "cells" else METAL)
+    if mode == "handoff":
+        P.rect(carx - 40, 500, carx + 40, 540, fill=RED, outline=WHITE, w=4, r=10)
+    if sc.get("label"): P.text(500, 945, sc["label"], 54, fill=YEL)
+    return {"map": (40, 40, 960, 960), "cell": (500 - w, 470 - R * 1.4, 500 + w, 470 + R * 1.4), "tower": (400, 380, 600, 560)}
+
+def menu_icons(P, t, sc):
+    """The three-line menu icon and its food-named cousins. mode hamburger (icon), burger (icon becomes a burger), star (on a 1981 window), all (hamburger, kebab, meatballs, bento). label; parts icon."""
+    mode = sc.get("mode", "hamburger")
+    def ham(cx, cy, s, col):
+        for k in (-1, 0, 1): P.rect(cx - 120 * s, cy + k * 80 * s - 18 * s, cx + 120 * s, cy + k * 80 * s + 18 * s, fill=col, outline=None, r=16 * s)
+    if mode == "all":
+        items = [(280, 270, "HAMBURGER"), (720, 270, "KEBAB"), (280, 700, "MEATBALLS"), (720, 700, "BENTO")]
+        for i, (x, y, name) in enumerate(items):
+            lit = int(t * 1.2) % 4 == i
+            P.rect(x - 170, y - 170, x + 170, y + 130, fill=FILL, outline=YEL if lit else METAL, w=6, r=24)
+            col = YEL if lit else CY
+            if i == 0: ham(x, y - 30, 0.8, col)
+            if i == 1:
+                for k in (-1, 0, 1): P.circle(x, y - 30 + k * 70, 24, fill=col, outline=None)
+            if i == 2:
+                for k in (-1, 0, 1): P.circle(x + k * 80, y - 30, 24, fill=col, outline=None)
+            if i == 3:
+                for a in (-1, 0, 1):
+                    for b in (-1, 0, 1): P.rect(x + a * 60 - 20, y - 30 + b * 60 - 20, x + a * 60 + 20, y - 30 + b * 60 + 20, fill=col, outline=None, r=4)
+            P.text(x, y + 175, name, 40, fill=col)
+        return {"icon": (80, 80, 920, 920), "hamburger": (90, 80, 470, 470)}
+    if mode == "star":
+        P.rect(120, 160, 880, 820, fill=FILL, outline=METAL, w=6, r=6)
+        P.rect(120, 160, 880, 250, fill=FILL2, outline=METAL, w=6)
+        P.text(300, 205, "DOCUMENT", 40, fill=WHITE)
+        ham(800, 205, 0.22, YEL if blink(t, 1.5) else CY)
+        for k in range(6): P.line([(180, 310 + k * 70), (180 + (520 if k % 3 else 640), 310 + k * 70)], fill=(60, 120, 100), w=10)
+        if (t % 3) > 1:
+            P.rect(600, 250, 860, 520, fill=DARK, outline=YEL, w=5, r=8)
+            for k, m in enumerate(["OPEN", "COPY", "MOVE", "DELETE"]): P.text(620, 290 + k * 62, m, 36, fill=CY, anchor="lm")
+        if sc.get("label"): P.text(500, 920, sc["label"], 54, fill=YEL)
+        return {"icon": (700, 160, 900, 540), "window": (100, 140, 900, 840)}
+    if mode == "burger":
+        f = min(1, max(0, (t - 0.6) / 1.2))
+        bun = tuple(int(CY[i] + (c - CY[i]) * f) for i, c in enumerate((220, 150, 70)))
+        meat = tuple(int(CY[i] + (c - CY[i]) * f) for i, c in enumerate((120, 60, 40)))
+        P.rect(260, 260 - 50 * f, 740, 330, fill=bun, outline=None, r=int(18 + 60 * f))
+        P.rect(260, 440, 740, 520, fill=meat, outline=None, r=18)
+        if f > 0.5: P.rect(240, 410, 760, 440, fill=(80, 200, 80), outline=None, r=10)
+        P.rect(260, 630, 740, 700 + 30 * f, fill=bun, outline=None, r=int(18 + 20 * f))
+        if sc.get("label"): P.text(500, 880, sc["label"], 56, fill=YEL)
+        return {"icon": (200, 160, 800, 780)}
+    pulse = 1 + 0.04 * math.sin(t * 4)
+    P.rect(220, 220, 780, 720, fill=FILL, outline=METAL, w=6, r=40)
+    ham(500, 470, 1.4 * pulse, CY)
+    if sc.get("label"): P.text(500, 880, sc["label"], 56, fill=YEL)
+    return {"icon": (180, 180, 820, 760)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons]}
