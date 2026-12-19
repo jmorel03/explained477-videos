@@ -1360,7 +1360,91 @@ def menu_icons(P, t, sc):
     if sc.get("label"): P.text(500, 880, sc["label"], 56, fill=YEL)
     return {"icon": (180, 180, 820, 760)}
 
+def bits_row(P, t, sc):
+    """Bits and bytes. mode bits (row of n flipping 0/1 boxes), word (BITE with the I swapped for a Y; swap true/false/"anim"), nibble (8 bits, left half lit). n, label; parts row/bit/half/word."""
+    mode = sc.get("mode", "bits")
+    if mode == "word":
+        x0 = 230
+        for i, ch in enumerate("BITE"):
+            x = x0 + i * 180
+            if ch == "I":
+                sw = sc.get("swap", "anim"); swap = (t % 3) > 1.0 if sw == "anim" else bool(sw)
+                P.text(x, 500, "I", 220, fill=(90, 110, 100) if swap else WHITE)
+                if swap:
+                    P.line([(x - 70, 600), (x + 70, 400)], fill=RED, w=14)
+                    P.text(x, 250, "Y", 220, fill=YEL)
+            else:
+                P.text(x, 500, ch, 220, fill=WHITE)
+        if sc.get("label"): P.text(500, 820, sc["label"], 56, fill=CY)
+        return {"word": (100, 130, 900, 650), "bit": (300, 130, 520, 650), "row": (80, 100, 920, 900)}
+    n = int(sc.get("n", 8)); bw = min(100, 820 / n); gap = bw * 0.15
+    total = n * bw + (n - 1) * gap; x0 = 500 - total / 2; y0 = 420; y1 = y0 + bw * 1.5
+    for i in range(n):
+        x = x0 + i * (bw + gap)
+        v = int((math.sin(i * 2.3 + int(t * 2) * 1.7) + 1) * 10) % 2
+        lit = mode == "nibble" and i < n // 2
+        P.rect(x, y0, x + bw, y1, fill=FILL2 if lit else FILL, outline=YEL if lit else GREEN, w=5, r=10)
+        P.text(x + bw / 2, (y0 + y1) / 2, str(v), bw * 0.8, fill=YEL if lit else WHITE)
+    if mode == "nibble":
+        P.line([(x0, y1 + 40), (x0 + total / 2 - gap / 2, y1 + 40)], fill=YEL, w=8)
+        P.text(x0 + total / 4, y1 + 100, "4 BITS", 48, fill=YEL)
+    if sc.get("label"): P.text(x0 + total / 4 if mode == "nibble" else 500, 250, sc["label"], 64, fill=CY)
+    return {"row": (x0 - 60, 170, x0 + total + 60, y1 + 160), "bit": (x0 - 40, y0 - 80, x0 + bw + 40, y1 + 80),
+            "half": (x0 - 40, y0 - 120, x0 + total / 2 + 40, y1 + 160), "word": (x0 - 60, 170, x0 + total + 60, y1 + 160)}
+
+def carbon_copy(P, t, sc):
+    """Carbon copies. mode stack (top sheet, carbon sheet, copy; a pen writes on both), letter (typed letter with a cc: line), email (compose window To/Cc/Bcc, hl lights a field). label; parts top/carbon/copy/pen (stack), letter/cc (letter), to/cc/bcc/window (email)."""
+    mode = sc.get("mode", "stack")
+    if mode == "email":
+        P.rect(80, 120, 920, 880, fill=FILL, outline=METAL, w=6, r=16)
+        P.rect(80, 120, 920, 200, fill=FILL2, outline=METAL, w=6, r=16)
+        P.text(130, 160, "NEW MESSAGE", 36, fill=WHITE, anchor="lm")
+        hl = sc.get("hl", "")
+        rows = {}
+        for i, (k, v) in enumerate([("To", "boss@work.com"), ("Cc", "team@work.com"), ("Bcc", "hr@work.com")]):
+            y = 250 + i * 100
+            on = hl.lower() == k.lower() and blink(t, 1.2)
+            P.rect(110, y - 40, 890, y + 40, fill=FILL2 if on else DARK, outline=YEL if hl.lower() == k.lower() else (60, 90, 80), w=4, r=8)
+            P.text(140, y, k + ":", 38, fill=YEL if hl.lower() == k.lower() else CY, anchor="lm")
+            P.text(300, y, v, 34, fill=WHITE, anchor="lm")
+            rows[k.lower()] = (100, y - 70, 900, y + 70)
+        for j in range(4): P.rect(130, 580 + j * 60, 870 - (j * 90) % 300, 600 + j * 60, fill=(40, 70, 60), outline=None, r=6)
+        if sc.get("label"): P.text(500, 945, sc["label"], 54, fill=YEL)
+        rows["window"] = (60, 100, 940, 900)
+        return rows
+    if mode == "letter":
+        P.rect(220, 90, 780, 910, fill=(235, 232, 220), outline=METAL, w=4, r=6)
+        P.text(270, 160, "Dear Sir,", 30, fill=(30, 30, 30), anchor="lm")
+        for j in range(8): P.rect(270, 220 + j * 50, 730 - (j * 70) % 200, 236 + j * 50, fill=(120, 120, 120), outline=None, r=4)
+        P.text(270, 680, "Yours truly,", 30, fill=(30, 30, 30), anchor="lm")
+        P.text(270, 740, "J. Smith", 30, fill=(30, 30, 30), anchor="lm")
+        P.text(270, 840, "cc: A. Jones", 34, fill=(200, 40, 40) if blink(t, 1) else (30, 30, 30), anchor="lm")
+        if sc.get("label"): P.text(500, 50, sc["label"], 50, fill=YEL)
+        return {"letter": (180, 60, 820, 940), "cc": (230, 780, 650, 900)}
+    # stack: three sheets fanned out, pen writing; strokes appear on top (blue) and copy (black)
+    sheets = [("copy", 640, (235, 232, 220)), ("carbon", 420, (25, 25, 30)), ("top", 200, (245, 245, 240))]
+    parts = {}
+    prog = (t * 0.35) % 1
+    for name, y, col in sheets:
+        x0, x1 = 250, 830
+        P.poly([(x0, y), (x1, y), (x1 - 80, y + 190), (x0 - 80, y + 190)], fill=col, outline=METAL if name != "carbon" else CY, w=4)
+        if name != "carbon":
+            ink = (40, 70, 200) if name == "top" else (20, 20, 20)
+            for j in range(3):
+                f = max(0, min(1, prog * 3 - j))
+                if f > 0:
+                    ys = y + 50 + j * 45; xs = x0 + 10 - (ys - y) * 0.42
+                    pts = [(xs + k * 12, ys + 10 * math.sin(k * 1.3)) for k in range(int(40 * f) + 1)]
+                    if len(pts) > 1: P.line(pts, fill=ink, w=4)
+        parts[name] = (x0 - 120, y - 40, x1 + 40, y + 230)
+    j = min(2, int(prog * 3)); f = prog * 3 - j
+    ys = 200 + 50 + j * 45; xs = 260 - (ys - 200) * 0.42 + 40 * f * 12
+    P.line([(xs, ys), (xs + 70, ys - 200)], fill=YEL, w=14); P.circle(xs, ys, 8, fill=YEL, outline=None)
+    parts["pen"] = (xs - 100, ys - 260, xs + 180, ys + 60)
+    if sc.get("label"): P.text(500, 910, sc["label"], 54, fill=YEL)
+    return parts
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy]}

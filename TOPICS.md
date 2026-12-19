@@ -76,8 +76,12 @@
 | 70 | Why we "surf" the internet (Jean Armour Polly, Liverpool NY librarian, Apple Library "Information Surfer" mousepad, Wilson Library Bulletin June 1992, popularized not invented, Gutenberg ebook #49) | episodes/ep70_why_we_surf_the_internet.json |
 | 71 | Why it's called a cell phone (honeycomb cells, one big tower before, NYC ~12 channels/~600 users/2,000+ waiting 1983, Douglas Ring memo Dec 11 1947 with W. Rae Young's hexagons, channel reuse, handoff, Chicago Oct 1983) | episodes/ep71_why_its_called_a_cell_phone.json |
 | 72 | The hamburger menu icon was never a burger (Norm Cox, Xerox Star 1981, ~16x16 pixels, list of menu items, comeback ~2009 on phones, kebab/meatballs/bento) | episodes/ep72_hamburger_menu_icon.json |
+| 73 | Why byte is spelled with a y (Werner Buchholz, IBM Stretch 1956, respelled bite to avoid mutation to bit, first 1-6 bits, 8 bits with System/360 1964, nibble/nybble) | episodes/ep73_why_byte_has_a_y.json |
+| 74 | What CC in email stands for (carbon copy, not courtesy copy; Ralph Wedgwood 1806 patent, stylographic writer for the blind; typed cc: line; BCC predates email; kept in 1970s email headers) | episodes/ep74_what_cc_means_in_email.json |
 
-## Priority list (updated 2026-12-18, make these first)
+## Priority list (updated 2026-12-19, make these first)
+
+Dec 19: ep73-74 origin stories (byte's y, email CC). New drawings: `bits_row` (mode bits/word/nibble, n, swap, label; parts row/bit/half/word) and `carbon_copy` (mode stack/letter/email, hl to/cc/bcc, label; parts top/carbon/copy/pen, letter/cc, to/cc/bcc/window). Buffer auto-posting still paused (Dec 16 Trojan post spam-blocked with the AI label on), so ep73-74 are for manual posting. Future origin-story ideas: why it's called a pixel, why Ctrl+Z/X/C/V use those letters, why the Wi-Fi/Bluetooth symbols look the way they do, what "Fwd"/"Re:" came from.
 
 Dec 18: ep71-72 origin stories (cell phone name, hamburger menu icon). New drawings: `honeycomb` (mode one/cells/handoff, label; parts map/tower/cell) and `menu_icons` (mode hamburger/burger/star/all, label; parts icon, window in star, hamburger in all). Buffer auto-posting still paused (Dec 16 Trojan post spam-blocked with the AI label on), so ep71-72 are for manual posting. Skipped "why it's called a mouse": ep44 already covers it, removed from this list.
 

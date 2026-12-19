@@ -1,0 +1,124 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY IS BYTE\nSPELLED WITH A Y?",
+ "scenes": [
+  {
+   "draw": "bits_row",
+   "mode": "word",
+   "label": "BYTE",
+   "cam": [
+    "word"
+   ],
+   "show": "ON PURPOSE",
+   "say": "Byte is misspelled on purpose.",
+   "swap": true
+  },
+  {
+   "draw": "bits_row",
+   "mode": "bits",
+   "label": "BITS",
+   "cam": [
+    "wide",
+    "bit"
+   ],
+   "show": "ONE BIT",
+   "say": "A bit is the smallest piece of data a computer has. A single one or zero."
+  },
+  {
+   "draw": "big_text",
+   "big": "1956",
+   "sub": "IBM STRETCH",
+   "say": "In nineteen fifty six, IBM was designing a supercomputer called Stretch, and an engineer named Werner Buchholz needed a word for a group of bits."
+  },
+  {
+   "draw": "room_computer",
+   "cam": [
+    "wide"
+   ],
+   "show": "STRETCH",
+   "say": "Stretch was IBM's first supercomputer built with transistors, and it could work on small chunks of bits, like one character of text at a time."
+  },
+  {
+   "draw": "bits_row",
+   "mode": "word",
+   "label": "A BITE OF DATA",
+   "cam": [
+    "wide"
+   ],
+   "show": "A BITE",
+   "say": "So he called the chunk a bite. A bite of data. A mouthful of bits.",
+   "swap": false
+  },
+  {
+   "draw": "keyboard",
+   "press": [
+    "B",
+    "I",
+    "T",
+    "E"
+   ],
+   "cam": [
+    "wide"
+   ],
+   "show": "ONE TYPO",
+   "fx": "shake",
+   "say": "But bite with an I was way too close to bit. Drop one letter by accident, and a bite turns into a bit."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> BITE ?\n> BIT  ?\n> BYTE !",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "THE FIX",
+   "say": "So he swapped the I for a Y. Byte. It sounds exactly the same, but you can't mix it up with bit."
+  },
+  {
+   "draw": "bits_row",
+   "mode": "bits",
+   "n": 6,
+   "label": "6 BITS",
+   "cam": [
+    "wide",
+    "row"
+   ],
+   "show": "NOT ALWAYS 8",
+   "say": "Here's the twist. A byte wasn't always eight bits. Buchholz first described it as anywhere from one to six bits."
+  },
+  {
+   "draw": "big_text",
+   "big": "8 BITS",
+   "sub": "IBM SYSTEM/360, 1964",
+   "say": "The eight bit byte became the standard with IBM's System three sixty in nineteen sixty four, and the rest of the industry followed."
+  },
+  {
+   "draw": "bits_row",
+   "mode": "nibble",
+   "label": "NIBBLE",
+   "cam": [
+    "half"
+   ],
+   "show": "HALF A BYTE",
+   "say": "And engineers kept the food joke going. Half a byte, just four bits, is called a nibble. Sometimes it's even spelled with a Y."
+  },
+  {
+   "draw": "phone",
+   "screen": "STORAGE\n\n128 GB\nUSED: 97 GB",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "BILLIONS",
+   "say": "So every gigabyte on your phone is about a billion little bites of data, spelled wrong on purpose."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

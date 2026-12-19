@@ -1,0 +1,114 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHAT DOES CC\nACTUALLY STAND FOR?",
+ "scenes": [
+  {
+   "draw": "carbon_copy",
+   "mode": "email",
+   "hl": "cc",
+   "cam": [
+    "cc"
+   ],
+   "show": "CARBON COPY",
+   "say": "The C C in your email stands for carbon copy."
+  },
+  {
+   "draw": "big_text",
+   "big": "COURTESY COPY?",
+   "sub": "A MYTH",
+   "say": "Not courtesy copy. That meaning was made up later. The real one comes from a sheet of paper covered in ink."
+  },
+  {
+   "draw": "carbon_copy",
+   "mode": "stack",
+   "cam": [
+    "wide",
+    "carbon"
+   ],
+   "show": "THE TRICK",
+   "say": "Before computers, if you wanted two copies of a letter, you put a thin sheet coated in dark ink between two pieces of paper."
+  },
+  {
+   "draw": "floppy_35",
+   "cam": [
+    "wide"
+   ],
+   "show": "NO PRINTERS",
+   "say": "No printers, no copy machines. Just pressure."
+  },
+  {
+   "draw": "carbon_copy",
+   "mode": "stack",
+   "label": "CARBON COPY",
+   "cam": [
+    "top",
+    "copy"
+   ],
+   "show": "WRITE ONCE",
+   "say": "Press down on the top page, and the ink sheet stamps every stroke onto the page below. Write once, get two."
+  },
+  {
+   "draw": "big_text",
+   "big": "1806",
+   "sub": "FIRST PATENT",
+   "say": "The first patent for it went to an English inventor named Ralph Wedgwood, in eighteen oh six."
+  },
+  {
+   "draw": "carbon_copy",
+   "mode": "stack",
+   "label": "NO INK TO SPILL",
+   "cam": [
+    "wide",
+    "top"
+   ],
+   "show": "FOR THE BLIND",
+   "fx": "shake",
+   "say": "And he wasn't building it for offices. His stylographic writer was made to help blind people write, using a metal stylus, with no ink pot to knock over."
+  },
+  {
+   "draw": "carbon_copy",
+   "mode": "letter",
+   "cam": [
+    "wide",
+    "cc"
+   ],
+   "show": "THE CC LINE",
+   "say": "Then typewriters took over offices. Typists rolled carbon sheets in behind the page, and at the bottom of a letter they typed C C, and the names of everyone getting a copy."
+  },
+  {
+   "draw": "big_text",
+   "big": "BCC",
+   "sub": "BLIND CARBON COPY",
+   "say": "B C C is older than email too. It's a blind carbon copy: someone got a copy, but their name was left off the original, so nobody else knew."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> MAIL HEADERS\n> To:\n> Cc:\n> Bcc:",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "1970s",
+   "say": "When engineers wrote the first email rules in the nineteen seventies, they kept both names, even though there wasn't a sheet of carbon anywhere."
+  },
+  {
+   "draw": "carbon_copy",
+   "mode": "email",
+   "hl": "bcc",
+   "cam": [
+    "window",
+    "bcc"
+   ],
+   "show": "STILL HERE",
+   "say": "So every time you hit C C or B C C, you're using a leftover from a world of paper, typewriters and ink. Just like the floppy disk save icon."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
