@@ -1,0 +1,119 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "RE: IN YOUR EMAIL\nDOESN'T MEAN REPLY",
+ "scenes": [
+  {
+   "draw": "reply_subject",
+   "mode": "reply",
+   "cam": [
+    "subject"
+   ],
+   "show": "NOT REPLY",
+   "say": "The Re in your email replies doesn't stand for reply.",
+   "tts": "The ree in your email replies doesn't stand for reply."
+  },
+  {
+   "draw": "big_text",
+   "big": "REGARDING?",
+   "sub": "ALSO NO",
+   "say": "And it's not short for regarding, either. It isn't short for any English word at all."
+  },
+  {
+   "draw": "reply_subject",
+   "mode": "latin",
+   "label": "LATIN",
+   "cam": [
+    "word"
+   ],
+   "show": "IT'S LATIN",
+   "fx": "shake",
+   "say": "It's Latin. Re comes from in re, which means in the matter of. Res is the Latin word for thing.",
+   "tts": "It's Latin. Ree comes from in ree, which means in the matter of. Reez is the Latin word for thing."
+  },
+  {
+   "draw": "big_text",
+   "big": "1707",
+   "sub": "IN THE OXFORD DICTIONARY",
+   "say": "Lawyers used it for centuries. The Oxford English Dictionary has re, meaning about, as far back as seventeen oh seven.",
+   "tts": "Lawyers used it for centuries. The Oxford English Dictionary has ree, meaning about, as far back as seventeen oh seven."
+  },
+  {
+   "draw": "carbon_copy",
+   "mode": "letter",
+   "label": "RE: YOUR ORDER",
+   "cam": [
+    "wide",
+    "letter"
+   ],
+   "show": "OFFICE LETTERS",
+   "say": "From there it moved into business letters and office memos, as a label for the topic. Re, your order. Re, the meeting.",
+   "tts": "From there it moved into business letters and office memos, as a label for the topic. Ree, your order. Ree, the meeting."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "> Subject: Lunch\n> Re: Lunch",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "EMAIL ARRIVES",
+   "say": "Email borrowed that old office habit, and now your mail app sticks it in front of the subject every time you hit reply."
+  },
+  {
+   "draw": "big_text",
+   "big": "RFC 5322",
+   "sub": "THE EMAIL RULEBOOK",
+   "say": "It's even written into the official email standard. The rulebook from two thousand eight calls Re an abbreviation of the Latin in re.",
+   "tts": "It's even written into the official email standard. The rulebook from two thousand eight calls ree an abbreviation of the Latin in ree."
+  },
+  {
+   "draw": "reply_subject",
+   "mode": "chain",
+   "cam": [
+    "chain"
+   ],
+   "show": "RE: RE: RE:",
+   "say": "That same rulebook says to use it only once. So every long thread that piles up Re, Re, Re is breaking the rules.",
+   "tts": "That same rulebook says to use it only once. So every long thread that piles up ree, ree, ree is breaking the rules."
+  },
+  {
+   "draw": "reply_subject",
+   "mode": "langs",
+   "cam": [
+    "langs"
+   ],
+   "show": "OTHER LANGUAGES",
+   "say": "Other languages use their own words. German Outlook writes A W, for Antwort. Swedish uses S V, for svar, and Finnish uses V S, for vastaus. Each one just means answer.",
+   "tts": "Other languages use their own words. German Outlook writes A W, for antvort. Swedish uses S V, for svar, and Finnish uses V S, for vastaus. Each one just means answer."
+  },
+  {
+   "draw": "reply_subject",
+   "mode": "reply",
+   "subject": "AW: SV: Budget",
+   "cam": [
+    "wide",
+    "subject"
+   ],
+   "show": "MIXED UP",
+   "say": "Which is why an email thread between offices in different countries can end up as a pile of letters nobody can read."
+  },
+  {
+   "draw": "reply_subject",
+   "mode": "latin",
+   "label": "STILL HERE",
+   "cam": [
+    "wide"
+   ],
+   "show": "OLDER THAN EMAIL",
+   "say": "So every time you hit reply, your inbox quietly adds a bit of Latin that lawyers were using hundreds of years before computers."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

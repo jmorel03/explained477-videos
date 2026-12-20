@@ -1,0 +1,144 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "PIXEL IS TWO WORDS\nGLUED TOGETHER",
+ "scenes": [
+  {
+   "draw": "pixel_grid",
+   "mode": "photo",
+   "n": 14,
+   "cam": [
+    "face"
+   ],
+   "show": "PIX + EL",
+   "say": "Pixel is a made-up word, glued together from two others."
+  },
+  {
+   "draw": "pixel_grid",
+   "mode": "word",
+   "cam": [
+    "pix"
+   ],
+   "show": "PIX",
+   "say": "The first half is pix, old Hollywood slang for pictures, straight out of Variety magazine headlines."
+  },
+  {
+   "draw": "pixel_grid",
+   "mode": "word",
+   "cam": [
+    "el",
+    "word"
+   ],
+   "show": "EL = ELEMENT",
+   "say": "The second half, el, means element. Together: picture element, the tiny dot every screen is built from."
+  },
+  {
+   "draw": "pixel_grid",
+   "mode": "zoom",
+   "label": "ONE PIXEL",
+   "cam": [
+    "grid",
+    "cell"
+   ],
+   "show": "ZOOM IN",
+   "say": "Zoom in far enough on any photo, and it's just a grid of little squares, each one a single color."
+  },
+  {
+   "draw": "big_text",
+   "big": "1965",
+   "sub": "FIRST IN PRINT",
+   "say": "The word first showed up in print in nineteen sixty five, in two papers by Fred Billingsley, an engineer at NASA's Jet Propulsion Laboratory."
+  },
+  {
+   "draw": "big_text",
+   "big": "WHO MADE IT UP?",
+   "sub": "NOBODY KNOWS",
+   "fx": "shake",
+   "say": "But he didn't invent it. He got it from a coworker, Keith McFarland, who had no idea where it came from."
+  },
+  {
+   "draw": "bits_row",
+   "mode": "bits",
+   "n": 6,
+   "label": "PIXEL VS PEL",
+   "cam": [
+    "row"
+   ],
+   "show": "THE RIVAL",
+   "say": "It even had a rival. I B M and A T and T called them pels. Over time, pixel won."
+  },
+  {
+   "draw": "room_computer",
+   "cam": [
+    "wide"
+   ],
+   "show": "1957",
+   "say": "And the pixel itself is older than the word. In nineteen fifty seven, Russell Kirsch scanned a photo into a computer called SEAC, at the National Bureau of Standards.",
+   "tts": "And the pixel itself is older than the word. In nineteen fifty seven, Russell Kirsch scanned a photo into a computer called seeack, at the National Bureau of Standards."
+  },
+  {
+   "draw": "pixel_grid",
+   "mode": "photo",
+   "n": 176,
+   "label": "WALDEN, 3 MONTHS",
+   "cam": [
+    "wide",
+    "face"
+   ],
+   "show": "FIRST SCAN",
+   "say": "It was a picture of his three month old son, Walden, and it's known as the first digital image ever scanned."
+  },
+  {
+   "draw": "bars",
+   "title": "PIXELS",
+   "log": true,
+   "items": [
+    [
+     "KIRSCH, 1957",
+     30976,
+     "31 THOUSAND"
+    ],
+    [
+     "PHONE PHOTO",
+     12000000,
+     "12 MILLION"
+    ]
+   ],
+   "cam": [
+    "all"
+   ],
+   "show": "THEN VS NOW",
+   "say": "It was one hundred seventy six pixels wide, about thirty one thousand in total. A phone photo today has twelve million or more."
+  },
+  {
+   "draw": "pixel_grid",
+   "mode": "shapes",
+   "label": "KIRSCH, 2010",
+   "cam": [
+    "square",
+    "split"
+   ],
+   "show": "HIS REGRET",
+   "fx": "shake",
+   "say": "Decades later, Kirsch said making pixels square was something very foolish that everyone in the world has been suffering from ever since."
+  },
+  {
+   "draw": "pixel_grid",
+   "mode": "photo",
+   "n": 40,
+   "grow": true,
+   "cam": [
+    "grid"
+   ],
+   "show": "STILL SQUARE",
+   "say": "So those little squares on your screen are a choice from nineteen fifty seven, with a name nobody can trace."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

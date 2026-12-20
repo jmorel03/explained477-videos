@@ -1444,7 +1444,112 @@ def carbon_copy(P, t, sc):
     if sc.get("label"): P.text(500, 910, sc["label"], 54, fill=YEL)
     return parts
 
+def _baby(u, v):
+    """Brightness 0..1 of a simple head-and-shoulders portrait at unit coords u,v (0..1)."""
+    b = 0.12
+    hx, hy = (u - 0.5) / 0.26, (v - 0.40) / 0.30
+    if hx * hx + hy * hy < 1:
+        b = 0.85 - 0.25 * max(0, hx)
+        for ex in (0.41, 0.59):
+            if ((u - ex) / 0.05) ** 2 + ((v - 0.37) / 0.03) ** 2 < 1: b = 0.15
+        if ((u - 0.5) / 0.08) ** 2 + ((v - 0.53) / 0.025) ** 2 < 1: b = 0.35
+    if v > 0.72 and abs(u - 0.5) < 0.22 + (v - 0.72) * 1.4: b = max(b, 0.55)
+    if ((u - 0.5) / 0.30) ** 2 + ((v - 0.17) / 0.10) ** 2 < 1 and v < 0.2: b = 0.3
+    return b
+
+def pixel_grid(P, t, sc):
+    """Pixels. mode photo (portrait sampled on an n x n grid; grow: resolution builds up), zoom (a few huge square pixels, one lit), word (PIX + EL = PIXEL), shapes (square vs split pixels). label; parts grid/cell/face (photo, zoom), word/pix/el (word), square/split (shapes)."""
+    mode = sc.get("mode", "photo")
+    lab = sc.get("label")
+    if mode == "word":
+        P.text(280, 300, "PIX", 150, fill=CY); P.text(500, 300, "+", 120, fill=METAL); P.text(700, 300, "EL", 150, fill=YEL)
+        P.text(280, 420, "PICTURES", 40, fill=METAL); P.text(700, 420, "ELEMENT", 40, fill=METAL)
+        on = (t % 2.4) > 0.6
+        P.text(500, 620, "PIXEL", 190 if on else 170, fill=WHITE if on else (120, 140, 130))
+        if lab: P.text(500, 850, lab, 54, fill=YEL)
+        return {"word": (80, 180, 920, 760), "pix": (120, 180, 440, 470), "el": (560, 180, 840, 470)}
+    if mode == "shapes":
+        for k, (x0, split) in enumerate([(130, False), (560, True)]):
+            c = 310
+            P.rect(x0, 280, x0 + c, 280 + c, fill=(130, 140, 135), outline=GREEN, w=6)
+            if split:
+                P.poly([(x0, 280), (x0 + c, 280), (x0, 280 + c)], fill=(235, 240, 236), outline=YEL, w=6)
+            P.text(x0 + c / 2, 680, "SQUARE" if not split else "SPLIT", 52, fill=CY if not split else YEL)
+        if lab: P.text(500, 160, lab, 54, fill=YEL)
+        return {"square": (90, 200, 480, 760), "split": (520, 200, 910, 760)}
+    if mode == "zoom":
+        n = 4; c = 180; x0 = 500 - n * c / 2; y0 = 500 - n * c / 2
+        lit = int(t * 1.5) % (n * n)
+        for r in range(n):
+            for q in range(n):
+                g = int(255 * _baby(0.3 + q * 0.12, 0.3 + r * 0.12)); col = (g, g, g)
+                P.rect(x0 + q * c, y0 + r * c, x0 + (q + 1) * c, y0 + (r + 1) * c, fill=col, outline=YEL if r * n + q == lit else DARK, w=10 if r * n + q == lit else 4)
+        if lab: P.text(500, 900, lab, 54, fill=YEL)
+        return {"grid": (x0 - 40, y0 - 40, x0 + n * c + 40, y0 + n * c + 120), "cell": (x0 - 30, y0 - 30, x0 + c + 30, y0 + c + 30), "face": (x0 - 40, y0 - 40, x0 + n * c + 40, y0 + n * c + 40)}
+    n = int(sc.get("n", 24))
+    if sc.get("grow"): n = max(4, min(n, 4 + int(t * 10)))
+    S = 720; c = S / n; x0 = 500 - S / 2; y0 = 470 - S / 2
+    P.rect(x0 - 16, y0 - 16, x0 + S + 16, y0 + S + 16, fill=DARK, outline=METAL, w=6, r=8)
+    for r in range(n):
+        for q in range(n):
+            g = int(235 * _baby((q + 0.5) / n, (r + 0.5) / n)) + 10
+            P.rect(x0 + q * c, y0 + r * c, x0 + (q + 1) * c, y0 + (r + 1) * c, fill=(g, g, g), outline=None)
+    if n <= 40:
+        for k in range(n + 1):
+            P.line([(x0 + k * c, y0), (x0 + k * c, y0 + S)], fill=(30, 70, 50), w=1)
+            P.line([(x0, y0 + k * c), (x0 + S, y0 + k * c)], fill=(30, 70, 50), w=1)
+    if lab: P.text(500, 910, lab, 54, fill=YEL)
+    return {"grid": (x0 - 30, y0 - 30, x0 + S + 30, y0 + S + 30), "face": (x0 + S * 0.2, y0 + S * 0.05, x0 + S * 0.8, y0 + S * 0.75),
+            "cell": (x0 + S * 0.35, y0 + S * 0.3, x0 + S * 0.55, y0 + S * 0.45)}
+
+def reply_subject(P, t, sc):
+    """Email subject prefixes. mode reply (inbox row 'Re: <subject>', RE blinks), chain (stacked Re: Re: Re: lines), latin (IN RE -> RE), langs (AW: SV: VS: RE: chips). subject, label; parts subject/re (reply), chain, word (latin), langs."""
+    mode = sc.get("mode", "reply"); lab = sc.get("label"); subj = sc.get("subject", "Lunch on Friday?")
+    if mode == "latin":
+        on = (t % 2.4) > 0.8
+        P.text(500, 330, "IN RE", 190, fill=(120, 140, 130) if on else WHITE)
+        if on:
+            P.line([(200, 330), (450, 330)], fill=RED, w=14)
+            P.text(500, 620, "RE:", 220, fill=YEL)
+        P.text(500, 470, "IN THE MATTER OF", 50, fill=CY)
+        if lab: P.text(500, 860, lab, 54, fill=YEL)
+        return {"word": (100, 180, 900, 760)}
+    if mode == "langs":
+        items = [("RE:", "ENGLISH", CY), ("AW:", "GERMAN", YEL), ("SV:", "SWEDISH", GREEN), ("VS:", "FINNISH", RED)]
+        for i, (a, b, col) in enumerate(items):
+            x = 290 + (i % 2) * 420; y = 290 + (i // 2) * 330
+            P.rect(x - 170, y - 120, x + 170, y + 120, fill=FILL2, outline=col, w=6, r=24)
+            P.text(x, y - 20, a, 110, fill=col); P.text(x, y + 80, b, 34, fill=METAL)
+        if lab: P.text(500, 890, lab, 54, fill=YEL)
+        return {"langs": (100, 150, 900, 790)}
+    P.rect(70, 150, 930, 850, fill=FILL, outline=METAL, w=6, r=16)
+    P.rect(70, 150, 930, 240, fill=FILL2, outline=METAL, w=6, r=16)
+    P.text(120, 195, "INBOX", 40, fill=WHITE, anchor="lm")
+    if mode == "chain":
+        k = min(6, 1 + int(t * 1.6))
+        for i in range(k):
+            y = 300 + i * 85
+            P.rect(100, y - 35, 900, y + 35, fill=FILL2, outline=(60, 90, 80), w=3, r=8)
+            pre = "Re: " * (i + 1)
+            s = (pre + subj)
+            if len(s) > 36: s = s[:34] + ".."
+            P.text(130, y, s, 32, fill=YEL if i == k - 1 else WHITE, anchor="lm")
+        if lab: P.text(500, 900, lab, 54, fill=YEL)
+        return {"chain": (80, 240, 920, 840)}
+    rows = [("Re: " + subj, True), ("Your order has shipped", False), ("Team meeting notes", False), ("Weekend plans", False)]
+    for i, (s, me) in enumerate(rows):
+        y = 310 + i * 120
+        P.rect(100, y - 45, 900, y + 45, fill=FILL2 if me else DARK, outline=YEL if me else (60, 90, 80), w=4, r=8)
+        if me:
+            P.rect(125, y - 30, 225, y + 30, fill=YEL if blink(t, 1.2) else FILL, outline=YEL, w=3, r=6)
+            P.text(175, y, "Re:", 34, fill=DARK if blink(t, 1.2) else YEL)
+            P.text(250, y, subj, 34, fill=WHITE, anchor="lm")
+        else:
+            P.text(130, y, s, 32, fill=(150, 170, 160), anchor="lm")
+    if lab: P.text(500, 900, lab, 54, fill=YEL)
+    return {"subject": (90, 240, 910, 380), "re": (100, 250, 420, 370), "inbox": (60, 140, 940, 860)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject]}
