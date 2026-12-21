@@ -1549,7 +1549,82 @@ def reply_subject(P, t, sc):
     if lab: P.text(500, 900, lab, 54, fill=YEL)
     return {"subject": (90, 240, 910, 380), "re": (100, 250, 420, 370), "inbox": (60, 140, 940, 860)}
 
+def keypads(P, t, sc):
+    """Number pads. mode both (phone 1-2-3 top vs calculator 7-8-9 top), phone, calc, test (layouts Bell Labs tried: circle, two rows, grid). hl: digit that blinks. label. parts phone/calc/top (both), pad (phone/calc), circle/rows/grid (test)."""
+    mode = sc.get("mode", "both"); lab = sc.get("label"); hl = str(sc.get("hl", ""))
+    PH = ["123", "456", "789", "*0#"]; CA = ["789", "456", "123", "0.="]
+    LET = {"2": "ABC", "3": "DEF", "4": "GHI", "5": "JKL", "6": "MNO", "7": "PQRS", "8": "TUV", "9": "WXYZ"}
+    def pad(x0, y0, rows, col, title, k=1.0, letters=False):
+        w = 105 * k; g = 18 * k
+        W = 3 * w + 4 * g; H = 4 * w + 5 * g
+        P.rect(x0, y0, x0 + W, y0 + H, fill=FILL, outline=col, w=6, r=24 * k)
+        for r, row in enumerate(rows):
+            for c, ch in enumerate(row):
+                bx = x0 + g + c * (w + g); by = y0 + g + r * (w + g)
+                on = ch == hl and blink(t, 1.0)
+                top = r == 0 and mode == "both"
+                P.rect(bx, by, bx + w, by + w, fill=YEL if on else FILL2, outline=YEL if (top or on) else col, w=4, r=14 * k)
+                P.text(bx + w / 2, by + w / 2 - (12 * k if letters and ch in LET else 0), ch, 56 * k, fill=DARK if on else WHITE)
+                if letters and ch in LET:
+                    P.text(bx + w / 2, by + w * 0.78, LET[ch], 20 * k, fill=DARK if on else CY)
+        if title: P.text(x0 + W / 2, y0 - 50, title, 44, fill=col)
+        return (x0 - 20, y0 - 90, x0 + W + 20, y0 + H + 20)
+    if mode == "test":
+        P.text(500, 120, "BELL LABS TESTS", 50, fill=CY)
+        P.circle(250, 360, 150, fill=FILL, outline=GREEN, w=5)
+        for i in range(10):
+            a = -math.pi / 2 + i * 2 * math.pi / 10
+            x, y = 250 + 110 * math.cos(a), 360 + 110 * math.sin(a)
+            P.circle(x, y, 28, fill=FILL2, outline=GREEN, w=3); P.text(x, y, str((i + 1) % 10), 30, fill=WHITE)
+        P.rect(470, 280, 930, 440, fill=FILL, outline=GREEN, w=5, r=16)
+        for i in range(10):
+            x = 515 + (i % 5) * 92; y = 320 + (i // 5) * 80
+            P.rect(x - 34, y - 30, x + 34, y + 30, fill=FILL2, outline=GREEN, w=3, r=8); P.text(x, y, str((i + 1) % 10), 32, fill=WHITE)
+        win = (t % 3) > 1.5
+        b = pad(345, 560, PH, YEL if win else GREEN, None, k=0.7)
+        if win: P.text(500, 960, "WINNER", 48, fill=YEL)
+        if lab: P.text(500, 960 if not win else 1010, lab, 44, fill=YEL)
+        return {"circle": (90, 200, 410, 520), "rows": (450, 260, 950, 460), "grid": (320, 520, 680, 940), "all": (60, 80, 960, 960)}
+    if mode in ("phone", "calc"):
+        rows, col, ttl = (PH, CY, "PHONE") if mode == "phone" else (CA, GREEN, "CALCULATOR")
+        b = pad(290, 190, rows, col, ttl, k=1.3, letters=(mode == "phone"))
+        if lab: P.text(500, 920, lab, 54, fill=YEL)
+        return {"pad": b, "top": (b[0], 190, b[2], 460)}
+    a = pad(55, 300, PH, CY, "PHONE", letters=True)
+    c = pad(555, 300, CA, GREEN, "CALC")
+    if blink(t, 1.6):
+        P.text(500, 840, "UPSIDE DOWN?", 60, fill=RED)
+    if lab: P.text(500, 930, lab, 50, fill=YEL)
+    return {"phone": a, "calc": c, "top": (40, 200, 960, 460), "both": (40, 190, 960, 960)}
+
+def lock_screen(P, t, sc):
+    """Phone lock screen with a big clock. mode clock (phone showing time), keynote (stage with a minute counter: min, and a phone reveal). time, sub, label. parts clock/phone (clock), stage/timer/reveal (keynote)."""
+    mode = sc.get("mode", "clock"); lab = sc.get("label")
+    if mode == "keynote":
+        P.rect(60, 120, 940, 640, fill=FILL, outline=METAL, w=6, r=12)
+        mins = sc.get("min", 41); m = min(mins, int(t * mins / 2.0))
+        P.text(500, 240, f"+{m} MIN", 90, fill=YEL)
+        P.text(500, 340, "INTO THE KEYNOTE", 40, fill=CY)
+        if m >= mins:
+            P.rect(430, 390, 570, 620, fill=DARK, outline=WHITE, w=5, r=20)
+            P.text(500, 470, sc.get("time", "9:41"), 38, fill=WHITE)
+        P.rect(120, 700, 880, 760, fill=FILL2, outline=METAL, w=4, r=8)
+        P.circle(500, 640, 34, fill=FILL2, outline=GREEN, w=4); P.rect(470, 674, 530, 700, fill=FILL2, outline=GREEN, w=4)
+        if lab: P.text(500, 860, lab, 54, fill=YEL)
+        return {"stage": (40, 100, 960, 780), "timer": (180, 170, 820, 380), "reveal": (290, 290, 710, 720)}
+    P.rect(290, 60, 710, 940, fill=FILL, outline=METAL, w=8, r=50)
+    P.rect(315, 90, 685, 910, fill=DARK, outline=(60, 110, 90), w=3, r=36)
+    P.rect(440, 110, 560, 140, fill=(30, 40, 40), outline=None, r=14)
+    P.text(500, 230, sc.get("sub", "MONDAY"), 30, fill=CY)
+    tm = sc.get("time", "9:41")
+    P.text(500, 330, tm, 130 if len(tm) <= 4 else 110, fill=YEL if blink(t, 1.4) else WHITE)
+    P.rect(345, 560, 655, 640, fill=FILL2, outline=(60, 110, 90), w=3, r=16)
+    P.text(500, 600, "1 NEW MESSAGE", 26, fill=WHITE)
+    P.rect(440, 870, 560, 880, fill=WHITE, outline=None, r=4)
+    if lab: P.text(500, 760, lab, 48, fill=YEL)
+    return {"clock": (320, 160, 680, 420), "phone": (280, 50, 720, 950)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen]}

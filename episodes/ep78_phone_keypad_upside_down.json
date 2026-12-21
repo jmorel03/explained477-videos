@@ -1,0 +1,108 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "YOUR PHONE KEYPAD\nIS UPSIDE DOWN",
+ "scenes": [
+  {
+   "draw": "keypads",
+   "mode": "both",
+   "cam": [
+    "both"
+   ],
+   "show": "UPSIDE DOWN",
+   "say": "Your phone keypad and your calculator are upside down from each other."
+  },
+  {
+   "draw": "keypads",
+   "mode": "phone",
+   "cam": [
+    "top"
+   ],
+   "show": "1 2 3 ON TOP",
+   "say": "On a phone, one two three sits on the top row."
+  },
+  {
+   "draw": "keypads",
+   "mode": "calc",
+   "cam": [
+    "pad",
+    "top"
+   ],
+   "show": "7 8 9 ON TOP",
+   "say": "On a calculator, and on your computer's number pad, it's seven eight nine. So who got it backwards?"
+  },
+  {
+   "draw": "big_text",
+   "big": "1914",
+   "sub": "THE ADDING MACHINE",
+   "say": "The calculator came first. An inventor named David Sundstrand filed a patent in nineteen fourteen for an adding machine with a ten key pad, seven eight nine on top. Office machines copied it for decades."
+  },
+  {
+   "draw": "keypads",
+   "mode": "test",
+   "cam": [
+    "circle"
+   ],
+   "show": "ROTARY DIAL",
+   "say": "Phones went their own way. For decades they used rotary dials, with the numbers running around a circle."
+  },
+  {
+   "draw": "big_text",
+   "big": "BELL LABS",
+   "sub": "1960",
+   "say": "When Bell Labs designed the push button phone, a researcher named Richard Deininger tested more than a dozen ways to arrange the buttons."
+  },
+  {
+   "draw": "keypads",
+   "mode": "test",
+   "cam": [
+    "wide"
+   ],
+   "show": "LAYOUTS TESTED",
+   "say": "Buttons in a circle. Two rows of five. Grids of three. Volunteers tried each one."
+  },
+  {
+   "draw": "keypads",
+   "mode": "test",
+   "cam": [
+    "grid"
+   ],
+   "show": "THE WINNER",
+   "fx": "shake",
+   "say": "The winner was the layout you use today. One two three on top, zero alone at the bottom. It was a little faster than the calculator style, with the fewest mistakes."
+  },
+  {
+   "draw": "keypads",
+   "mode": "phone",
+   "hl": "5",
+   "cam": [
+    "pad"
+   ],
+   "show": "LIKE A BOOK",
+   "say": "People also liked numbers that count up left to right and top to bottom, the same way you read a page."
+  },
+  {
+   "draw": "big_text",
+   "big": "1963",
+   "sub": "TOUCH-TONE ARRIVES",
+   "say": "Accountants complained, because they already knew the calculator layout. Bell kept its design anyway, and launched touch tone service in November nineteen sixty three, in two towns near Pittsburgh."
+  },
+  {
+   "draw": "keypads",
+   "mode": "both",
+   "label": "STILL TODAY",
+   "cam": [
+    "wide"
+   ],
+   "show": "NEVER MATCHED",
+   "say": "So the two never matched. Sixty years later, your phone and your keyboard still count in opposite directions."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

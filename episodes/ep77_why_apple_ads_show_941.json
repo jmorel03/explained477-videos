@@ -1,0 +1,120 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY IS IT ALWAYS\n9:41 IN APPLE ADS?",
+ "scenes": [
+  {
+   "draw": "lock_screen",
+   "cam": [
+    "clock"
+   ],
+   "show": "9:41",
+   "say": "Look at any iPhone ad. The clock always says nine forty one."
+  },
+  {
+   "draw": "big_text",
+   "big": "NOT RANDOM",
+   "sub": "IT'S A HIDDEN TIMESTAMP",
+   "say": "That's not a random time. It's a tiny inside joke Apple has kept for more than fifteen years."
+  },
+  {
+   "draw": "lock_screen",
+   "mode": "keynote",
+   "min": 0,
+   "time": "",
+   "label": "MACWORLD 2007",
+   "cam": [
+    "wide",
+    "stage"
+   ],
+   "show": "JANUARY 9, 2007",
+   "say": "It goes back to January ninth, two thousand seven. Steve Jobs walked on stage at Macworld in San Francisco to show the world the very first iPhone."
+  },
+  {
+   "draw": "lock_screen",
+   "mode": "keynote",
+   "min": 40,
+   "time": "",
+   "cam": [
+    "timer"
+   ],
+   "show": "THE BIG REVEAL",
+   "say": "Apple plans its keynotes so the big product reveal lands about forty minutes into the show."
+  },
+  {
+   "draw": "lock_screen",
+   "time": "9:42",
+   "sub": "2007",
+   "cam": [
+    "wide",
+    "clock"
+   ],
+   "show": "FIRST: 9:42",
+   "say": "So the phone in the ads was set to the minute the crowd would first see it. For the first iPhone, Apple guessed forty two minutes, and the early ads showed nine forty two."
+  },
+  {
+   "draw": "big_text",
+   "big": "2010",
+   "sub": "THE FIRST IPAD",
+   "say": "Then in two thousand ten, the first iPad showed up with a different time. Nine forty one.",
+   "tts": "Then in two thousand ten, the first eye pad showed up with a different time. Nine forty one."
+  },
+  {
+   "draw": "phone",
+   "screen": "9:42?\n9:41?",
+   "level": 100,
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "WHY THE CHANGE?",
+   "say": "A developer named Jon Manning spotted the switch, and asked Apple software boss Scott Forstall about it at an Apple Store in Palo Alto."
+  },
+  {
+   "draw": "lock_screen",
+   "mode": "keynote",
+   "min": 41,
+   "cam": [
+    "timer",
+    "reveal"
+   ],
+   "show": "41 MINUTES",
+   "fx": "shake",
+   "say": "Forstall explained it. For the iPhone they guessed forty two minutes, and that turned out to be pretty accurate. So for the iPad, they made it forty one.",
+   "tts": "Forstall explained it. For the iPhone they guessed forty two minutes, and that turned out to be pretty accurate. So for the eye pad, they made it forty one."
+  },
+  {
+   "draw": "big_text",
+   "big": "THE MAGIC TIME",
+   "sub": "SCOTT FORSTALL, 2010",
+   "say": "His words: and there you are, the secret of the magic time."
+  },
+  {
+   "draw": "lock_screen",
+   "label": "STILL 9:41",
+   "cam": [
+    "wide"
+   ],
+   "show": "EVERY AD SINCE",
+   "say": "And it stuck. iPhones and iPads in Apple's ads still show nine forty one, even though the big reveal doesn't always land at that minute anymore.",
+   "tts": "And it stuck. iPhones and eye pads in Apple's ads still show nine forty one, even though the big reveal doesn't always land at that minute anymore."
+  },
+  {
+   "draw": "monitor",
+   "screen": "9:41 AM",
+   "cam": [
+    "wide",
+    "screen"
+   ],
+   "show": "CHECK THE CLOCK",
+   "say": "So next time you see a brand new iPhone in an ad, check the clock. You're looking at the moment Apple first showed it to the world."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
