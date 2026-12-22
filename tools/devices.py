@@ -1624,7 +1624,105 @@ def lock_screen(P, t, sc):
     if lab: P.text(500, 760, lab, 48, fill=YEL)
     return {"clock": (320, 160, 680, 420), "phone": (280, 50, 720, 950)}
 
+def hash_sign(P, t, sc):
+    """The # sign. mode lb (lb with a bar across, morphing to #), points (# with its 8 line ends lit one by one, OCTO), names (POUND/HASH/NUMBER/OCTOTHORPE chips), word (OCTO + THORPE). label. parts sign/bar (lb), sign/ends (points), names, octo/thorpe/word (word)."""
+    mode = sc.get("mode", "points"); lab = sc.get("label")
+    def hsh(cx, cy, s, col, w=30):
+        P.line([(cx - 0.18 * s, cy - 0.5 * s), (cx - 0.32 * s, cy + 0.5 * s)], fill=col, w=w)
+        P.line([(cx + 0.24 * s, cy - 0.5 * s), (cx + 0.10 * s, cy + 0.5 * s)], fill=col, w=w)
+        P.line([(cx - 0.5 * s, cy - 0.18 * s), (cx + 0.46 * s, cy - 0.18 * s)], fill=col, w=w)
+        P.line([(cx - 0.54 * s, cy + 0.18 * s), (cx + 0.42 * s, cy + 0.18 * s)], fill=col, w=w)
+    if mode == "lb":
+        ph = (t % 4.0) / 4.0
+        P.text(500, 150, "LIBRA PONDO", 60, fill=CY)
+        P.text(290, 470, "lb", 280, fill=WHITE)
+        bar = ph > 0.25
+        if bar: P.line([(140, 410), (440, 410)], fill=YEL, w=16)
+        P.text(560, 460, "\u2192", 110, fill=METAL)
+        hsh(790, 460, 280, YEL if ph > 0.5 else (90, 110, 100))
+        P.text(500, 690, "POUND WEIGHT", 54, fill=GREEN)
+        if lab: P.text(500, 860, lab, 54, fill=YEL)
+        return {"sign": (100, 120, 950, 760), "bar": (120, 220, 620, 620)}
+    if mode == "names":
+        items = [("POUND", "USA", CY), ("HASH", "UK", GREEN), ("NUMBER", "#1", YEL), ("OCTOTHORPE", "BELL LABS", RED)]
+        for i, (a, b, col) in enumerate(items):
+            y = 220 + i * 160
+            on = int(t * 1.2) % 4 == i
+            P.rect(130, y - 65, 870, y + 65, fill=FILL2 if on else FILL, outline=col, w=7 if on else 4, r=20)
+            P.text(500, y - 10, a, 62 if len(a) < 8 else 54, fill=col)
+            P.text(500, y + 42, b, 26, fill=METAL)
+        if lab: P.text(500, 900, lab, 54, fill=YEL)
+        return {"names": (100, 130, 900, 800)}
+    if mode == "word":
+        P.text(500, 160, "OCTO + THORPE", 70, fill=WHITE)
+        P.rect(90, 260, 470, 720, fill=FILL, outline=CY, w=6, r=24)
+        hsh(280, 430, 220, CY, 22)
+        P.text(280, 640, "8 POINTS", 44, fill=CY)
+        P.rect(530, 260, 910, 720, fill=FILL, outline=YEL, w=6, r=24)
+        P.circle(720, 400, 70, fill=FILL2, outline=YEL, w=6)
+        P.line([(625, 560), (720, 470), (815, 560)], fill=YEL, w=10)
+        P.line([(720, 470), (720, 520)], fill=YEL, w=10)
+        P.text(720, 640, "JIM THORPE?", 42, fill=YEL)
+        if lab: P.text(500, 860, lab, 54, fill=YEL)
+        return {"octo": (70, 240, 490, 740), "thorpe": (510, 240, 930, 740), "word": (60, 100, 940, 760)}
+    s = 520; cx, cy = 500, 470
+    hsh(cx, cy, s, GREEN, 40)
+    ends = [(cx - 0.18 * s, cy - 0.5 * s), (cx + 0.24 * s, cy - 0.5 * s), (cx + 0.46 * s, cy - 0.18 * s), (cx + 0.42 * s, cy + 0.18 * s),
+            (cx + 0.10 * s, cy + 0.5 * s), (cx - 0.32 * s, cy + 0.5 * s), (cx - 0.54 * s, cy + 0.18 * s), (cx - 0.5 * s, cy - 0.18 * s)]
+    k = min(8, int(t * 3) + 1)
+    for i, (x, y) in enumerate(ends[:k]):
+        P.circle(x, y, 38, fill=YEL, outline=None); P.text(x, y, str(i + 1), 40, fill=DARK)
+    P.text(500, 870, lab or "8 POINTS = OCTO", 54, fill=YEL)
+    return {"sign": (140, 120, 860, 910), "ends": (140, 120, 860, 910)}
+
+def robot(P, t, sc):
+    """A robot from the 1920 play. mode worker (one humanoid worker, label), factory (row of identical workers on a line), revolt (workers with red eyes, arms up), word (ROBOTA -> ROBOT). label. parts robot/head (worker), line (factory), crowd (revolt), word."""
+    mode = sc.get("mode", "worker"); lab = sc.get("label")
+    def bot(cx, cy, s, col, eye=CY, up=False, ph=0.0):
+        P.rect(cx - 0.32 * s, cy - 0.95 * s, cx + 0.32 * s, cy - 0.45 * s, fill=FILL2, outline=col, w=max(3, s * 0.03), r=s * 0.08)
+        on = blink(t, 0.6, ph) or eye == RED
+        for dx in (-0.13, 0.13):
+            P.circle(cx + dx * s, cy - 0.72 * s, 0.06 * s, fill=eye if on else FILL, outline=eye, w=2)
+        P.line([(cx - 0.12 * s, cy - 0.56 * s), (cx + 0.12 * s, cy - 0.56 * s)], fill=col, w=max(2, s * 0.02))
+        P.rect(cx - 0.4 * s, cy - 0.4 * s, cx + 0.4 * s, cy + 0.35 * s, fill=FILL, outline=col, w=max(3, s * 0.03), r=s * 0.06)
+        P.rect(cx - 0.18 * s, cy - 0.25 * s, cx + 0.18 * s, cy + 0.05 * s, fill=FILL2, outline=col, w=2, r=s * 0.03)
+        sw = math.sin(t * 3 + ph) * 0.08 * s
+        if up:
+            P.line([(cx - 0.4 * s, cy - 0.3 * s), (cx - 0.62 * s, cy - 0.85 * s + sw)], fill=col, w=max(4, s * 0.07))
+            P.line([(cx + 0.4 * s, cy - 0.3 * s), (cx + 0.62 * s, cy - 0.85 * s - sw)], fill=col, w=max(4, s * 0.07))
+        else:
+            P.line([(cx - 0.4 * s, cy - 0.3 * s), (cx - 0.55 * s, cy + 0.25 * s + sw)], fill=col, w=max(4, s * 0.07))
+            P.line([(cx + 0.4 * s, cy - 0.3 * s), (cx + 0.55 * s, cy + 0.25 * s - sw)], fill=col, w=max(4, s * 0.07))
+        P.line([(cx - 0.2 * s, cy + 0.35 * s), (cx - 0.22 * s, cy + 0.9 * s)], fill=col, w=max(4, s * 0.08))
+        P.line([(cx + 0.2 * s, cy + 0.35 * s), (cx + 0.22 * s, cy + 0.9 * s)], fill=col, w=max(4, s * 0.08))
+    if mode == "word":
+        on = (t % 2.6) > 1.0
+        P.text(500, 330, "ROBOTA", 190, fill=WHITE if not on else (120, 140, 130))
+        if on:
+            P.line([(730, 330), (850, 330)], fill=RED, w=14)
+            P.text(500, 640, "ROBOT", 200, fill=YEL)
+        P.text(500, 470, "FORCED LABOR", 56, fill=CY)
+        if lab: P.text(500, 870, lab, 54, fill=YEL)
+        return {"word": (80, 180, 920, 760)}
+    if mode == "factory":
+        P.rect(40, 720, 960, 770, fill=FILL2, outline=METAL, w=5, r=10)
+        off = (t * 60) % 230
+        for i in range(-1, 5):
+            x = 80 + i * 230 + off
+            if -60 < x < 1060: bot(x, 520, 185, GREEN, ph=i * 0.4)
+        for i in range(9): P.circle(90 + i * 103, 745, 14, fill=DARK, outline=METAL, w=3)
+        P.text(500, 150, lab or "ROSSUM'S UNIVERSAL ROBOTS", 44, fill=YEL)
+        return {"line": (30, 120, 970, 800)}
+    if mode == "revolt":
+        for i, x in enumerate([200, 500, 800]):
+            bot(x, 560 - (60 if i == 1 else 0), 300 if i == 1 else 240, RED, eye=RED, up=True, ph=i)
+        P.text(500, 150, lab or "THE ROBOTS REBEL", 54, fill=RED)
+        return {"crowd": (40, 100, 960, 900)}
+    bot(500, 590, 420, GREEN)
+    P.text(500, 110, lab or "R.U.R. 1920", 56, fill=YEL)
+    return {"robot": (180, 60, 820, 1000), "head": (330, 160, 670, 450)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot]}

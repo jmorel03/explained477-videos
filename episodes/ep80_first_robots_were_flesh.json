@@ -1,0 +1,103 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "THE FIRST ROBOTS\nWERE MADE OF FLESH",
+ "scenes": [
+  {
+   "draw": "robot",
+   "mode": "worker",
+   "cam": [
+    "head"
+   ],
+   "show": "NOT METAL",
+   "say": "The first robots weren't made of metal. They were made of flesh.",
+   "label": " "
+  },
+  {
+   "draw": "big_text",
+   "big": "R.U.R.",
+   "sub": "A PLAY FROM 1920",
+   "say": "The word robot comes from a Czech play written in nineteen twenty, by a writer named Karel Čapek.",
+   "tts": "The word robot comes from a Czech play written in nineteen twenty, by a writer named Karel Chah-peck."
+  },
+  {
+   "draw": "robot",
+   "mode": "factory",
+   "cam": [
+    "line"
+   ],
+   "show": "ROBOT FACTORY",
+   "say": "It was called R.U.R., Rossum's Universal Robots. In it, a factory mass produces artificial workers to do the jobs humans don't want.",
+   "tts": "It was called R. U. R., Rossum's Universal Robots. In it, a factory mass produces artificial workers to do the jobs humans don't want."
+  },
+  {
+   "draw": "robot",
+   "mode": "worker",
+   "cam": [
+    "robot"
+   ],
+   "show": "FLESH AND BONE",
+   "say": "But these robots weren't tin machines. They were built from artificial organic matter, with flesh and bone. Closer to clones than computers."
+  },
+  {
+   "draw": "big_text",
+   "big": "LABORI",
+   "sub": "THE FIRST NAME",
+   "say": "Čapek almost called them something else. His first idea was labori, from the Latin word for work. He worried it sounded too bookish.",
+   "tts": "Chah-peck almost called them something else. His first idea was labori, from the Latin word for work. He worried it sounded too bookish."
+  },
+  {
+   "draw": "robot",
+   "mode": "word",
+   "cam": [
+    "word"
+   ],
+   "show": "ROBOTA",
+   "say": "So he asked his brother Josef, a painter. The story goes that Josef, brush in his mouth, mumbled: call them robots."
+  },
+  {
+   "draw": "robot",
+   "mode": "factory",
+   "cam": [
+    "wide"
+   ],
+   "label": "ROBOTA = FORCED LABOR",
+   "show": "FORCED LABOR",
+   "say": "In Czech, robota meant forced labor, the unpaid work serfs owed their lords. So a robot was, literally, a forced worker."
+  },
+  {
+   "draw": "robot",
+   "mode": "revolt",
+   "cam": [
+    "crowd"
+   ],
+   "show": "THE REVOLT",
+   "fx": "shake",
+   "say": "And the ending? The robots rise up against the humans who made them, and nearly wipe them out."
+  },
+  {
+   "draw": "big_text",
+   "big": "1922",
+   "sub": "BROADWAY",
+   "say": "The play was a hit. It opened in New York in October nineteen twenty two, and the word robot spread around the world."
+  },
+  {
+   "draw": "robot",
+   "mode": "worker",
+   "label": "STILL TODAY",
+   "cam": [
+    "wide"
+   ],
+   "show": "100 YEARS LATER",
+   "say": "So every robot vacuum, factory arm and dancing humanoid you see online carries a hundred year old word for forced labor. And Karel always said the real inventor was his brother.",
+   "tts": "So every robot vacuum, factory arm and dancing humanoid you see online carries a hundred year old word for forced labor. And Karel always said the real inventor was his brother."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
