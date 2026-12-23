@@ -1722,7 +1722,112 @@ def robot(P, t, sc):
     P.text(500, 110, lab or "R.U.R. 1920", 56, fill=YEL)
     return {"robot": (180, 60, 820, 1000), "head": (330, 160, 670, 450)}
 
+def _flame(P, cx, by, h, t, ph=0.0):
+    for k, (col, f) in enumerate([(RED, 1.0), ((255, 150, 60), 0.7), (YEL, 0.42)]):
+        hh = h * f * (1 + 0.12 * math.sin(t * 9 + ph + k)); ww = h * 0.38 * f
+        P.poly([(cx - ww, by), (cx - ww * 0.6, by - hh * 0.5), (cx + math.sin(t * 6 + ph) * ww * 0.3, by - hh),
+                (cx + ww * 0.6, by - hh * 0.5), (cx + ww, by)], fill=col, outline=None)
+
+def _bricks(P, x0, y0, x1, y1, col=(200, 90, 60)):
+    P.rect(x0, y0, x1, y1, fill=(60, 26, 18), outline=col, w=5)
+    rows = max(2, int((y1 - y0) / 36)); bh = (y1 - y0) / rows
+    for r in range(1, rows): P.line([(x0, y0 + r * bh), (x1, y0 + r * bh)], fill=col, w=2)
+    bw = (x1 - x0) / 2
+    for r in range(rows):
+        xm = x0 + bw * (0.5 if r % 2 else 1.0)
+        if x0 < xm < x1: P.line([(xm, y0 + r * bh), (xm, y0 + (r + 1) * bh)], fill=col, w=2)
+
+def firewall(P, t, sc):
+    """Where the word firewall came from. mode houses (row of houses, brick wall stops fire), car (engine bay | firewall | cabin), net (your network | wall | internet, bad packets bounce), word (FIRE + WALL). label. parts houses/wall/fire (houses), engine/wall/cabin (car), inside/wall/outside (net), word."""
+    mode = sc.get("mode", "houses"); lab = sc.get("label")
+    if mode == "word":
+        P.text(500, 380, "FIRE", 200, fill=(255, 150, 60)); P.text(500, 600, "WALL", 200, fill=(220, 120, 90))
+        if lab: P.text(500, 820, lab, 56, fill=YEL)
+        return {"word": (100, 220, 900, 760)}
+    if mode == "car":
+        P.poly([(60, 700), (90, 560), (260, 520), (380, 400), (720, 400), (860, 540), (950, 570), (950, 700)], fill=FILL, outline=GREEN, w=6)
+        for x in (220, 790): P.circle(x, 710, 75, fill=DARK, outline=METAL, w=8)
+        P.rect(110, 560, 330, 680, fill=FILL2, outline=METAL, w=4, r=10)
+        P.text(220, 620, "ENGINE", 34, fill=METAL)
+        _flame(P, 220, 600, 110, t)
+        _bricks(P, 350, 420, 395, 690)
+        P.circle(560, 520, 42, fill=FILL2, outline=CY, w=4); P.rect(520, 570, 600, 680, fill=FILL2, outline=CY, w=4, r=14)
+        P.text(500, 250, lab or "THE CAR FIREWALL", 54, fill=YEL)
+        P.text(372, 860, "FIREWALL", 44, fill=(220, 120, 90))
+        return {"engine": (60, 450, 420, 800), "wall": (250, 300, 500, 760), "cabin": (420, 380, 950, 800)}
+    if mode == "net":
+        P.rect(50, 300, 400, 760, fill=FILL, outline=GREEN, w=5, r=20); P.text(225, 340, "YOUR NETWORK", 34, fill=GREEN)
+        for i, (x, y) in enumerate([(150, 480), (300, 480), (150, 640), (300, 640)]):
+            P.rect(x - 55, y - 40, x + 55, y + 35, fill=FILL2, outline=CY, w=4, r=6); P.line([(x - 25, y + 50), (x + 25, y + 50)], fill=CY, w=4)
+        _bricks(P, 440, 260, 540, 800)
+        P.circle(780, 530, 160, fill=(14, 50, 95), outline=CY, w=5); P.text(780, 530, "INTERNET", 40, fill=CY)
+        for k in range(4):
+            f = (t * 0.5 + k / 4) % 1; y = 360 + k * 110; bad = k % 2 == 0
+            x = 700 - f * 300 if f < 0.5 else 400 + (f - 0.5) * 300
+            if not bad: x = 700 - f * 620
+            if bad and f >= 0.5: x = 550 + (f - 0.5) * 300
+            col = RED if bad else GREEN
+            if bad or x > 545 or x < 435:
+                P.rect(x - 22, y - 16, x + 22, y + 16, fill=col, outline=None, r=4)
+        P.text(500, 160, lab or "BLOCKS BAD TRAFFIC", 52, fill=YEL)
+        return {"inside": (40, 110, 560, 800), "wall": (300, 110, 700, 840), "outside": (420, 110, 960, 760)}
+    # houses
+    P.line([(20, 780), (980, 780)], fill=METAL, w=5)
+    xs = [70, 260, 560, 750]
+    for i, x in enumerate(xs):
+        P.rect(x, 520, x + 180, 780, fill=FILL, outline=GREEN, w=5)
+        P.poly([(x - 10, 520), (x + 90, 420), (x + 190, 520)], fill=FILL2, outline=GREEN, w=5)
+        P.rect(x + 30, 580, x + 80, 640, fill=(255, 150, 60) if i < 2 else FILL2, outline=GREEN, w=3)
+        P.rect(x + 100, 680, x + 150, 780, fill=FILL2, outline=GREEN, w=3)
+    for i, x in enumerate(xs[:2]): _flame(P, x + 90, 520, 190, t, ph=i)
+    _bricks(P, 455, 360, 545, 780)
+    P.text(500, 220, lab or "STOPS THE FIRE", 56, fill=YEL)
+    return {"houses": (40, 160, 960, 820), "wall": (250, 160, 750, 820), "fire": (40, 160, 560, 800)}
+
+def _cloud(P, cx, cy, s, fill=(14, 40, 70), col=CY, w=5):
+    for dx, dy, r in [(-0.5, 0.1, 0.32), (-0.18, -0.2, 0.4), (0.25, -0.12, 0.36), (0.55, 0.12, 0.28), (0.05, 0.18, 0.38)]:
+        P.circle(cx + dx * s, cy + dy * s, r * s, fill=fill, outline=col, w=w)
+    for dx, dy, r in [(-0.5, 0.1, 0.32), (-0.18, -0.2, 0.4), (0.25, -0.12, 0.36), (0.55, 0.12, 0.28), (0.05, 0.18, 0.38)]:
+        P.circle(cx + dx * s, cy + dy * s, r * s - w, fill=fill, outline=None)
+
+def cloud_net(P, t, sc):
+    """Why it's called the cloud. mode diagram (boxes wired into a cloud), phone (old phones linked through a cloud), open (cloud fades to show server racks), word (CLOUD COMPUTING 1996). label. parts cloud/boxes (diagram, phone), cloud/racks (open), word."""
+    mode = sc.get("mode", "diagram"); lab = sc.get("label")
+    if mode == "word":
+        _cloud(P, 500, 430, 330)
+        P.text(500, 400, "CLOUD", 130, fill=WHITE); P.text(500, 530, "COMPUTING", 76, fill=CY)
+        P.text(500, 800, lab or "1996", 70, fill=YEL)
+        return {"word": (80, 200, 920, 880)}
+    if mode == "open":
+        P.text(500, 120, lab or "SOMEONE ELSE'S COMPUTER", 46, fill=YEL)
+        for i, x in enumerate([180, 400, 620, 840]):
+            P.rect(x - 90, 260, x + 90, 860, fill=FILL, outline=METAL, w=5, r=8)
+            for j in range(9):
+                y = 290 + j * 62; P.rect(x - 75, y, x + 75, y + 46, fill=FILL2, outline=GREEN, w=2, r=4)
+                P.circle(x + 55, y + 23, 7, fill=GREEN if blink(t, 3, i * 0.3 + j * 0.17) else DARK, outline=None)
+        f = max(0.0, 1 - t / 1.6)
+        if f > 0: _cloud(P, 500, 520, 330 * (0.6 + f * 0.4), w=5)
+        return {"racks": (60, 220, 940, 900), "cloud": (60, 220, 940, 900)}
+    phone = mode == "phone"
+    ends = [(210, 210), (790, 210), (210, 850), (790, 850)]
+    for k, (x, y) in enumerate(ends):
+        P.line([(x, y), (500, 530)], fill=METAL, w=5)
+        f = (t * 0.6 + k / 4) % 1
+        P.circle(x + (500 - x) * f, y + (530 - y) * f, 12, fill=YEL, outline=None)
+    _cloud(P, 500, 530, 280)
+    P.text(500, 540, "?", 160, fill=CY) if not lab else P.text(500, 540, lab, 52, fill=WHITE)
+    for k, (x, y) in enumerate(ends):
+        if phone:
+            P.rect(x - 85, y - 50, x + 85, y + 60, fill=FILL, outline=GREEN, w=5, r=18)
+            P.rect(x - 95, y - 85, x + 95, y - 45, fill=FILL2, outline=GREEN, w=5, r=18)
+            P.circle(x, y + 5, 32, fill=FILL2, outline=GREEN, w=3)
+        else:
+            P.rect(x - 90, y - 65, x + 90, y + 55, fill=FILL, outline=GREEN, w=5, r=8)
+            P.rect(x - 70, y - 48, x + 70, y + 30, fill=FILL2, outline=CY, w=3)
+            P.line([(x - 35, y + 75), (x + 35, y + 75)], fill=GREEN, w=5)
+    return {"cloud": (180, 280, 820, 790), "boxes": (100, 110, 900, 940)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net]}

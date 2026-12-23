@@ -1,0 +1,115 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "FIREWALLS WERE\nREAL WALLS FIRST",
+ "scenes": [
+  {
+   "draw": "firewall",
+   "mode": "word",
+   "cam": [
+    "word"
+   ],
+   "show": "NOT A METAPHOR",
+   "say": "Your computer's firewall is named after a real brick wall."
+  },
+  {
+   "draw": "firewall",
+   "mode": "houses",
+   "cam": [
+    "houses"
+   ],
+   "show": "FIRE SPREADS",
+   "fx": "shake",
+   "say": "For centuries, cities burned down because fire jumped from one wooden house to the next."
+  },
+  {
+   "draw": "firewall",
+   "mode": "houses",
+   "cam": [
+    "wall"
+   ],
+   "show": "THE FIREWALL",
+   "say": "So builders put thick walls of brick or stone between buildings. Their only job was to stop a fire from getting through."
+  },
+  {
+   "draw": "big_text",
+   "big": "1666",
+   "sub": "GREAT FIRE OF LONDON",
+   "say": "After the Great Fire of London in sixteen sixty six, new rules said the walls between houses had to hold back a fire for two hours."
+  },
+  {
+   "draw": "firewall",
+   "mode": "car",
+   "cam": [
+    "wide",
+    "wall"
+   ],
+   "show": "CARS HAVE ONE TOO",
+   "say": "Later, cars and planes got one. The metal panel between the engine and the people inside is still called the firewall."
+  },
+  {
+   "draw": "firewall",
+   "mode": "net",
+   "cam": [
+    "outside"
+   ],
+   "show": "THE 1980s",
+   "say": "Then in the nineteen eighties, computers started joining networks, and the internet came with strangers."
+  },
+  {
+   "draw": "firewall",
+   "mode": "net",
+   "cam": [
+    "wall"
+   ],
+   "show": "SAME IDEA",
+   "say": "Engineers wanted a barrier between their own network and everything outside, so they borrowed the builder's word."
+  },
+  {
+   "draw": "big_text",
+   "big": "WARGAMES",
+   "sub": "1983",
+   "say": "One of the first times the public heard it used about computers was the nineteen eighty three hacker movie WarGames."
+  },
+  {
+   "draw": "big_text",
+   "big": "BELL LABS",
+   "sub": "THE 1994 FIREWALL BOOK",
+   "say": "In nineteen ninety four, two Bell Labs researchers, Bill Cheswick and Steve Bellovin, wrote the book that helped define what a firewall is."
+  },
+  {
+   "draw": "firewall",
+   "mode": "net",
+   "cam": [
+    "wide"
+   ],
+   "show": "CHECKS EVERY PACKET",
+   "say": "A firewall checks the data trying to get in or out, and blocks anything that breaks its rules."
+  },
+  {
+   "draw": "router",
+   "label": "YOU HAVE ONE",
+   "cam": [
+    "wide"
+   ],
+   "show": "IN YOUR HOME",
+   "say": "Your Wi-Fi router uses one, and Windows has had one switched on by default since two thousand four."
+  },
+  {
+   "draw": "firewall",
+   "mode": "houses",
+   "cam": [
+    "wall"
+   ],
+   "show": "STILL A WALL",
+   "say": "So every time it blocks a connection, it's doing exactly what a brick wall did for London."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

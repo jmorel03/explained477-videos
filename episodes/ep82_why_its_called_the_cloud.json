@@ -1,0 +1,114 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY IS IT CALLED\nTHE CLOUD?",
+ "scenes": [
+  {
+   "draw": "cloud_net",
+   "mode": "diagram",
+   "cam": [
+    "cloud"
+   ],
+   "show": "THE CLOUD",
+   "say": "The cloud is named after a lazy doodle."
+  },
+  {
+   "draw": "cloud_net",
+   "mode": "phone",
+   "cam": [
+    "wide"
+   ],
+   "show": "OLD PHONE NETWORKS",
+   "say": "Long before the internet, engineers drawing phone networks had a problem. The network in the middle was huge and messy."
+  },
+  {
+   "draw": "cloud_net",
+   "mode": "phone",
+   "label": "NOT OUR PROBLEM",
+   "cam": [
+    "cloud"
+   ],
+   "show": "JUST DRAW A CLOUD",
+   "say": "So instead of drawing every wire, they drew a fluffy cloud. It meant: stuff happens in here, and you don't need the details."
+  },
+  {
+   "draw": "cloud_net",
+   "mode": "diagram",
+   "cam": [
+    "boxes",
+    "cloud"
+   ],
+   "show": "COMPUTERS TOO",
+   "say": "When computer networks arrived, the doodle came along. Diagrams of the internet were full of clouds."
+  },
+  {
+   "draw": "big_text",
+   "big": "OCT 29 1996",
+   "sub": "A PLANNER NOTE",
+   "say": "Then on October twenty ninth, nineteen ninety six, Sean O'Sullivan wrote in his planner: Cloud computing. The cloud has no borders."
+  },
+  {
+   "draw": "cloud_net",
+   "mode": "word",
+   "label": "COMPAQ, 1996",
+   "cam": [
+    "word"
+   ],
+   "show": "THE FIRST USE",
+   "say": "He had just met George Favaloro of Compaq. Two weeks later, a Compaq plan used the phrase cloud computing.",
+   "tts": "He had just met George Favaloro of Com-pack. Two weeks later, a Com-pack plan used the phrase cloud computing."
+  },
+  {
+   "draw": "big_text",
+   "big": "WHO SAID IT?",
+   "sub": "NOBODY KNOWS FOR SURE",
+   "say": "Both men think they might have said it first. And it was a marketing term that went nowhere."
+  },
+  {
+   "draw": "big_text",
+   "big": "2006",
+   "sub": "GOOGLE + AMAZON",
+   "fx": "shake",
+   "say": "Ten years later, Google's boss Eric Schmidt used it on stage, and Amazon named a product Elastic Compute Cloud. Suddenly everyone said it."
+  },
+  {
+   "draw": "phone",
+   "screen": "BACKING UP\nPHOTOS...",
+   "cam": [
+    "wide"
+   ],
+   "show": "YOUR PHOTOS",
+   "say": "So where do your photos go when they're backed up to the cloud?"
+  },
+  {
+   "draw": "cloud_net",
+   "mode": "open",
+   "cam": [
+    "racks"
+   ],
+   "show": "DATA CENTERS",
+   "say": "Into giant buildings full of computers called data centers, owned by companies like Apple, Google and Amazon."
+  },
+  {
+   "draw": "hdd",
+   "cam": [
+    "wide"
+   ],
+   "show": "REAL HARD DRIVES",
+   "say": "There's nothing fluffy about it. It's racks of drives and wires, and a lot of electricity."
+  },
+  {
+   "draw": "big_text",
+   "big": "NO CLOUD",
+   "sub": "JUST SOMEONE ELSE'S COMPUTER",
+   "say": "As the old tech joke goes: there is no cloud. It's just someone else's computer."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
