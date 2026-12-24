@@ -1,0 +1,115 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "COMPUTERS USED\nTO BE PEOPLE",
+ "scenes": [
+  {
+   "draw": "human_computer",
+   "mode": "word",
+   "cam": [
+    "word"
+   ],
+   "show": "COMPUTER",
+   "say": "The first computers weren't machines. They were people."
+  },
+  {
+   "draw": "big_text",
+   "big": "1613",
+   "sub": "FIRST KNOWN USE",
+   "say": "The word computer first shows up in a book from sixteen thirteen. It meant a person who does math."
+  },
+  {
+   "draw": "human_computer",
+   "mode": "desk",
+   "cam": [
+    "person"
+   ],
+   "show": "A JOB TITLE",
+   "say": "For over three hundred years, computer was a job. You sat at a desk and calculated by hand, all day long."
+  },
+  {
+   "draw": "human_computer",
+   "mode": "desk",
+   "cam": [
+    "paper"
+   ],
+   "show": "PAGES OF MATH",
+   "say": "Astronomers needed them to work out where the stars and planets were. Navies needed them for the tables sailors used to find their way."
+  },
+  {
+   "draw": "human_computer",
+   "mode": "room",
+   "label": "HARVARD, 1880s",
+   "cam": [
+    "room"
+   ],
+   "show": "HARVARD COMPUTERS",
+   "say": "In the eighteen eighties, Harvard's observatory hired a team of women to study photos of the stars. They were called the Harvard Computers."
+  },
+  {
+   "draw": "big_text",
+   "big": "25 CENTS",
+   "sub": "AN HOUR",
+   "say": "Many were paid twenty five cents an hour, about half what men earned."
+  },
+  {
+   "draw": "big_text",
+   "big": "KILOGIRL",
+   "sub": "1,000 HOURS OF MATH",
+   "fx": "shake",
+   "say": "By World War Two, most human computers were women. One wartime math contractor even measured work in kilogirls: a thousand hours of calculating."
+  },
+  {
+   "draw": "room_computer",
+   "cam": [
+    "wide"
+   ],
+   "show": "ENIAC, 1945",
+   "say": "The first programmers of ENIAC, one of the first electronic computers, were women picked from the Army's human computers.",
+   "tts": "The first programmers of Eeniac, one of the first electronic computers, were women picked from the Army's human computers."
+  },
+  {
+   "draw": "human_computer",
+   "mode": "vs",
+   "cam": [
+    "machine"
+   ],
+   "show": "MACHINES TAKE OVER",
+   "say": "The new machines did the same job, so they took the same name."
+  },
+  {
+   "draw": "big_text",
+   "big": "1962",
+   "sub": "JOHN GLENN'S ORBIT",
+   "say": "But in nineteen sixty two, before John Glenn orbited Earth, he asked NASA to have Katherine Johnson check the machine's math by hand.",
+   "tts": "But in nineteen sixty two, before John Glenn orbited Earth, he asked Nasa to have Katherine Johnson check the machine's math by hand."
+  },
+  {
+   "draw": "human_computer",
+   "mode": "desk",
+   "label": "KATHERINE JOHNSON",
+   "cam": [
+    "wide"
+   ],
+   "show": "THE HUMAN CHECK",
+   "fx": "shake",
+   "say": "He trusted the human computer more than the electronic one."
+  },
+  {
+   "draw": "phone",
+   "screen": "COMPUTER\n= JOB TITLE",
+   "cam": [
+    "wide"
+   ],
+   "show": "IN YOUR POCKET",
+   "say": "So the computer in your pocket is named after a job people once did."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

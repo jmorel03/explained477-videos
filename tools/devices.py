@@ -1827,7 +1827,107 @@ def cloud_net(P, t, sc):
             P.line([(x - 35, y + 75), (x + 35, y + 75)], fill=GREEN, w=5)
     return {"cloud": (180, 280, 820, 790), "boxes": (100, 110, 900, 940)}
 
+def santa_radar(P, t, sc):
+    """NORAD tracks Santa. mode ad (1955 newspaper ad with phone number), redphone (red hotline phone ringing on a desk), radar (green scope with sweep and a sleigh blip), word (NORAD TRACKS SANTA). label, number. parts ad/number (ad), phone/desk (redphone), scope/blip (radar), word."""
+    mode = sc.get("mode", "ad"); lab = sc.get("label")
+    if mode == "word":
+        P.text(500, 380, "NORAD", 200, fill=CY)
+        P.text(500, 560, "TRACKS SANTA", 90, fill=RED)
+        if lab: P.text(500, 760, lab, 60, fill=YEL)
+        return {"word": (80, 200, 920, 820)}
+    if mode == "radar":
+        cx, cy, R = 500, 540, 360
+        P.circle(cx, cy, R, fill=(6, 30, 16), outline=GREEN, w=7)
+        for r in (90, 180, 270): P.circle(cx, cy, r, fill=None, outline=(40, 120, 70), w=2)
+        P.line([(cx - R, cy), (cx + R, cy)], fill=(40, 120, 70), w=2); P.line([(cx, cy - R), (cx, cy + R)], fill=(40, 120, 70), w=2)
+        for k in range(6):
+            a = t * 1.6 - k * 0.07
+            P.line([(cx, cy), (cx + math.cos(a) * R, cy + math.sin(a) * R)], fill=(80, 255 - k * 30, 140 - k * 15), w=8 - k)
+        bx = cx - 230 + (t * 40) % 460; by = cy - 120 + math.sin(t) * 40
+        for k in range(5): P.circle(bx - k * 22, by + k * 6, 10 - k * 1.5, fill=(255, 222, 70), outline=None)
+        P.circle(bx, by, 22, fill=RED if blink(t, 2) else YEL, outline=WHITE, w=3)
+        P.text(500, 110, lab or "SANTA SPOTTED", 56, fill=YEL)
+        return {"scope": (120, 150, 880, 920), "blip": (bx - 200, by - 200, bx + 200, by + 200)}
+    if mode == "redphone":
+        P.rect(60, 720, 940, 780, fill=FILL2, outline=METAL, w=5, r=8)
+        sh = math.sin(t * 40) * 8 if (t % 1.2) < 0.7 else 0
+        P.poly([(300 + sh, 720), (340 + sh, 540), (660 + sh, 540), (700 + sh, 720)], fill=(150, 20, 25), outline=RED, w=6)
+        P.circle(500 + sh, 630, 70, fill=(110, 10, 15), outline=(255, 140, 140), w=4)
+        for i in range(10):
+            a = -math.pi / 2 + i * 0.55
+            P.circle(500 + sh + math.cos(a) * 48, 630 + math.sin(a) * 48, 9, fill=DARK, outline=None)
+        P.rect(270 + sh, 450 - abs(sh), 730 + sh, 520 - abs(sh), fill=(150, 20, 25), outline=RED, w=6, r=30)
+        if (t % 1.2) < 0.7:
+            for k in (1, 2):
+                P.line([(250 - k * 30, 470 - k * 30), (210 - k * 30, 430 - k * 30)], fill=YEL, w=6)
+                P.line([(750 + k * 30, 470 - k * 30), (790 + k * 30, 430 - k * 30)], fill=YEL, w=6)
+        P.text(500, 860, sc.get("number", "TOP SECRET LINE"), 48, fill=WHITE)
+        P.text(500, 200, lab or "RING RING", 60, fill=YEL)
+        return {"phone": (150, 130, 850, 900), "desk": (40, 120, 960, 920)}
+    # ad
+    P.rect(120, 140, 880, 900, fill=(225, 220, 200), outline=METAL, w=6)
+    ink = (30, 30, 30)
+    P.text(500, 230, "HEY KIDS!", 80, fill=(170, 20, 20))
+    P.text(500, 320, "CALL SANTA", 70, fill=ink)
+    P.circle(500, 500, 95, fill=(240, 200, 170), outline=ink, w=4)
+    P.poly([(380, 520), (620, 520), (560, 640), (500, 670), (440, 640)], fill=WHITE, outline=ink, w=4)
+    P.poly([(410, 440), (590, 440), (520, 350), (480, 350)], fill=(200, 30, 30), outline=ink, w=4)
+    P.circle(470, 490, 10, fill=ink, outline=None); P.circle(530, 490, 10, fill=ink, outline=None)
+    num = sc.get("number", "ME 2-6681")
+    P.rect(180, 720, 820, 830, fill=(255, 240, 120) if blink(t, 1.2) else (225, 220, 200), outline=(170, 20, 20), w=5)
+    P.text(500, 775, num, 80, fill=ink)
+    P.text(500, 960, lab or "COLORADO SPRINGS, 1955", 48, fill=YEL)
+    return {"ad": (100, 120, 900, 1000), "number": (160, 620, 840, 900)}
+
+def human_computer(P, t, sc):
+    """When computers were people. mode desk (one person at a desk with paper and an adding machine), room (rows of people at desks), vs (person vs electronic machine), word (COMPUTER = A PERSON WHO COMPUTES). label. parts person/paper/calc (desk), room, person/machine (vs), word."""
+    mode = sc.get("mode", "desk"); lab = sc.get("label")
+    def person(cx, cy, s, col=CY, ph=0.0):
+        P.circle(cx, cy - 0.55 * s, 0.2 * s, fill=FILL2, outline=col, w=max(3, s * 0.025))
+        P.poly([(cx - 0.32 * s, cy + 0.2 * s), (cx - 0.22 * s, cy - 0.3 * s), (cx + 0.22 * s, cy - 0.3 * s), (cx + 0.32 * s, cy + 0.2 * s)], fill=FILL, outline=col, w=max(3, s * 0.025))
+        hx = cx + 0.25 * s + math.sin(t * 6 + ph) * 0.06 * s
+        P.line([(cx + 0.2 * s, cy - 0.2 * s), (hx, cy + 0.15 * s)], fill=col, w=max(3, s * 0.05))
+    def desk(cx, cy, s, ph=0.0):
+        P.rect(cx - 0.6 * s, cy + 0.2 * s, cx + 0.6 * s, cy + 0.3 * s, fill=FILL2, outline=METAL, w=max(2, s * 0.02))
+        P.rect(cx + 0.05 * s, cy + 0.02 * s, cx + 0.45 * s, cy + 0.2 * s, fill=WHITE, outline=METAL, w=2)
+    if mode == "word":
+        P.text(500, 340, "COMPUTER", 170, fill=GREEN)
+        P.text(500, 500, "= A PERSON", 90, fill=WHITE)
+        P.text(500, 610, "WHO COMPUTES", 80, fill=CY)
+        if lab: P.text(500, 800, lab, 60, fill=YEL)
+        return {"word": (60, 200, 940, 860)}
+    if mode == "room":
+        for r in range(3):
+            for c in range(3):
+                x = 200 + c * 300; y = 360 + r * 230
+                person(x - 30, y, 160, ph=r + c * 0.7); desk(x, y, 160)
+        P.text(500, 130, lab or "A ROOM FULL OF COMPUTERS", 46, fill=YEL)
+        return {"room": (40, 90, 960, 960)}
+    if mode == "vs":
+        person(260, 600, 380)
+        P.rect(80, 680, 440, 720, fill=FILL2, outline=METAL, w=4)
+        P.text(500, 560, "VS", 90, fill=RED)
+        P.rect(600, 300, 920, 840, fill=FILL, outline=GREEN, w=6, r=10)
+        for j in range(6):
+            for i in range(5):
+                on = blink(t, 2.5, i * 0.21 + j * 0.37)
+                P.circle(650 + i * 55, 360 + j * 70, 14, fill=YEL if on else DARK, outline=GREEN, w=2)
+        P.text(500, 160, lab or "PERSON VS MACHINE", 52, fill=YEL)
+        return {"person": (40, 200, 500, 900), "machine": (540, 220, 980, 900)}
+    # desk
+    person(380, 560, 520)
+    P.rect(80, 680, 920, 730, fill=FILL2, outline=METAL, w=5)
+    P.rect(520, 470, 800, 680, fill=WHITE, outline=METAL, w=4)
+    n = int(t * 3) % 6
+    for k in range(5):
+        if k <= n: P.text(660, 505 + k * 36, ["4,719", "x 3.14", "-----", "14,817", "+ 0.66"][k], 30, fill=(30, 30, 30))
+    P.rect(140, 600, 330, 680, fill=FILL, outline=GREEN, w=4, r=6)
+    for i in range(4):
+        for j in range(2): P.circle(170 + i * 42, 625 + j * 32, 11, fill=DARK, outline=GREEN, w=2)
+    P.text(500, 150, lab or "A HUMAN COMPUTER", 56, fill=YEL)
+    return {"person": (100, 90, 700, 780), "paper": (480, 420, 840, 720), "calc": (100, 520, 380, 720)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer]}

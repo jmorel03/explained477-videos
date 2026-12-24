@@ -1,0 +1,121 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "NORAD TRACKS SANTA\nBECAUSE OF A TYPO",
+ "scenes": [
+  {
+   "draw": "santa_radar",
+   "mode": "radar",
+   "cam": [
+    "scope"
+   ],
+   "show": "SANTA TRACKER",
+   "say": "The military tracks Santa because of a wrong number."
+  },
+  {
+   "draw": "santa_radar",
+   "mode": "ad",
+   "cam": [
+    "ad"
+   ],
+   "show": "A SEARS AD",
+   "say": "In nineteen fifty five, a Sears ad in Colorado Springs told kids they could call Santa on the phone."
+  },
+  {
+   "draw": "santa_radar",
+   "mode": "ad",
+   "cam": [
+    "number"
+   ],
+   "show": "WRONG NUMBER",
+   "say": "But the call didn't reach Santa. Either the number was misprinted, or a kid dialed it wrong. Nobody is quite sure."
+  },
+  {
+   "draw": "santa_radar",
+   "mode": "redphone",
+   "label": "CONAD HOTLINE",
+   "cam": [
+    "phone"
+   ],
+   "show": "THE RED PHONE",
+   "fx": "shake",
+   "say": "It rang on a red phone at the Continental Air Defense Command, the people watching the skies for a Cold War attack."
+  },
+  {
+   "draw": "big_text",
+   "big": "COL. HARRY SHOUP",
+   "sub": "THE OFFICER ON DUTY",
+   "say": "Colonel Harry Shoup picked up. A little voice asked: is this Santa Claus?",
+   "tts": "Colonel Harry Shoop picked up. A little voice asked: is this Santa Claus?"
+  },
+  {
+   "draw": "santa_radar",
+   "mode": "redphone",
+   "label": "HO HO HO",
+   "cam": [
+    "desk"
+   ],
+   "show": "HE PLAYED ALONG",
+   "say": "Instead of hanging up, he played along. Then he had his team give kids updates on where Santa was."
+  },
+  {
+   "draw": "santa_radar",
+   "mode": "radar",
+   "label": "SLEIGH ON RADAR",
+   "cam": [
+    "blip"
+   ],
+   "show": "SANTA ON RADAR",
+   "say": "Military radar, built to spot enemy bombers, was now reporting a sleigh."
+  },
+  {
+   "draw": "big_text",
+   "big": "1958",
+   "sub": "NORAD TAKES OVER",
+   "say": "In nineteen fifty eight, the new North American Aerospace Defense Command took over, and kept the tradition going.",
+   "tts": "In nineteen fifty eight, the new North American Aerospace Defense Command, NORAD, took over, and kept the tradition going."
+  },
+  {
+   "draw": "earth",
+   "label": "SANTA'S ROUTE",
+   "cam": [
+    "wide"
+   ],
+   "show": "WORLDWIDE",
+   "say": "Today it's a website, an app and a phone line, following Santa around the whole planet."
+  },
+  {
+   "draw": "phone",
+   "screen": "CALLING\nSANTA...",
+   "cam": [
+    "wide"
+   ],
+   "show": "VOLUNTEERS ANSWER",
+   "say": "On Christmas Eve, volunteers answer calls from tens of thousands of kids."
+  },
+  {
+   "draw": "santa_radar",
+   "mode": "word",
+   "label": "SINCE 1955",
+   "cam": [
+    "word"
+   ],
+   "show": "ONE WRONG NUMBER",
+   "fx": "shake",
+   "say": "All because of one wrong number, and one colonel who didn't hang up."
+  },
+  {
+   "draw": "big_text",
+   "big": "TONIGHT",
+   "sub": "CHECK WHERE SANTA IS",
+   "say": "It's Christmas Eve. Go check where Santa is right now."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
