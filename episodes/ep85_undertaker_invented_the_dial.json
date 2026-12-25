@@ -1,0 +1,113 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "AN UNDERTAKER\nINVENTED THE DIAL",
+ "scenes": [
+  {
+   "draw": "switchboard",
+   "mode": "dial",
+   "cam": [
+    "dial"
+   ],
+   "show": "THE PHONE DIAL",
+   "say": "The phone dial was invented by an undertaker. And the reason is petty."
+  },
+  {
+   "draw": "big_text",
+   "big": "1880s",
+   "sub": "KANSAS CITY",
+   "say": "In the late eighteen eighties, Almon Strowger ran a funeral business in Kansas City."
+  },
+  {
+   "draw": "switchboard",
+   "mode": "board",
+   "cam": [
+    "operator"
+   ],
+   "show": "EVERY CALL",
+   "say": "Back then, every call went through a human operator. You asked for a person, and she plugged in a cord to connect you."
+  },
+  {
+   "draw": "switchboard",
+   "mode": "board",
+   "cam": [
+    "plug"
+   ],
+   "show": "WRONG LINE?",
+   "fx": "shake",
+   "say": "As the story goes, Strowger was sure the operators were sending his customers to a rival undertaker."
+  },
+  {
+   "draw": "big_text",
+   "big": "HIS WIFE?",
+   "sub": "ONE VERSION OF THE STORY",
+   "say": "One version says the operator was the rival's wife. Nobody has proven that part."
+  },
+  {
+   "draw": "relay",
+   "cam": [
+    "wide"
+   ],
+   "show": "NO HUMANS",
+   "say": "So he decided to cut out the human. He designed a switch that connected calls by itself."
+  },
+  {
+   "draw": "big_text",
+   "big": "1891",
+   "sub": "PATENT GRANTED",
+   "say": "He got a patent in eighteen ninety one. The first automatic exchange opened in La Porte, Indiana, in eighteen ninety two."
+  },
+  {
+   "draw": "big_text",
+   "big": "BUTTONS",
+   "sub": "BEFORE THE DIAL",
+   "say": "The first phones for it used buttons that you tapped again and again for each digit."
+  },
+  {
+   "draw": "switchboard",
+   "mode": "dial",
+   "cam": [
+    "holes"
+   ],
+   "show": "FINGER HOLES",
+   "say": "The rotary dial with finger holes showed up around nineteen oh four. Spin it, and it sends one click for every number."
+  },
+  {
+   "draw": "switchboard",
+   "mode": "hook",
+   "cam": [
+    "hook"
+   ],
+   "show": "HANG UP",
+   "say": "Phones back then also hung the earpiece on a hook. That's why we still say hang up."
+  },
+  {
+   "draw": "phone",
+   "screen": "DIAL\nHANG UP",
+   "cam": [
+    "wide"
+   ],
+   "show": "STILL SAY IT",
+   "say": "Your phone has no dial and no hook, but you still dial numbers and hang up on people."
+  },
+  {
+   "draw": "switchboard",
+   "mode": "word",
+   "label": "DIAL",
+   "sub2": "THANKS TO AN UNDERTAKER",
+   "cam": [
+    "word"
+   ],
+   "show": "ONE ANGRY MAN",
+   "fx": "shake",
+   "say": "All because one undertaker didn't trust the operator."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY IS IT CALLED\nA SPREADSHEET?",
+ "scenes": [
+  {
+   "draw": "ledger",
+   "mode": "word",
+   "cam": [
+    "word"
+   ],
+   "show": "SPREADSHEET",
+   "say": "Spreadsheet is a weird word. And it's older than computers."
+  },
+  {
+   "draw": "ledger",
+   "mode": "book",
+   "cam": [
+    "book"
+   ],
+   "show": "PAPER LEDGERS",
+   "say": "Before computers, accountants kept their numbers in big paper ledgers."
+  },
+  {
+   "draw": "ledger",
+   "mode": "book",
+   "cam": [
+    "fold"
+   ],
+   "show": "THE SPREAD",
+   "say": "When a table was too wide, it spread across both open pages, like a magazine spread. That was a spread sheet."
+  },
+  {
+   "draw": "big_text",
+   "big": "1906",
+   "sub": "OR EARLIER",
+   "say": "Accountants were using the term by at least nineteen oh six."
+  },
+  {
+   "draw": "ledger",
+   "mode": "board",
+   "cam": [
+    "board"
+   ],
+   "show": "HARVARD, 1978",
+   "say": "In nineteen seventy eight, a Harvard Business School student named Dan Bricklin watched his professor work through a business model on a blackboard."
+  },
+  {
+   "draw": "ledger",
+   "mode": "board",
+   "cam": [
+    "cell"
+   ],
+   "show": "ERASE. REDO.",
+   "fx": "shake",
+   "say": "Every time one number changed, everything that depended on it had to be erased and worked out again by hand."
+  },
+  {
+   "draw": "big_text",
+   "big": "WHY NOT\nA COMPUTER?",
+   "say": "Bricklin wondered: why not let a computer do the redoing?"
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "VISICALC\n> A1: 120\n> B1: =A1*2",
+   "cam": [
+    "wide"
+   ],
+   "show": "VISICALC",
+   "say": "With his friend Bob Frankston, he built a program called VisiCalc, for the Apple Two."
+  },
+  {
+   "draw": "ledger",
+   "mode": "screen",
+   "label": "OCTOBER 1979",
+   "cam": [
+    "screen"
+   ],
+   "show": "ABOUT $100",
+   "say": "It went on sale in October nineteen seventy nine for about a hundred dollars. Change one cell, and everything updated instantly."
+  },
+  {
+   "draw": "big_text",
+   "big": "KILLER APP",
+   "sub": "PEOPLE BOUGHT COMPUTERS FOR IT",
+   "say": "Businesses bought Apple computers just to run it. It's often called the first killer app."
+  },
+  {
+   "draw": "big_text",
+   "big": "NO PATENT",
+   "sub": "ANYONE COULD COPY IT",
+   "say": "But Bricklin never patented it. A software patent was a long shot back then, so others copied the idea, like Lotus one two three, and later Excel."
+  },
+  {
+   "draw": "ledger",
+   "mode": "word",
+   "label": "FROM PAPER",
+   "cam": [
+    "word"
+   ],
+   "show": "STILL HERE",
+   "say": "So every time you open Excel or Google Sheets, you're using a word from paper ledgers."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

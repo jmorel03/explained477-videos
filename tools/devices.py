@@ -1927,7 +1927,114 @@ def human_computer(P, t, sc):
     P.text(500, 150, lab or "A HUMAN COMPUTER", 56, fill=YEL)
     return {"person": (100, 90, 700, 780), "paper": (480, 420, 840, 720), "calc": (100, 520, 380, 720)}
 
+def switchboard(P, t, sc):
+    """Early telephone story. mode board (operator at a cord switchboard), dial (rotary dial turning), hook (candlestick phone, earpiece on its hook), word (big word, from label). label. parts board/operator/plug (board), dial/holes/stop (dial), phone/hook/ear (hook), word."""
+    mode = sc.get("mode", "board"); lab = sc.get("label")
+    if mode == "word":
+        P.text(500, 420, lab or "DIAL", 190, fill=GREEN)
+        if sc.get("sub2"): P.text(500, 600, sc["sub2"], 52, fill=YEL)
+        return {"word": (60, 250, 940, 700)}
+    if mode == "dial":
+        P.circle(500, 520, 330, fill=FILL, outline=METAL, w=8)
+        ang = -0.9 * max(0.0, math.sin(t * 1.6))
+        for k in range(10):
+            a = math.radians(-60 - k * 27) + ang
+            x, y = 500 + 235 * math.cos(a), 520 + 235 * math.sin(a)
+            P.circle(x, y, 48, fill=DARK, outline=GREEN, w=4)
+            P.text(x, y, str((k + 1) % 10), 40, fill=WHITE)
+        P.circle(500, 520, 110, fill=FILL2, outline=GREEN, w=5)
+        P.line([(760, 700), (820, 760)], fill=YEL, w=12)
+        P.text(500, 520, lab or "DIAL", 48, fill=YEL)
+        return {"dial": (130, 150, 870, 890), "holes": (180, 200, 820, 840), "stop": (680, 620, 880, 820)}
+    if mode == "hook":
+        P.rect(380, 820, 620, 880, fill=FILL2, outline=METAL, w=5, r=10)
+        P.rect(470, 380, 530, 820, fill=FILL, outline=METAL, w=5)
+        P.circle(500, 360, 70, fill=FILL2, outline=GREEN, w=5)
+        P.circle(500, 360, 30, fill=DARK, outline=GREEN, w=3)
+        up = 1 if (int(t * 0.8) % 2) else 0
+        P.line([(530, 470), (620, 470), (620, 430)], fill=YEL, w=8)
+        ey = 330 - up * 120
+        P.rect(600, ey, 680, ey + 170, fill=FILL2, outline=CY, w=5, r=18)
+        P.line([(640, ey + 170), (640, 760), (530, 780)], fill=CY, w=4)
+        P.text(500, 140, lab or ("ON THE HOOK" if not up else "OFF THE HOOK"), 52, fill=YEL)
+        return {"phone": (300, 100, 760, 900), "hook": (520, 380, 720, 520), "ear": (560, 180, 720, 520)}
+    # board
+    P.rect(160, 150, 900, 760, fill=FILL, outline=METAL, w=6, r=10)
+    for r in range(5):
+        for c in range(8):
+            on = blink(t, 1.3, r * 0.31 + c * 0.17)
+            P.circle(230 + c * 88, 220 + r * 80, 20, fill=DARK, outline=GREEN, w=3)
+            if on and (r + c) % 3 == 0: P.circle(230 + c * 88, 220 + r * 80, 9, fill=YEL, outline=None)
+    for k in range(4):
+        x0 = 260 + k * 160; sw = math.sin(t * 2 + k) * 20
+        P.line([(x0, 720), (x0 + 40 + sw, 620), (300 + k * 150, 300 + (k % 3) * 80)], fill=RED if k == 1 else CY, w=5)
+    P.circle(160, 640, 90, fill=FILL2, outline=CY, w=5)
+    P.poly([(60, 900), (90, 740), (230, 740), (260, 900)], fill=FILL, outline=CY, w=5)
+    P.line([(200, 760), (330, 560)], fill=CY, w=10)
+    P.text(530, 80, lab or "THE OPERATOR", 52, fill=YEL)
+    return {"board": (140, 40, 920, 800), "operator": (40, 520, 360, 920), "plug": (240, 440, 620, 760)}
+
+def ledger(P, t, sc):
+    """Spreadsheet origin. mode book (open accounting ledger, one grid across both pages), board (blackboard grid, one number changes and the rest redo), screen (early computer with a grid program), word (SPREAD + SHEET). label. parts book/fold/grid (book), board/cell (board), screen/cell (screen), word."""
+    mode = sc.get("mode", "book"); lab = sc.get("label")
+    def grid(x0, y0, x1, y1, rows, cols, col, nums=None, hi=None, txt=(30, 30, 30), sz=26):
+        for i in range(rows + 1): P.line([(x0, y0 + (y1 - y0) * i / rows), (x1, y0 + (y1 - y0) * i / rows)], fill=col, w=2)
+        for j in range(cols + 1): P.line([(x0 + (x1 - x0) * j / cols, y0), (x0 + (x1 - x0) * j / cols, y1)], fill=col, w=2)
+        if nums:
+            for (i, j, s) in nums:
+                cx = x0 + (x1 - x0) * (j + 0.5) / cols; cy = y0 + (y1 - y0) * (i + 0.5) / rows
+                if hi == (i, j): P.rect(cx - (x1 - x0) / cols / 2 + 3, cy - (y1 - y0) / rows / 2 + 3, cx + (x1 - x0) / cols / 2 - 3, cy + (y1 - y0) / rows / 2 - 3, fill=YEL, outline=None)
+                P.text(cx, cy, s, sz, fill=txt)
+    if mode == "word":
+        P.text(500, 330, "SPREAD", 170, fill=GREEN)
+        P.text(500, 470, "+", 100, fill=WHITE)
+        P.text(500, 610, "SHEET", 170, fill=CY)
+        if lab: P.text(500, 790, lab, 56, fill=YEL)
+        return {"word": (60, 200, 940, 860)}
+    if mode == "board":
+        P.rect(80, 180, 920, 800, fill=(16, 40, 30), outline=(150, 110, 60), w=16)
+        step = int(t * 1.2)
+        base = [120, 80, 45, 30]
+        changed = step >= 2
+        vals = [150 if (changed and k == 0) else base[k] for k in range(4)]
+        tot = sum(vals)
+        nums = [(0, 0, "SALES"), (1, 0, "COSTS"), (2, 0, "RENT"), (3, 0, "TAX"), (4, 0, "TOTAL")]
+        for k in range(4): nums.append((k, 1, str(vals[k])))
+        nums.append((4, 1, str(tot) if step >= 4 or not changed else "?"))
+        grid(140, 240, 860, 740, 5, 2, (200, 220, 210), nums, hi=(0, 1) if changed else None, txt=WHITE, sz=46)
+        P.text(500, 870, lab or "CHANGE ONE NUMBER...", 50, fill=YEL)
+        return {"board": (60, 160, 940, 920), "cell": (480, 220, 880, 480)}
+    if mode == "screen":
+        P.rect(140, 120, 860, 690, fill=FILL, outline=METAL, w=8, r=30)
+        P.rect(190, 170, 810, 600, fill=DARK, outline=GREEN, w=4, r=10)
+        cols = "ABCD"
+        for j, c in enumerate(cols): P.text(300 + j * 130, 200, c, 30, fill=CY)
+        cur = int(t * 2) % 4
+        for i in range(5):
+            P.text(220, 250 + i * 66, str(i + 1), 28, fill=CY)
+            for j in range(4):
+                if (i, j) == (cur, 1): P.rect(240 + j * 130, 225 + i * 66, 360 + j * 130, 275 + i * 66, fill=GREEN, outline=None)
+                P.text(300 + j * 130, 250 + i * 66, str((i + 2) * (j + 3) * 7), 28, fill=DARK if (i, j) == (cur, 1) else GREEN)
+        P.rect(300, 690, 700, 740, fill=FILL2, outline=METAL, w=5)
+        P.rect(120, 760, 880, 900, fill=FILL, outline=METAL, w=6, r=12)
+        for r in range(2):
+            for c in range(12): P.rect(150 + c * 60, 785 + r * 50, 195 + c * 60, 820 + r * 50, fill=FILL2, outline=(50, 130, 85), w=2, r=3)
+        P.text(500, 70, lab or "1979", 50, fill=YEL)
+        return {"screen": (130, 40, 870, 760), "cell": (200, 160, 820, 620)}
+    # book
+    P.poly([(80, 250), (490, 290), (490, 830), (80, 790)], fill=WHITE, outline=METAL, w=4)
+    P.poly([(510, 290), (920, 250), (920, 790), (510, 830)], fill=WHITE, outline=METAL, w=4)
+    P.line([(500, 280), (500, 840)], fill=(120, 120, 120), w=8)
+    for i in range(10):
+        y = 330 + i * 46
+        P.line([(110, y), (890, y)], fill=(90, 160, 120), w=2)
+    for x in [180, 300, 420, 580, 700, 820]: P.line([(x, 310), (x, 790)], fill=(200, 90, 90), w=2)
+    sw = (math.sin(t * 2) + 1) / 2
+    P.line([(110, 560), (110 + 780 * sw, 560)], fill=YEL, w=10)
+    P.text(500, 150, lab or "ONE TABLE, TWO PAGES", 50, fill=YEL)
+    return {"book": (60, 100, 940, 860), "fold": (380, 260, 620, 860), "grid": (100, 300, 900, 800)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger]}
