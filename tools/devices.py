@@ -2034,7 +2034,119 @@ def ledger(P, t, sc):
     P.text(500, 150, lab or "ONE TABLE, TWO PAGES", 50, fill=YEL)
     return {"book": (60, 100, 940, 860), "fold": (380, 260, 620, 860), "grid": (100, 300, 900, 800)}
 
+def linux_name(P, t, sc):
+    """Linux was almost Freax. mode word (FREE + FREAK + X = FREAX), folder (1991 FTP server listing, folder typed as linux, freax crossed out), name (LINUS + UNIX = LINUX), post (1991 newsgroup post 'just a hobby'), everywhere (phone, server racks, supercomputer all running Linux). label. parts word, server/folder (folder), word/linus/unix (name), post/quote (post), phone/racks/all (everywhere)."""
+    mode = sc.get("mode", "word"); lab = sc.get("label")
+    if mode == "name":
+        P.text(290, 300, "LINUS", 110, fill=CY); P.text(500, 300, "+", 90, fill=WHITE); P.text(710, 300, "UNIX", 110, fill=GREEN)
+        f = min(1.0, t / 1.2)
+        P.line([(290, 370), (500, 370 + 140 * f)], fill=METAL, w=6); P.line([(710, 370), (500, 370 + 140 * f)], fill=METAL, w=6)
+        P.text(500, 600, "LINUX", 190, fill=YEL)
+        P.text(500, 820, lab or "TOO EGOTISTICAL?", 56, fill=WHITE)
+        return {"word": (60, 160, 940, 900), "linus": (120, 200, 480, 420), "unix": (530, 200, 900, 420)}
+    if mode == "folder":
+        P.rect(90, 130, 910, 870, fill=FILL, outline=METAL, w=8, r=24)
+        P.rect(130, 170, 870, 790, fill=DARK, outline=GREEN, w=4, r=10)
+        P.text(160, 215, "ftp.funet.fi", 40, fill=CY, anchor="lm")
+        P.text(160, 290, "/pub/os/", 44, fill=GREEN, anchor="lm")
+        for i, nm in enumerate(["minix/", "unix/"]):
+            P.text(230, 370 + i * 70, nm, 44, fill=METAL, anchor="lm")
+        P.text(230, 510, "freax/", 44, fill=(130, 90, 90), anchor="lm"); P.line([(220, 512), (420, 512)], fill=RED, w=8)
+        word = "linux/"; n = min(len(word), int(t * 5) + 1)
+        P.rect(215, 555, 640, 625, fill=FILL2, outline=YEL, w=4, r=8)
+        P.text(230, 590, word[:n] + ("_" if blink(t, 2) else ""), 50, fill=YEL, anchor="lm")
+        P.text(500, 830, lab or "SEPTEMBER 1991", 46, fill=YEL)
+        return {"server": (60, 100, 940, 900), "folder": (160, 450, 700, 660)}
+    if mode == "post":
+        P.rect(80, 160, 920, 840, fill=WHITE, outline=METAL, w=6, r=14)
+        P.rect(80, 160, 920, 250, fill=(200, 215, 210), outline=METAL, w=6, r=14)
+        P.text(120, 205, "comp.os.minix", 40, fill=DARK, anchor="lm")
+        lines = ["I'm doing a (free)", "operating system", "(just a hobby,", "won't be big and", "professional...)"]
+        n = min(len(lines), int(t * 2.2) + 1)
+        for i in range(n):
+            col = (180, 40, 40) if i in (2, 3, 4) else (30, 30, 30)
+            P.text(130, 320 + i * 95, lines[i], 54, fill=col, anchor="lm")
+        P.text(500, 100, lab or "AUGUST 25, 1991", 50, fill=YEL)
+        return {"post": (60, 60, 940, 860), "quote": (100, 450, 900, 800)}
+    if mode == "everywhere":
+        # phone
+        P.rect(90, 300, 330, 760, fill=FILL, outline=GREEN, w=6, r=34)
+        P.rect(115, 345, 305, 700, fill=DARK, outline=CY, w=3, r=10)
+        P.text(210, 520, "ANDROID", 30, fill=GREEN)
+        # racks
+        for i, x in enumerate([450, 640, 830]):
+            P.rect(x - 80, 230, x + 80, 820, fill=FILL, outline=METAL, w=5, r=8)
+            for j in range(8):
+                y = 260 + j * 68; P.rect(x - 66, y, x + 66, y + 50, fill=FILL2, outline=GREEN, w=2, r=4)
+                P.circle(x + 48, y + 25, 7, fill=GREEN if blink(t, 3, i * 0.3 + j * 0.17) else DARK, outline=None)
+        P.text(500, 130, lab or "RUNS ON LINUX", 64, fill=YEL)
+        P.text(640, 880, "SUPERCOMPUTERS", 40, fill=CY)
+        return {"phone": (60, 250, 360, 800), "racks": (350, 180, 940, 920), "all": (40, 60, 960, 940)}
+    # word
+    P.text(500, 230, "FREAX", 190, fill=YEL)
+    parts = [("FREE", 200, GREEN), ("FREAK", 500, CY), ("X", 800, RED)]
+    n = min(3, int(t * 2) + 1)
+    for i in range(n):
+        s_, x, c = parts[i]
+        P.line([(500, 340), (x, 470)], fill=METAL, w=5)
+        P.text(x, 540, s_, 90, fill=c)
+    if n == 3: P.text(800, 640, "(UNIX)", 44, fill=METAL)
+    P.text(500, 820, lab or "THE NAME HE PICKED", 56, fill=WHITE)
+    return {"word": (60, 100, 940, 900)}
+
+def java_cup(P, t, sc):
+    """Why Java is called Java. mode tree (oak tree outside an office window), word (OAK crossed out, TAKEN), cup (steaming coffee cup with JAVA), hex (class file bytes CA FE BA BE), script (JAVA vs JAVASCRIPT, not related). label. parts window/tree (tree), word, cup/steam (cup), bytes/file (hex), word (script)."""
+    mode = sc.get("mode", "cup"); lab = sc.get("label")
+    if mode == "tree":
+        P.rect(120, 160, 880, 860, fill=FILL, outline=METAL, w=14, r=8)
+        P.line([(500, 160), (500, 860)], fill=METAL, w=10); P.line([(120, 510), (880, 510)], fill=METAL, w=10)
+        P.rect(470, 560, 530, 840, fill=(110, 80, 50), outline=(160, 120, 80), w=4)
+        sway = math.sin(t * 2) * 10
+        for (dx, dy, r) in [(-150, 420, 150), (150, 420, 150), (0, 320, 170), (-80, 520, 130), (90, 530, 130)]:
+            P.circle(500 + dx + sway, dy, r, fill=(30, 90, 50), outline=GREEN, w=4)
+        P.text(500, 90, lab or "OAK", 70, fill=YEL)
+        return {"window": (90, 120, 910, 900), "tree": (300, 140, 700, 860)}
+    if mode == "word":
+        P.text(500, 330, "OAK", 230, fill=GREEN)
+        if t > 0.6: P.line([(230, 420), (770, 240)], fill=RED, w=18)
+        if t > 1.0:
+            P.rect(260, 540, 740, 680, fill=None, outline=RED, w=10, r=10)
+            P.text(500, 610, "TAKEN", 100, fill=RED)
+        P.text(500, 820, lab or "TRADEMARK", 56, fill=WHITE)
+        return {"word": (60, 150, 940, 880)}
+    if mode == "hex":
+        P.rect(140, 140, 860, 860, fill=FILL, outline=METAL, w=6, r=14)
+        P.text(500, 200, lab or "EVERY JAVA FILE STARTS:", 40, fill=YEL)
+        byts = ["CA", "FE", "BA", "BE"]
+        n = min(4, int(t * 2.5) + 1)
+        for i in range(4):
+            x = 230 + i * 180
+            P.rect(x - 75, 290, x + 75, 420, fill=FILL2 if i < n else DARK, outline=YEL if i < n else GREEN, w=5, r=10)
+            if i < n: P.text(x, 355, byts[i], 70, fill=YEL)
+        for r in range(4):
+            for c in range(8):
+                P.text(205 + c * 84, 500 + r * 80, "%02X" % ((r * 37 + c * 91 + 13) % 256), 36, fill=(50, 130, 85))
+        return {"file": (100, 100, 900, 900), "bytes": (130, 260, 870, 450)}
+    if mode == "script":
+        P.text(500, 260, "JAVA", 150, fill=YEL)
+        P.text(500, 470, "JAVASCRIPT", 110, fill=CY)
+        P.text(500, 640, "NOT RELATED", 80, fill=RED)
+        P.text(500, 800, lab or "JUST MARKETING", 54, fill=WHITE)
+        return {"word": (60, 140, 940, 880)}
+    # cup
+    P.poly([(300, 420), (700, 420), (660, 800), (340, 800)], fill=WHITE, outline=METAL, w=6)
+    P.circle(730, 560, 80, fill=None, outline=WHITE, w=22)
+    P.poly([(300, 420), (700, 420), (690, 470), (310, 470)], fill=(110, 70, 40), outline=None)
+    P.rect(240, 800, 760, 840, fill=METAL, outline=None, r=20)
+    for k in range(3):
+        x = 400 + k * 100
+        pts = [(x + 25 * math.sin(t * 3 + k + y / 40), y) for y in range(160, 400, 12)]
+        P.line(pts, fill=METAL, w=6)
+    P.text(500, 630, "JAVA", 100, fill=(110, 70, 40))
+    if lab: P.text(500, 920, lab, 52, fill=YEL)
+    return {"cup": (180, 140, 840, 880), "steam": (300, 120, 700, 440)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup]}

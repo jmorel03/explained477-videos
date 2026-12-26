@@ -1,0 +1,110 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "JAVA WAS NAMED\nAFTER A TREE?",
+ "scenes": [
+  {
+   "draw": "java_cup",
+   "mode": "tree",
+   "cam": [
+    "tree"
+   ],
+   "show": "A TREE",
+   "say": "Java, one of the world's biggest programming languages, was first named after a tree.",
+   "label": " "
+  },
+  {
+   "draw": "big_text",
+   "big": "SUN\nMICROSYSTEMS",
+   "sub": "EARLY 1990s",
+   "say": "In the early nineties, James Gosling and a small team at Sun Microsystems built a new language for smart devices like TV set top boxes."
+  },
+  {
+   "draw": "java_cup",
+   "mode": "tree",
+   "label": "OUTSIDE HIS WINDOW",
+   "cam": [
+    "window"
+   ],
+   "show": "OAK",
+   "say": "Gosling named it Oak, after an oak tree outside his office window."
+  },
+  {
+   "draw": "java_cup",
+   "mode": "word",
+   "cam": [
+    "word"
+   ],
+   "show": "PROBLEM",
+   "fx": "shake",
+   "say": "Then the lawyers checked. Oak was already a trademark, owned by a company called Oak Technology."
+  },
+  {
+   "draw": "big_text",
+   "big": "NEW NAME\nNEEDED",
+   "sub": "BRAINSTORM",
+   "say": "So the team got together to brainstorm a new name. Silk was one of the top picks."
+  },
+  {
+   "draw": "java_cup",
+   "mode": "cup",
+   "cam": [
+    "cup"
+   ],
+   "show": "COFFEE",
+   "say": "But they drank a lot of coffee. Java is a nickname for coffee, from the island of Java in Indonesia."
+  },
+  {
+   "draw": "java_cup",
+   "mode": "cup",
+   "label": "1995",
+   "cam": [
+    "steam"
+   ],
+   "show": "MAY 1995",
+   "say": "In May nineteen ninety five, Sun launched it to the world as Java, with a steaming coffee cup logo."
+  },
+  {
+   "draw": "java_cup",
+   "mode": "hex",
+   "cam": [
+    "file",
+    "bytes"
+   ],
+   "show": "HIDDEN JOKE",
+   "say": "The coffee joke goes even deeper. Every compiled Java file starts with the same secret code: cafe babe."
+  },
+  {
+   "draw": "big_text",
+   "big": "CAFE BABE",
+   "sub": "IN EVERY JAVA FILE",
+   "say": "Gosling said it was a nod to a cafe his team went to for lunch in Palo Alto."
+  },
+  {
+   "draw": "java_cup",
+   "mode": "script",
+   "cam": [
+    "word"
+   ],
+   "show": "PLOT TWIST",
+   "say": "And JavaScript? It has almost nothing to do with Java. Netscape renamed it in late nineteen ninety five to ride Java's hype."
+  },
+  {
+   "draw": "java_cup",
+   "mode": "word",
+   "label": "OAK > JAVA",
+   "cam": [
+    "word"
+   ],
+   "show": "ONE TRADEMARK",
+   "say": "So billions of devices run code named after coffee, all because the tree's name was taken."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

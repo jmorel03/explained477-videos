@@ -1,0 +1,121 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "LINUX WAS NEVER\nMEANT TO BE LINUX",
+ "scenes": [
+  {
+   "draw": "linux_name",
+   "mode": "name",
+   "cam": [
+    "word"
+   ],
+   "show": "WRONG NAME",
+   "say": "Linux was never supposed to be called Linux."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "post",
+   "cam": [
+    "post"
+   ],
+   "show": "HELSINKI, 1991",
+   "say": "In nineteen ninety one, a twenty one year old student in Finland named Linus Torvalds was writing his own operating system."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "post",
+   "cam": [
+    "quote"
+   ],
+   "show": "JUST A HOBBY",
+   "fx": "shake",
+   "say": "He announced it online and called it just a hobby. He said it wouldn't be big and professional."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "word",
+   "cam": [
+    "word"
+   ],
+   "show": "HIS PICK",
+   "say": "And he already had a name for it: Freax. Free, plus freak, plus an X, for Unix."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "name",
+   "label": "HIS OWN NAME",
+   "cam": [
+    "word"
+   ],
+   "show": "TOO EGOTISTICAL",
+   "say": "He had thought about Linux, but naming it after himself felt too egotistical."
+  },
+  {
+   "draw": "big_text",
+   "big": "ARI LEMMKE",
+   "sub": "RAN THE SERVER",
+   "say": "To share the code, he needed a server. A friend named Ari Lemmke helped run one at a Helsinki university."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "folder",
+   "cam": [
+    "server",
+    "folder"
+   ],
+   "show": "THE FOLDER",
+   "say": "Ari didn't like the name Freax. So when he made the folder for the files, he simply named it Linux, without asking."
+  },
+  {
+   "draw": "big_text",
+   "big": "\"HIS DOING\"",
+   "sub": "THE NAME STUCK",
+   "say": "Version zero point zero one went up in September nineteen ninety one. Linus later wrote that the name was Ari's doing, and it stuck."
+  },
+  {
+   "draw": "retro_pc",
+   "screen": "# Makefile for\n# the FREAX-kernel",
+   "cam": [
+    "wide"
+   ],
+   "show": "STILL HIDING",
+   "say": "But Freax didn't fully disappear. The very first version's build file still calls it the Freax kernel."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "everywhere",
+   "cam": [
+    "phone"
+   ],
+   "show": "IN YOUR POCKET",
+   "say": "And that hobby got big. Every Android phone runs on the Linux kernel."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "everywhere",
+   "cam": [
+    "racks"
+   ],
+   "show": "TOP 500",
+   "fx": "shake",
+   "say": "So do all of the world's five hundred fastest supercomputers."
+  },
+  {
+   "draw": "linux_name",
+   "mode": "word",
+   "label": "ALMOST",
+   "cam": [
+    "word"
+   ],
+   "show": "ONE FOLDER",
+   "say": "All of it could have been called Freax, if one guy hadn't renamed a folder."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}
