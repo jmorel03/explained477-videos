@@ -1,0 +1,130 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "FIREFOX WASN'T\nITS REAL NAME",
+ "scenes": [
+  {
+   "draw": "fox_names",
+   "mode": "window",
+   "name": "PHOENIX",
+   "cam": [
+    "icon"
+   ],
+   "show": "PHOENIX",
+   "say": "Firefox wasn't Firefox. It was born with a totally different name."
+  },
+  {
+   "draw": "big_text",
+   "big": "MOZILLA",
+   "sub": "2002",
+   "say": "In two thousand two, Blake Ross and Dave Hyatt at Mozilla started building a fast, lightweight web browser."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "window",
+   "name": "PHOENIX",
+   "label": "SEPT 2002",
+   "cam": [
+    "window"
+   ],
+   "show": "FIRST NAME",
+   "say": "They called it Phoenix, after the mythical bird that rises from the ashes."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "clash",
+   "name": "PHOENIX",
+   "cam": [
+    "both"
+   ],
+   "show": "PROBLEM",
+   "fx": "shake",
+   "say": "But Phoenix Technologies, a company that makes the BIOS that starts up PCs, already used that name, and even had its own browser."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "names",
+   "upto": 2,
+   "cam": [
+    "firebird"
+   ],
+   "show": "NAME TWO",
+   "say": "So in two thousand three, Phoenix became Firebird."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "clash",
+   "name": "FIREBIRD",
+   "owner": "FIREBIRD\nDATABASE",
+   "theirs": "OPEN SOURCE",
+   "cam": [
+    "both"
+   ],
+   "show": "AGAIN?!",
+   "say": "Then it happened again. Firebird was already the name of an open source database, and its community pushed back hard."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "names",
+   "upto": 3,
+   "cam": [
+    "firefox"
+   ],
+   "show": "NAME THREE",
+   "say": "So on February ninth, two thousand four, the browser got its third name: Firefox."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "panda",
+   "cam": [
+    "face"
+   ],
+   "show": "THE SECRET",
+   "say": "And here's the secret. Firefox isn't a fox on fire. It's a nickname for the red panda."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "panda",
+   "label": "THE MASCOT",
+   "cam": [
+    "panda"
+   ],
+   "show": "RED PANDA",
+   "say": "The red panda became the project's mascot, even though most people see a fox in the logo."
+  },
+  {
+   "draw": "big_text",
+   "big": "FIREFOX 1.0",
+   "sub": "NOVEMBER 9, 2004",
+   "say": "Firefox one point oh launched on November ninth, two thousand four, as a free alternative to Internet Explorer."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "ad",
+   "cam": [
+    "paper",
+    "names"
+   ],
+   "show": "FAN-FUNDED",
+   "say": "Fans then chipped in to buy a two page ad in The New York Times, printed with thousands of their names."
+  },
+  {
+   "draw": "fox_names",
+   "mode": "names",
+   "upto": 3,
+   "label": "THIRD TIME LUCKY",
+   "cam": [
+    "names"
+   ],
+   "show": "3 NAMES",
+   "say": "Three names in two years, and the one that finally stuck belonged to a red panda."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

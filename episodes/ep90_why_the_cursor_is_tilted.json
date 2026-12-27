@@ -1,0 +1,125 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WHY IS YOUR\nCURSOR TILTED?",
+ "scenes": [
+  {
+   "draw": "cursor_arrow",
+   "mode": "screen",
+   "cam": [
+    "cursor"
+   ],
+   "show": "TILTED",
+   "say": "Your mouse pointer is tilted, and it's not for style."
+  },
+  {
+   "draw": "wood_mouse",
+   "cam": [
+    "wide"
+   ],
+   "show": "1968",
+   "say": "In nineteen sixty eight, Doug Engelbart showed the world the first computer mouse."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "bug",
+   "cam": [
+    "screen",
+    "cursor"
+   ],
+   "show": "THE BUG",
+   "say": "On his screen, the pointer was an arrow pointing straight up. His team called it the bug."
+  },
+  {
+   "draw": "big_text",
+   "big": "XEROX PARC",
+   "sub": "THE ALTO, 1973",
+   "say": "Then researchers at Xerox PARC built the Alto, one of the first computers with a mouse and windows.",
+   "tts": "Then researchers at Xerox Park built the Alto, one of the first computers with a mouse and windows."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "upright",
+   "cam": [
+    "grid"
+   ],
+   "show": "16 x 16",
+   "say": "The Alto drew its pointer on a tiny grid, just sixteen by sixteen pixels."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "upright",
+   "cam": [
+    "tip"
+   ],
+   "show": "JAGGED",
+   "fx": "shake",
+   "say": "An upright arrow that small has two slanted edges, and both turn into jagged steps."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "tilted",
+   "cam": [
+    "edge"
+   ],
+   "show": "THE FIX",
+   "say": "Computer scientist Alan Kay said he fixed it by making one side perfectly straight, and only the other side slanted."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "tilted",
+   "label": "ONE PIXEL TIP",
+   "cam": [
+    "tip"
+   ],
+   "show": "SHARP TIP",
+   "say": "That gives a clean arrowhead with a sharp, one pixel tip, so you know exactly where you're clicking."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "compare",
+   "cam": [
+    "both"
+   ],
+   "show": "EASIER TO SEE",
+   "say": "Some histories add another reason: a tilted arrow stands out better against straight lines of text."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "today",
+   "cam": [
+    "cursor",
+    "row"
+   ],
+   "show": "COPIED",
+   "say": "Apple kept that shape for the Lisa and the Mac, and Windows followed."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "screen",
+   "label": "STILL LEANING",
+   "cam": [
+    "screen"
+   ],
+   "show": "50+ YEARS",
+   "say": "Today's screens have millions of pixels, but the pointer still leans, a leftover from a tiny grid in the nineteen seventies."
+  },
+  {
+   "draw": "cursor_arrow",
+   "mode": "tilted",
+   "label": "NOW YOU'LL SEE IT",
+   "cam": [
+    "grid"
+   ],
+   "show": "LOOK DOWN",
+   "say": "Now you'll notice it every single time you move your mouse."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

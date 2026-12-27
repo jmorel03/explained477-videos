@@ -2146,7 +2146,150 @@ def java_cup(P, t, sc):
     if lab: P.text(500, 920, lab, 52, fill=YEL)
     return {"cup": (180, 140, 840, 880), "steam": (300, 120, 700, 440)}
 
+_TILT = ["X", "XX", "XXX", "XXXX", "XXXXX", "XXXXXX", "XXXXXXX", "XXXXXXXX", "XXXXXXXXX", "XXXXX", "XX.XX", "X...XX", "....XX", ".....XX", ".....XX"]
+_UPRIGHT = ["......X", "......X", ".....XXX", ".....XXX", "....XXXXX", "....XXXXX", "...XXXXXXX", "...XXXXXXX", "..XXXXXXXXX", "......X", "......X", "......X", "......X", "......X", "......X"]
+
+def _bitmap(P, rows, x0, y0, c, col, ox=0, oy=0, grid=True, n=16, edge=None):
+    if grid:
+        P.rect(x0, y0, x0 + n * c, y0 + n * c, fill=DARK, outline=METAL, w=4)
+        for k in range(n + 1):
+            P.line([(x0 + k * c, y0), (x0 + k * c, y0 + n * c)], fill=(30, 70, 50), w=1)
+            P.line([(x0, y0 + k * c), (x0 + n * c, y0 + k * c)], fill=(30, 70, 50), w=1)
+    for r, row in enumerate(rows):
+        for q, ch in enumerate(row):
+            if ch == "X":
+                x = x0 + (q + ox) * c; y = y0 + (r + oy) * c
+                hl = edge and edge(q, r, row)
+                P.rect(x + 1, y + 1, x + c - 1, y + c - 1, fill=YEL if hl else col, outline=None)
+
+def cursor_arrow(P, t, sc):
+    """Why the mouse pointer is tilted. mode screen (text lines + tilted pointer gliding), bug (1960s screen, upright pointer called 'BUG'), upright (16x16 grid, symmetric arrow, jagged), tilted (16x16 grid, tilted arrow, straight left edge lit), compare (both side by side), today (big pointer + LISA/MAC/WINDOWS). label; parts screen/cursor, grid/tip/edge, left/right/both, cursor/row."""
+    mode = sc.get("mode", "screen"); lab = sc.get("label")
+    if mode in ("screen", "bug"):
+        P.rect(100, 140, 900, 760, fill=FILL, outline=METAL, w=8, r=24)
+        P.rect(140, 180, 860, 720, fill=DARK, outline=GREEN, w=4, r=10)
+        for k in range(7):
+            P.line([(180, 230 + k * 64), (180 + (560 - (k * 97) % 260), 230 + k * 64)], fill=(50, 130, 85), w=14)
+        cx = 520 + 120 * math.sin(t * 1.1); cy = 470 + 80 * math.sin(t * 0.8)
+        rows = _UPRIGHT if mode == "bug" else _TILT
+        c = 11
+        for r, row in enumerate(rows):
+            for q, ch in enumerate(row):
+                if ch == "X":
+                    x = cx + q * c - (66 if mode == "bug" else 0); y = cy + r * c
+                    P.rect(x, y, x + c, y + c, fill=WHITE, outline=None)
+        if mode == "bug":
+            P.text(cx + 130, cy + 60, "BUG", 56, fill=YEL)
+        P.rect(420, 760, 580, 820, fill=FILL2, outline=METAL, w=4)
+        P.text(500, 890, lab or ("1968" if mode == "bug" else "LOOK CLOSER"), 56, fill=YEL)
+        return {"screen": (80, 120, 920, 920), "cursor": (cx - 160, cy - 80, cx + 260, cy + 240)}
+    if mode in ("upright", "tilted"):
+        c = 42; x0 = 500 - 8 * c; y0 = 150
+        if mode == "upright":
+            _bitmap(P, _UPRIGHT, x0, y0, c, RED if t > 1.2 else WHITE, ox=1, oy=0)
+            P.text(500, 900, lab or "BOTH EDGES JAGGED", 54, fill=RED)
+            tip = (x0 + 4 * c, y0 - 20, x0 + 11 * c, y0 + 6 * c)
+        else:
+            edge = (lambda q, r, row: q == 0 and r < 12) if t > 0.8 else None
+            _bitmap(P, _TILT, x0, y0, c, WHITE, ox=3, oy=1, edge=edge)
+            P.text(500, 900, lab or "ONE STRAIGHT EDGE", 54, fill=YEL)
+            tip = (x0 + 1 * c, y0, x0 + 8 * c, y0 + 7 * c)
+        return {"grid": (x0 - 40, y0 - 40, x0 + 16 * c + 40, y0 + 16 * c + 140), "tip": tip,
+                "edge": (x0 + 1 * c, y0, x0 + 9 * c, y0 + 13 * c)}
+    if mode == "compare":
+        c = 22
+        for k, (rows, ox, oy, col, word) in enumerate([(_UPRIGHT, 1, 0, RED, "UPRIGHT"), (_TILT, 3, 1, GREEN, "TILTED")]):
+            x0 = 90 + k * 460; y0 = 260
+            _bitmap(P, rows, x0, y0, c, WHITE, ox=ox, oy=oy)
+            P.text(x0 + 8 * c, y0 + 16 * c + 60, word, 56, fill=col)
+            if k == 0 and t > 1.0: P.text(x0 + 8 * c, y0 - 60, "BLURRY", 44, fill=RED)
+            if k == 1 and t > 1.0: P.text(x0 + 8 * c, y0 - 60, "SHARP", 44, fill=GREEN)
+        if lab: P.text(500, 860, lab, 52, fill=YEL)
+        return {"left": (60, 160, 500, 760), "right": (520, 160, 960, 760), "both": (60, 160, 960, 900)}
+    # today
+    c = 26; x0 = 330; y0 = 140
+    _bitmap(P, _TILT, x0, y0, c, WHITE, ox=0, oy=0, grid=False)
+    for i, w in enumerate(["LISA", "MAC", "WINDOWS"]):
+        x = 200 + i * 300
+        on = t > 0.5 + i * 0.5
+        P.rect(x - 130, 640, x + 130, 740, fill=FILL2 if on else DARK, outline=YEL if on else GREEN, w=5, r=12)
+        P.text(x, 690, w, 46, fill=YEL if on else (60, 120, 80))
+    P.text(500, 860, lab or "SAME TILT", 56, fill=CY)
+    return {"cursor": (250, 100, 700, 560), "row": (40, 600, 960, 800)}
+
+def _flame_bird(P, x, y, s, t, col=(255, 140, 40)):
+    f = math.sin(t * 6) * 0.08
+    P.poly([(x, y - 120 * s), (x + 60 * s, y - 20 * s), (x + 130 * s, y - 90 * s * (1 + f)), (x + 90 * s, y + 60 * s),
+            (x, y + 120 * s), (x - 90 * s, y + 60 * s), (x - 130 * s, y - 90 * s * (1 - f)), (x - 60 * s, y - 20 * s)], fill=col, outline=YEL, w=4)
+    P.circle(x, y - 40 * s, 22 * s, fill=YEL, outline=None)
+
+def _red_panda(P, x, y, s, t):
+    o = (220, 100, 40)
+    tail = math.sin(t * 2) * 30
+    for k in range(6):
+        P.circle(x + (250 + k * 40) * s, y + (180 - k * 55) * s + tail * k / 6 * s, 52 * s, fill=o if k % 2 == 0 else (110, 50, 25), outline=None)
+    P.circle(x - 125 * s, y - 120 * s, 60 * s, fill=o, outline=WHITE, w=6)
+    P.circle(x + 125 * s, y - 120 * s, 60 * s, fill=o, outline=WHITE, w=6)
+    P.circle(x, y, 170 * s, fill=o, outline=None)
+    P.circle(x - 80 * s, y - 50 * s, 42 * s, fill=WHITE, outline=None); P.circle(x + 80 * s, y - 50 * s, 42 * s, fill=WHITE, outline=None)
+    P.circle(x, y + 70 * s, 75 * s, fill=WHITE, outline=None)
+    P.circle(x - 70 * s, y - 10 * s, 18 * s, fill=DARK, outline=None); P.circle(x + 70 * s, y - 10 * s, 18 * s, fill=DARK, outline=None)
+    P.circle(x, y + 50 * s, 20 * s, fill=DARK, outline=None)
+
+def fox_names(P, t, sc):
+    """Firefox's names. mode window (browser window titled with `name`, flame-bird icon), clash (our `name` vs `owner` box, TAKEN), names (PHOENIX > FIREBIRD > FIREFOX, struck one by one), panda (red panda; label), ad (two-page newspaper spread of tiny donor names). label; parts window/icon, left/right/both, names/phoenix/firebird/firefox, panda/face/tail, paper/names."""
+    mode = sc.get("mode", "window"); lab = sc.get("label"); name = sc.get("name", "PHOENIX")
+    if mode == "window":
+        P.rect(80, 170, 920, 820, fill=FILL, outline=METAL, w=6, r=18)
+        P.rect(80, 170, 920, 250, fill=FILL2, outline=METAL, w=6, r=18)
+        for i, col in enumerate([RED, YEL, GREEN]): P.circle(130 + i * 45, 210, 14, fill=col, outline=None)
+        P.text(560, 210, name, 46, fill=WHITE)
+        P.rect(120, 280, 880, 340, fill=DARK, outline=GREEN, w=3, r=20)
+        P.text(150, 310, "http://", 32, fill=(60, 140, 90), anchor="lm")
+        _flame_bird(P, 500, 560, 1.4, t)
+        P.text(500, 900, lab or "2002", 60, fill=YEL)
+        return {"window": (60, 140, 940, 960), "icon": (280, 360, 720, 760)}
+    if mode == "clash":
+        owner = sc.get("owner", "PHOENIX\nTECHNOLOGIES")
+        P.rect(50, 300, 440, 640, fill=FILL2, outline=CY, w=6, r=14)
+        P.text(245, 400, name, 56, fill=CY); P.text(245, 520, sc.get("ours", "BROWSER"), 40, fill=METAL)
+        P.rect(560, 300, 950, 640, fill=FILL2, outline=YEL, w=6, r=14)
+        for i, ln in enumerate(owner.split("\n")): P.text(755, 380 + i * 60, ln, 40, fill=YEL)
+        P.text(755, 560, sc.get("theirs", "BIOS MAKER"), 40, fill=METAL)
+        P.text(500, 470, "VS", 50, fill=WHITE)
+        if t > 0.9:
+            P.line([(70, 620), (420, 320)], fill=RED, w=14)
+            P.text(500, 760, "NAME TAKEN", 70, fill=RED)
+        if lab: P.text(500, 180, lab, 54, fill=YEL)
+        return {"left": (40, 250, 500, 700), "right": (500, 250, 960, 700), "both": (40, 140, 960, 840)}
+    if mode == "names":
+        items = [("PHOENIX", "2002"), ("FIREBIRD", "2003"), ("FIREFOX", "2004")]
+        k = int(sc.get("upto", 3))
+        for i, (w, y) in enumerate(items):
+            yy = 260 + i * 220
+            col = YEL if i == k - 1 else (CY if i < k else (50, 90, 70))
+            P.text(370, yy, w, 92, fill=col); P.text(840, yy, y, 56, fill=METAL)
+            if i < k - 1 and t > 0.5 + i * 0.4: P.line([(100, yy), (640, yy)], fill=RED, w=14)
+        if lab: P.text(500, 900, lab, 54, fill=YEL)
+        return {"names": (60, 140, 960, 860), "phoenix": (100, 160, 940, 360), "firebird": (100, 380, 940, 580), "firefox": (100, 600, 940, 800)}
+    if mode == "panda":
+        _red_panda(P, 430, 480, 1.0, t)
+        P.text(500, 860, lab or "RED PANDA", 64, fill=YEL)
+        return {"panda": (150, 230, 900, 760), "face": (240, 280, 620, 700), "tail": (580, 230, 920, 760)}
+    # ad
+    P.rect(70, 150, 930, 830, fill=(225, 225, 215), outline=METAL, w=6)
+    P.line([(500, 150), (500, 830)], fill=(150, 150, 140), w=4)
+    P.text(500, 210, sc.get("head", "THANK YOU"), 56, fill=DARK)
+    n = min(60, int(t * 30) + 8)
+    for r in range(n):
+        for q in range(2):
+            x = 100 + q * 430
+            for j in range(5):
+                P.line([(x + j * 78, 270 + r * 9), (x + j * 78 + 60, 270 + r * 9)], fill=(60, 60, 60), w=3)
+    P.text(500, 900, lab or "DEC 16, 2004", 56, fill=YEL)
+    return {"paper": (40, 120, 960, 960), "names": (90, 250, 500, 600)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names]}
