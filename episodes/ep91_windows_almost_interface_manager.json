@@ -1,0 +1,118 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "brand": "> @EXPLAINED477",
+ "hook": "WINDOWS ALMOST HAD\nA BORING NAME",
+ "scenes": [
+  {
+   "draw": "win_name",
+   "mode": "name",
+   "upto": 1,
+   "cam": [
+    "old"
+   ],
+   "show": "CODE NAME",
+   "say": "Windows almost had the most boring name in tech."
+  },
+  {
+   "draw": "big_text",
+   "big": "1981",
+   "sub": "MICROSOFT",
+   "say": "In nineteen eighty one, Microsoft started building a graphical layer to sit on top of MS-DOS."
+  },
+  {
+   "draw": "win_name",
+   "mode": "name",
+   "upto": 1,
+   "cam": [
+    "tag"
+   ],
+   "show": "THE NAME",
+   "say": "Its working name was Interface Manager. Accurate, but about as exciting as a tax form."
+  },
+  {
+   "draw": "win_name",
+   "mode": "soap",
+   "label": "NEUTROGENA",
+   "cam": [
+    "soap"
+   ],
+   "show": "NEW HIRE",
+   "say": "Then Microsoft hired a marketing chief named Rowland Hanson. He came from Neutrogena, a soap and skin care company."
+  },
+  {
+   "draw": "win_name",
+   "mode": "brands",
+   "cam": [
+    "old",
+    "list"
+   ],
+   "show": "HIS RULE",
+   "say": "Hanson's rule was simple: put Microsoft first, then a plain everyday word. That's why Multi-Tool Word became Microsoft Word."
+  },
+  {
+   "draw": "win_name",
+   "mode": "windows",
+   "cam": [
+    "screen",
+    "front"
+   ],
+   "show": "THE CLUE",
+   "say": "Reading the trade magazines, he noticed they all described these new systems with the same word: windows, boxes on the screen running programs."
+  },
+  {
+   "draw": "win_name",
+   "mode": "name",
+   "upto": 2,
+   "label": "RENAMED",
+   "cam": [
+    "new"
+   ],
+   "show": "WINDOWS",
+   "fx": "shake",
+   "say": "So he pushed to call it Windows. Some developers reportedly wanted the old name, but Bill Gates went with Windows."
+  },
+  {
+   "draw": "big_text",
+   "big": "NOV 10, 1983",
+   "sub": "ANNOUNCED IN NEW YORK",
+   "say": "Gates announced it on November tenth, nineteen eighty three, and predicted it would run on over ninety percent of MS-DOS computers by the end of nineteen eighty four."
+  },
+  {
+   "draw": "win_name",
+   "mode": "late",
+   "cam": [
+    "both"
+   ],
+   "show": "DELAYED",
+   "say": "It was promised for April nineteen eighty four. It shipped in November nineteen eighty five, so late that critics called it vaporware."
+  },
+  {
+   "draw": "win_name",
+   "mode": "box",
+   "cam": [
+    "box",
+    "price"
+   ],
+   "show": "FINALLY",
+   "say": "When Windows one point oh finally hit stores on November twentieth, nineteen eighty five, it cost ninety nine dollars."
+  },
+  {
+   "draw": "win_name",
+   "mode": "windows",
+   "label": "OVER A BILLION PCS",
+   "cam": [
+    "front",
+    "screen"
+   ],
+   "show": "TODAY",
+   "say": "Today Windows runs on over a billion computers, and its name came from a soap marketer who just called it what it was."
+  },
+  {
+   "draw": "big_text",
+   "big": "FOLLOW",
+   "sub": "FOR MORE COMPUTER SECRETS",
+   "say": "Follow for more computer secrets hiding in plain sight."
+  }
+ ]
+}

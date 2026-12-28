@@ -2289,7 +2289,153 @@ def fox_names(P, t, sc):
     P.text(500, 900, lab or "DEC 16, 2004", 56, fill=YEL)
     return {"paper": (40, 120, 960, 960), "names": (90, 250, 500, 600)}
 
+def _mini_win(P, x0, y0, x1, y1, title, col, body=WHITE):
+    P.rect(x0, y0, x1, y1, fill=FILL, outline=col, w=5, r=10)
+    P.rect(x0, y0, x1, y0 + 56, fill=FILL2, outline=col, w=5, r=10)
+    P.text(x0 + 20, y0 + 28, title, 28, fill=body, anchor="lm")
+    for j in range(3):
+        yy = y0 + 90 + j * 44
+        if yy < y1 - 20: P.rect(x0 + 24, yy, x1 - 24 - (j * 70) % 160, yy + 18, fill=(40, 70, 60), outline=None, r=6)
+
+def win_name(P, t, sc):
+    """How Windows got its name. mode name (code name INTERFACE MANAGER struck out, WINDOWS appears; upto 1/2), windows (overlapping program windows on a screen), soap (bar of soap with bubbles: Hanson's cosmetics past), brands (MULTI-TOOL WORD -> MICROSOFT WORD), late (PROMISED APR 1984 vs SHIPPED NOV 1985), box ($99 retail box). label; parts tag/old/new (name), screen/front (windows), soap (soap), list/old/new (brands), promised/shipped/both (late), box/price (box)."""
+    mode = sc.get("mode", "name"); lab = sc.get("label")
+    if mode == "name":
+        k = int(sc.get("upto", 2))
+        P.text(500, 200, "CODE NAME", 48, fill=METAL)
+        P.rect(70, 260, 930, 480, fill=FILL2, outline=CY, w=6, r=16)
+        P.text(500, 330, "INTERFACE", 80, fill=CY); P.text(500, 420, "MANAGER", 80, fill=CY)
+        if k >= 2:
+            if t > 0.6: P.line([(110, 450), (890, 290)], fill=RED, w=16)
+            if t > 1.0:
+                P.rect(150, 560, 850, 760, fill=FILL2, outline=YEL, w=6, r=16)
+                for i, (x, y) in enumerate([(230, 615), (260, 615), (230, 645), (260, 645)]):
+                    P.rect(x - 13, y - 13, x + 13, y + 13, fill=CY, outline=None)
+                P.text(540, 660, "WINDOWS", 100, fill=YEL)
+        if lab: P.text(500, 880, lab, 56, fill=YEL)
+        return {"tag": (40, 150, 960, 820), "old": (40, 150, 960, 540), "new": (100, 500, 900, 820)}
+    if mode == "windows":
+        P.rect(50, 150, 950, 830, fill=(8, 22, 30), outline=METAL, w=6, r=14)
+        wins = [(90, 200, 560, 560, "CALENDAR"), (330, 300, 800, 660, "NOTEPAD"), (470, 420, 910, 790, "PAINT")]
+        n = min(3, 1 + int(t / 0.7))
+        for i, (x0, y0, x1, y1, ti) in enumerate(wins[:n]):
+            _mini_win(P, x0, y0, x1, y1, ti, YEL if i == n - 1 else CY)
+        P.text(500, 900, lab or "WINDOWS ON A SCREEN", 52, fill=YEL)
+        return {"screen": (30, 120, 970, 960), "front": (420, 380, 940, 820)}
+    if mode == "soap":
+        for i in range(7):
+            a = t * 1.3 + i * 0.9
+            bx = 230 + (i * 97) % 560; by = 420 - ((t * 90 + i * 60) % 260)
+            P.circle(bx, by, 18 + (i % 3) * 10, fill=None, outline=CY, w=4)
+        P.rect(260, 460, 740, 700, fill=(230, 160, 90), outline=YEL, w=6, r=60)
+        P.rect(300, 500, 700, 660, fill=None, outline=(170, 100, 40), w=4, r=44)
+        P.text(500, 580, "SOAP", 80, fill=(110, 60, 20))
+        P.text(500, 830, lab or "COSMETICS", 60, fill=YEL)
+        return {"soap": (180, 200, 820, 900)}
+    if mode == "brands":
+        rows = [("MULTI-TOOL WORD", "MICROSOFT WORD"), ("MULTI-TOOL PLAN", "MICROSOFT PLAN"), ("INTERFACE MGR", "MICROSOFT WINDOWS")]
+        for i, (o, nw) in enumerate(rows):
+            y = 230 + i * 220
+            P.text(500, y, o, 50, fill=METAL)
+            if t > 0.4 + i * 0.4:
+                P.line([(150, y), (850, y)], fill=RED, w=10)
+                P.text(500, y + 85, nw, 54, fill=YEL if i == 2 else CY)
+        if lab: P.text(500, 900, lab, 54, fill=YEL)
+        return {"list": (60, 150, 940, 900), "old": (60, 150, 940, 380), "new": (60, 560, 940, 860)}
+    if mode == "late":
+        P.rect(60, 250, 460, 650, fill=FILL2, outline=CY, w=6, r=14)
+        P.text(260, 320, "PROMISED", 46, fill=CY); P.text(260, 450, "APR", 90, fill=WHITE); P.text(260, 560, "1984", 70, fill=WHITE)
+        P.rect(540, 250, 940, 650, fill=FILL2, outline=YEL, w=6, r=14)
+        P.text(740, 320, "SHIPPED", 46, fill=YEL); P.text(740, 450, "NOV", 90, fill=WHITE); P.text(740, 560, "1985", 70, fill=WHITE)
+        if t > 0.8: P.text(500, 760, "19 MONTHS LATE", 64, fill=RED)
+        if lab: P.text(500, 160, lab, 54, fill=YEL)
+        return {"promised": (30, 200, 500, 700), "shipped": (500, 200, 970, 700), "both": (30, 120, 970, 840)}
+    # box
+    P.poly([(260, 260), (680, 260), (760, 200), (340, 200)], fill=FILL2, outline=CY, w=5)
+    P.poly([(680, 260), (760, 200), (760, 720), (680, 780)], fill=FILL, outline=CY, w=5)
+    P.rect(260, 260, 680, 780, fill=(20, 40, 80), outline=CY, w=6)
+    P.rect(400, 320, 540, 460, fill=None, outline=WHITE, w=6)
+    P.line([(470, 320), (470, 460)], fill=WHITE, w=6); P.line([(400, 390), (540, 390)], fill=WHITE, w=6)
+    P.text(470, 530, "WINDOWS", 58, fill=WHITE); P.text(470, 600, "1.0", 54, fill=CY)
+    P.circle(720, 720, 90, fill=YEL, outline=None); P.text(720, 720, "$99", 60, fill=DARK)
+    P.text(500, 890, lab or "NOV 20, 1985", 58, fill=YEL)
+    return {"box": (180, 150, 860, 860), "price": (600, 600, 840, 840)}
+
+def tukey_words(P, t, sc):
+    """John Tukey's words. mode memo (Bell Labs memo page, 'binary information digit' shrinks to BIT), word (BInary digiT with B, I, T lit), rivals (BIGIT, BINIT, BIT; the first two struck), hardsoft (hardware: tube and wires vs software: code lines), paper (journal page with 'software' circled), fft (messy wave split into frequency bars). label; parts memo/word (memo), word (word), list/bit (rivals), hard/soft/both (hardsoft), page/word (paper), wave/bars/both (fft)."""
+    mode = sc.get("mode", "memo"); lab = sc.get("label")
+    if mode == "memo":
+        P.rect(150, 140, 850, 860, fill=(228, 228, 215), outline=METAL, w=6)
+        P.text(500, 200, "BELL LABS MEMO", 44, fill=DARK)
+        P.text(500, 250, sc.get("date", "JAN 9, 1947"), 36, fill=(70, 70, 70))
+        for j in range(4): P.line([(200, 310 + j * 40), (800 - (j * 110) % 260, 310 + j * 40)], fill=(90, 90, 90), w=6)
+        if t < 1.2:
+            P.text(500, 540, "binary", 52, fill=(20, 20, 20)); P.text(500, 600, "information", 52, fill=(20, 20, 20)); P.text(500, 660, "digit", 52, fill=(20, 20, 20))
+        else:
+            P.rect(330, 520, 670, 680, fill=None, outline=RED, w=6, r=30)
+            P.text(500, 600, "bit", 110, fill=(200, 30, 30))
+        for j in range(3): P.line([(200, 740 + j * 40), (780 - (j * 90) % 200, 740 + j * 40)], fill=(90, 90, 90), w=6)
+        if lab: P.text(500, 930, lab, 54, fill=YEL)
+        return {"memo": (100, 120, 900, 900), "word": (240, 470, 760, 720)}
+    if mode == "word":
+        x0 = 140
+        for i, ch in enumerate("BINARY"):
+            on = i < 2
+            P.text(x0 + i * 120, 360, ch, 150, fill=YEL if on else (70, 110, 90))
+        for i, ch in enumerate("DIGIT"):
+            on = i == 4
+            P.text(200 + i * 120, 560, ch, 150, fill=YEL if on else (70, 110, 90))
+        if t > 0.8: P.text(500, 780, "= BIT", 130, fill=CY)
+        if lab: P.text(500, 180, lab, 54, fill=CY)
+        return {"word": (60, 230, 940, 880)}
+    if mode == "rivals":
+        for i, w in enumerate(["BIGIT", "BINIT", "BIT"]):
+            y = 270 + i * 210
+            P.text(500, y, w, 120, fill=YEL if i == 2 else CY)
+            if i < 2 and t > 0.5 + i * 0.4: P.line([(260, y), (740, y)], fill=RED, w=14)
+        if lab: P.text(500, 900, lab, 54, fill=YEL)
+        return {"list": (60, 150, 940, 880), "bit": (200, 600, 800, 800)}
+    if mode == "hardsoft":
+        P.rect(40, 220, 480, 720, fill=FILL2, outline=CY, w=6, r=16); P.text(260, 270, "HARDWARE", 44, fill=CY)
+        P.circle(260, 430, 70, fill=None, outline=(255, 160, 80), w=6)
+        P.rect(210, 430, 310, 580, fill=FILL, outline=(255, 160, 80), w=6, r=10)
+        glow = 0.6 + 0.4 * math.sin(t * 4)
+        P.line([(240, 470), (280, 470)], fill=(int(255 * glow), int(140 * glow), 40), w=8)
+        for j in range(3): P.line([(110 + j * 20, 600), (180 + j * 60, 690)], fill=METAL, w=5)
+        P.rect(520, 220, 960, 720, fill=FILL2, outline=YEL, w=6, r=16); P.text(740, 270, "SOFTWARE", 44, fill=YEL)
+        code = ["LOAD A", "ADD  B", "JUMP 4", "STORE C", "PRINT"]
+        n = min(5, 1 + int(t / 0.35))
+        for j, ln in enumerate(code[:n]): P.text(580, 350 + j * 70, ln, 40, fill=GREEN, anchor="lm")
+        if lab: P.text(500, 840, lab, 54, fill=YEL)
+        return {"hard": (20, 180, 500, 760), "soft": (500, 180, 980, 760), "both": (20, 140, 980, 900)}
+    if mode == "paper":
+        P.rect(150, 140, 850, 860, fill=(228, 228, 215), outline=METAL, w=6)
+        P.text(500, 200, "MATH MONTHLY", 46, fill=DARK); P.text(500, 250, "JANUARY 1958", 36, fill=(70, 70, 70))
+        for j in range(12):
+            y = 320 + j * 42
+            if j == 6:
+                P.line([(200, y), (380, y)], fill=(90, 90, 90), w=6)
+                P.text(500, y, "software", 44, fill=(200, 30, 30))
+                if t > 0.6: P.rect(390, y - 34, 610, y + 34, fill=None, outline=RED, w=5, r=30)
+                P.line([(620, y), (800, y)], fill=(90, 90, 90), w=6)
+            else:
+                P.line([(200, y), (800 - (j * 70) % 220, y)], fill=(90, 90, 90), w=6)
+        if lab: P.text(500, 930, lab, 54, fill=YEL)
+        return {"page": (100, 120, 900, 900), "word": (300, 480, 700, 730)}
+    # fft
+    pts = []
+    for i in range(80):
+        x = 80 + i * 10.5; u = i / 80 * 6 * math.pi + t * 2
+        pts.append((x, 360 + 60 * math.sin(u) + 35 * math.sin(3 * u + 1) + 20 * math.sin(7 * u)))
+    P.line(pts, fill=CY, w=6)
+    _arrow(P, 500, 460, 500, 560, YEL, w=8)
+    for i, h in enumerate([200, 40, 130, 30, 20, 80, 15]):
+        x = 170 + i * 105; g = min(1, t / 1.2)
+        P.rect(x, 860 - h * g * 1.2, x + 70, 860, fill=FILL2, outline=GREEN, w=5)
+    if lab: P.text(500, 150, lab, 54, fill=YEL)
+    return {"wave": (50, 110, 950, 490), "bars": (100, 560, 900, 900), "both": (40, 140, 960, 900)}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words]}
