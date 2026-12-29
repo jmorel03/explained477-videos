@@ -2435,7 +2435,204 @@ def tukey_words(P, t, sc):
     if lab: P.text(500, 150, lab, 54, fill=YEL)
     return {"wave": (50, 110, 950, 490), "bars": (100, 560, 900, 900), "both": (40, 140, 960, 900)}
 
+def y2k_clock(P, t, sc):
+    """The Y2K bug. mode flip (year odometer 1999 -> 00 read as 1900), card (date field DD MM YY, YY saved), math (age = 00 - 65 = -65),
+    money (stacks of cash, amount), site (web page showing JAN 1, 19100), sat (spy satellite + ground dish, data lost), fixed (checklist of systems).
+    label; parts digits/year/century (flip), card/field (card), sum/answer (math), stack/amount (money), window/date (site), sat/dish/both (sat), list (fixed)."""
+    mode = sc.get("mode", "flip"); lab = sc.get("label")
+    if mode == "flip":
+        P.rect(90, 220, 910, 560, fill=FILL, outline=METAL, w=6, r=24)
+        flipped = t > 1.0
+        digs = ["1", "9", "0", "0"] if flipped else ["1", "9", "9", "9"]
+        if flipped and t < 1.6: digs = ["1", "9", "?", "?"]
+        for i, d in enumerate(digs):
+            x = 140 + i * 190
+            col = (RED if flipped and i < 2 else YEL) if flipped else GREEN
+            P.rect(x, 260, x + 160, 520, fill=DARK, outline=col, w=6, r=14)
+            P.line([(x, 390), (x + 160, 390)], fill=FILL2, w=4)
+            P.text(x + 80, 392, d, 190, fill=col)
+        if flipped and t > 1.6:
+            P.text(500, 660, "COMPUTER THINKS: 1900", 50, fill=RED)
+        P.text(500, 860, lab or "DEC 31, 1999 -> JAN 1", 50, fill=YEL)
+        return {"digits": (80, 180, 920, 720), "year": (480, 220, 920, 560), "century": (90, 220, 520, 560)}
+    if mode == "card":
+        P.rect(70, 230, 930, 690, fill=(230, 215, 170), outline=YEL, w=5, r=10)
+        P.poly([(70, 230), (130, 230), (70, 290)], fill=DARK, outline=None)
+        for r in range(9):
+            for c in range(28):
+                if (r * 7 + c * 13) % 5 == 0:
+                    P.rect(110 + c * 29, 300 + r * 40, 122 + c * 29, 322 + r * 40, fill=(40, 40, 40), outline=None)
+        fields = [("DD", 150), ("MM", 390), ("YY", 630)]
+        for i, (nm, x) in enumerate(fields):
+            hl = nm == "YY" and blink(t, 1.2)
+            P.rect(x, 600, x + 220, 670, fill=DARK, outline=RED if nm == "YY" else GREEN, w=6 if nm == "YY" else 4, r=8)
+            P.text(x + 110, 636, nm if not (nm == "YY" and hl) else "99", 46, fill=RED if nm == "YY" else GREEN)
+        P.text(500, 820, lab or "ONLY 2 DIGITS", 56, fill=YEL)
+        return {"card": (40, 180, 960, 900), "field": (250, 540, 930, 880)}
+    if mode == "math":
+        rows = [("BORN", "65"), ("NOW", "00")]
+        for i, (a, b) in enumerate(rows):
+            y = 270 + i * 150
+            P.text(330, y, a, 70, fill=METAL); P.rect(520, y - 60, 760, y + 60, fill=DARK, outline=GREEN, w=5, r=10)
+            P.text(640, y, b, 90, fill=GREEN)
+        if t > 0.8:
+            P.line([(200, 500), (800, 500)], fill=METAL, w=6)
+            P.text(500, 610, "AGE = -65", 110, fill=RED)
+        P.text(500, 850, lab or "OOPS", 56, fill=YEL)
+        return {"sum": (150, 150, 850, 900), "answer": (150, 480, 850, 740)}
+    if mode == "money":
+        n = min(6, 1 + int(t / 0.35))
+        for s in range(n):
+            x = 150 + (s % 3) * 250; base = 640 if s < 3 else 430
+            for k in range(5):
+                y = base - k * 26
+                P.rect(x, y, x + 200, y + 40, fill=(30, 110, 60), outline=GREEN, w=3, r=4)
+            P.circle(x + 100, base - 104 + 20, 18, fill=None, outline=(150, 230, 170), w=3)
+            P.text(x + 100, base - 84, "$", 30, fill=(150, 230, 170))
+        P.text(500, 820, sc.get("amount", "$100 BILLION"), 80, fill=YEL)
+        if lab: P.text(500, 920, lab, 46, fill=CY)
+        return {"stack": (100, 260, 900, 720), "amount": (80, 720, 920, 960)}
+    if mode == "site":
+        P.rect(70, 170, 930, 760, fill=FILL, outline=CY, w=6, r=14)
+        P.rect(70, 170, 930, 240, fill=FILL2, outline=CY, w=6, r=14)
+        for i, c in enumerate([RED, YEL, GREEN]): P.circle(115 + i * 40, 205, 12, fill=c, outline=None)
+        P.text(500, 320, "MILLENNIUM COUNTDOWN", 40, fill=WHITE)
+        P.text(500, 400, "TODAY IS:", 40, fill=METAL)
+        P.rect(140, 450, 860, 600, fill=DARK, outline=RED, w=6, r=10)
+        P.text(500, 525, "JAN 1, 19100", 84, fill=RED if blink(t, 1.5) else YEL)
+        P.text(500, 690, "US NAVAL OBSERVATORY", 34, fill=METAL)
+        P.text(500, 870, lab or "FOR 45 MINUTES", 54, fill=YEL)
+        return {"window": (40, 130, 960, 960), "date": (120, 420, 880, 630)}
+    if mode == "sat":
+        sx, sy = 300 + 40 * math.sin(t), 300
+        P.rect(sx - 60, sy - 50, sx + 60, sy + 50, fill=FILL2, outline=METAL, w=5, r=8)
+        for d in (-1, 1):
+            P.rect(sx + d * 70 - (130 if d < 0 else 0), sy - 35, sx + d * 70 + (130 if d > 0 else 0), sy + 35, fill=(20, 50, 90), outline=CY, w=4)
+            for k in range(1, 4): P.line([(sx + d * (70 + k * 32), sy - 35), (sx + d * (70 + k * 32), sy + 35)], fill=CY, w=2)
+        P.line([(700, 720), (700, 610)], fill=METAL, w=8)
+        P.poly([(600, 560), (800, 560), (760, 620), (640, 620)], fill=FILL2, outline=GREEN, w=5)
+        P.rect(560, 720, 840, 760, fill=FILL2, outline=METAL, w=4)
+        lost = t > 0.8
+        for k in range(6):
+            f = ((t * 1.5 + k / 6) % 1)
+            x = sx + (700 - sx) * f; y = sy + 60 + (560 - sy - 60) * f
+            if not lost or f < 0.4: P.circle(x, y, 8, fill=CY if not lost else RED, outline=None)
+        if lost:
+            P.line([(560, 400), (680, 500)], fill=RED, w=14); P.line([(680, 400), (560, 500)], fill=RED, w=14)
+        P.text(500, 870, lab or "DATA LOST", 56, fill=YEL)
+        return {"sat": (130, 180, 500, 430), "dish": (520, 360, 880, 800), "both": (60, 140, 940, 940)}
+    if mode == "fixed":
+        items = sc.get("items", ["BANKS", "POWER GRIDS", "AIRLINES", "PHONES", "HOSPITALS"])
+        for i, it in enumerate(items):
+            y = 220 + i * 120
+            P.rect(170, y - 40, 250, y + 40, fill=DARK, outline=GREEN, w=5, r=8)
+            if t > 0.3 + i * 0.35:
+                P.line([(185, y), (205, y + 25), (240, y - 30)], fill=GREEN, w=10)
+            P.text(300, y, it, 60, fill=WHITE, anchor="lm")
+        P.text(500, 220 + len(items) * 120 + 40, lab or "FIXED IN TIME", 56, fill=YEL)
+        return {"list": (120, 140, 900, 260 + len(items) * 120 + 80)}
+    return {}
+
+def _apple(P, cx, cy, r, col, sticker=None):
+    P.circle(cx - r * 0.42, cy, r * 0.82, fill=col, outline=None)
+    P.circle(cx + r * 0.42, cy, r * 0.82, fill=col, outline=None)
+    P.circle(cx, cy + r * 0.25, r * 0.85, fill=col, outline=None)
+    P.circle(cx - r * 0.35, cy - r * 0.25, r * 0.22, fill=(255, 150, 150), outline=None)
+    P.line([(cx, cy - r * 0.7), (cx + r * 0.1, cy - r * 1.15)], fill=(120, 80, 40), w=12)
+    P.poly([(cx + r * 0.08, cy - r * 0.95), (cx + r * 0.55, cy - r * 1.2), (cx + r * 0.25, cy - r * 0.85)], fill=(60, 170, 70), outline=GREEN, w=3)
+    if sticker:
+        P.rect(cx - r * 0.55, cy + r * 0.1, cx + r * 0.55, cy + r * 0.5, fill=WHITE, outline=YEL, w=4, r=20)
+        P.text(cx, cy + r * 0.3, sticker, r * 0.17, fill=(30, 30, 30))
+
+def mac_name(P, t, sc):
+    """How the Macintosh got its name. mode apple (McIntosh apple with sticker), spell (McINTOSH -> MACINTOSH, changed letters lit; upto),
+    stereo (hi-fi amplifier with blue meters, McINTOSH LAB), letter (letter dated NOV 16, 1982, DEAR MR. GOW), bicycle (bicycle with code name crossed out),
+    mac (1984 compact Mac with smiling face), family (MacBook/iMac/Mac mini row). label; parts apple/sticker, old/new/both, amp/meters, letter/date,
+    bike/word, mac/screen, row."""
+    mode = sc.get("mode", "apple"); lab = sc.get("label")
+    if mode == "apple":
+        _apple(P, 500, 470, 300, (200, 30, 40), sc.get("sticker", "McINTOSH"))
+        P.text(500, 900, lab or "JEF'S FAVORITE", 56, fill=YEL)
+        return {"apple": (130, 70, 870, 860), "sticker": (180, 300, 820, 820)}
+    if mode == "spell":
+        old, new = "McINTOSH", "MACINTOSH"
+        P.text(500, 300, old, 110, fill=RED if t > 0.8 else GREEN)
+        if t > 0.8: P.line([(170, 300), (830, 300)], fill=RED, w=10)
+        if t > 1.2:
+            P.text(500, 520, new, 110, fill=YEL)
+            P.rect(185, 440, 345, 600, fill=None, outline=CY, w=6, r=12)
+        P.text(500, 800, lab or "SPELLED ON PURPOSE", 54, fill=CY)
+        return {"old": (120, 180, 880, 400), "new": (80, 420, 920, 640), "both": (60, 160, 940, 880)}
+    if mode == "stereo":
+        P.rect(60, 280, 940, 700, fill=(10, 10, 14), outline=METAL, w=6, r=16)
+        P.rect(90, 310, 910, 330, fill=(40, 40, 50), outline=None)
+        for i, x in enumerate([290, 710]):
+            P.rect(x - 170, 360, x + 170, 560, fill=(20, 60, 160), outline=CY, w=5, r=10)
+            P.text(x, 400, "WATTS", 26, fill=WHITE)
+            a = math.pi * (0.8 - 0.6 * (0.5 + 0.5 * math.sin(t * 3 + i)))
+            P.line([(x, 545), (x + 140 * math.cos(a), 545 - 140 * math.sin(a))], fill=WHITE, w=4)
+        P.text(500, 620, "McINTOSH", 54, fill=(120, 220, 255))
+        for x in (150, 850): P.circle(x, 640, 34, fill=(40, 40, 50), outline=METAL, w=4)
+        P.text(500, 860, lab or "HIGH-END AUDIO", 56, fill=YEL)
+        return {"amp": (40, 240, 960, 740), "meters": (100, 340, 900, 580)}
+    if mode == "letter":
+        P.rect(180, 110, 820, 860, fill=(235, 230, 215), outline=YEL, w=5, r=6)
+        _apple(P, 260, 190, 40, (200, 30, 40))
+        P.text(760, 190, sc.get("date", "NOV 16, 1982"), 30, fill=(40, 40, 40), anchor="rm")
+        P.text(240, 290, "DEAR MR. GOW,", 36, fill=(30, 30, 30), anchor="lm")
+        n = min(8, int(t * 4) + 1)
+        for j in range(n):
+            P.rect(240, 350 + j * 48, 760 - (j * 90) % 200, 366 + j * 48, fill=(90, 90, 90), outline=None, r=6)
+        P.text(240, 790, "- STEVE JOBS", 34, fill=(30, 30, 30), anchor="lm")
+        if lab: P.text(500, 940, lab, 52, fill=YEL)
+        return {"letter": (150, 80, 850, 900), "date": (180, 120, 820, 340)}
+    if mode == "bicycle":
+        for x in (300, 700):
+            P.circle(x, 520, 150, fill=None, outline=CY, w=8)
+            for k in range(8):
+                a = t * 2 + k * math.pi / 4
+                P.line([(x, 520), (x + 145 * math.cos(a), 520 + 145 * math.sin(a))], fill=(50, 120, 150), w=2)
+        P.line([(300, 520), (440, 380), (640, 380), (700, 520)], fill=YEL, w=10)
+        P.line([(440, 380), (500, 520), (640, 380)], fill=YEL, w=10)
+        P.line([(500, 520), (300, 520)], fill=YEL, w=8)
+        P.line([(420, 340), (480, 340)], fill=METAL, w=12); P.line([(640, 380), (620, 320), (680, 300)], fill=METAL, w=8)
+        P.text(500, 180, "BICYCLE", 110, fill=WHITE)
+        if t > 1.2: P.line([(170, 230), (830, 130)], fill=RED, w=14)
+        P.text(500, 840, lab or "NEW CODE NAME?", 56, fill=YEL)
+        return {"bike": (110, 270, 890, 700), "word": (120, 80, 880, 280)}
+    if mode == "mac":
+        P.rect(300, 120, 700, 760, fill=(225, 215, 190), outline=METAL, w=6, r=24)
+        P.rect(345, 170, 655, 420, fill=(30, 34, 36), outline=(120, 120, 110), w=5, r=12)
+        P.rect(365, 190, 635, 400, fill=(220, 225, 220), outline=None, r=6)
+        # happy mac face
+        P.rect(410, 215, 590, 380, fill=None, outline=(30, 30, 30), w=5, r=12)
+        P.line([(460, 260), (460, 290)], fill=(30, 30, 30), w=6); P.line([(540, 260), (540, 290)], fill=(30, 30, 30), w=6)
+        P.line([(500, 270), (485, 320), (505, 320)], fill=(30, 30, 30), w=4)
+        P.line([(455, 340), (500, 355), (545, 340)], fill=(30, 30, 30), w=5)
+        P.rect(470, 520, 640, 535, fill=(60, 60, 60), outline=None)
+        _apple(P, 360, 520, 22, (200, 30, 40))
+        P.rect(330, 760, 670, 790, fill=(200, 190, 165), outline=METAL, w=4, r=6)
+        P.text(500, 880, lab or "MACINTOSH, 1984", 56, fill=YEL)
+        return {"mac": (200, 90, 800, 940), "screen": (330, 150, 670, 440)}
+    if mode == "family":
+        items = [("MacBook", 230), ("iMac", 500), ("Mac mini", 770)]
+        k = min(3, 1 + int(t / 0.6))
+        for i, (nm, x) in enumerate(items[:k]):
+            col = YEL if i == k - 1 else CY
+            if nm == "iMac":
+                P.rect(x - 120, 300, x + 120, 480, fill=DARK, outline=col, w=5, r=12)
+                P.line([(x, 480), (x, 560)], fill=col, w=8); P.line([(x - 60, 560), (x + 60, 560)], fill=col, w=8)
+            elif nm == "MacBook":
+                P.rect(x - 120, 330, x + 120, 500, fill=DARK, outline=col, w=5, r=10)
+                P.poly([(x - 150, 500), (x + 150, 500), (x + 170, 540), (x - 170, 540)], fill=FILL2, outline=col, w=5)
+            else:
+                P.rect(x - 110, 470, x + 110, 540, fill=FILL2, outline=col, w=5, r=16)
+            P.text(x, 640, nm, 46, fill=col)
+        P.text(500, 820, lab or "ALL FROM ONE APPLE", 52, fill=YEL)
+        return {"row": (60, 220, 940, 900)}
+    return {}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name]}
