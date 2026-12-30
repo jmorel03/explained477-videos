@@ -2632,7 +2632,169 @@ def mac_name(P, t, sc):
         return {"row": (60, 220, 940, 900)}
     return {}
 
+def _chomp(P, cx, cy, r, t, col=YEL, speed=6.0, dirn=0.0):
+    m = 0.12 + 0.6 * abs(math.sin(t * speed))
+    pts = [(cx, cy)]
+    for k in range(41):
+        a = dirn + m / 2 + (2 * math.pi - m) * k / 40
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    P.poly(pts, fill=col, outline=None, w=1)
+
+def arcade_name(P, t, sc):
+    """How Puck Man became Pac-Man. mode cabinet (arcade cabinet, marquee text; marquee), pizza (pizza with a slice gone),
+    kuchi (square mouth sign rounding into a circle), paku (PAKU PAKU word with a chomper), vandal (big P with a chipped bowl -> looks like an F),
+    rename (PUCK MAN crossed out -> PAC-MAN), record (trophy with label). label; parts cabinet/marquee/screen, pizza/slice, square/circle/both,
+    word/chomp, letter/both, old/new/both, trophy/num."""
+    mode = sc.get("mode", "cabinet"); lab = sc.get("label")
+    if mode == "cabinet":
+        P.poly([(300, 120), (700, 120), (720, 900), (280, 900)], fill=(20, 20, 60), outline=CY, w=6)
+        P.rect(300, 130, 700, 240, fill=(40, 10, 10), outline=YEL, w=5, r=8)
+        P.text(500, 185, sc.get("marquee", "PUCK MAN"), 62, fill=YEL)
+        P.rect(330, 280, 670, 600, fill=DARK, outline=METAL, w=6, r=10)
+        for k in range(7):
+            x = 370 + k * 45
+            if x > 400 + (t * 60) % 260: P.circle(x, 440, 7, fill=WHITE, outline=None)
+        P.rect(345, 300, 655, 330, fill=None, outline=(60, 80, 255), w=4, r=6)
+        P.rect(345, 550, 655, 580, fill=None, outline=(60, 80, 255), w=4, r=6)
+        _chomp(P, 380 + (t * 60) % 260, 440, 30, t)
+        P.rect(330, 630, 670, 720, fill=(30, 30, 80), outline=METAL, w=4, r=6)
+        P.circle(430, 675, 22, fill=RED, outline=None); P.line([(430, 675), (430, 645)], fill=METAL, w=8)
+        P.rect(470, 760, 530, 820, fill=DARK, outline=YEL, w=4, r=4)
+        if lab: P.text(500, 960, lab, 52, fill=YEL)
+        return {"cabinet": (200, 90, 800, 990), "marquee": (270, 110, 730, 260), "screen": (310, 260, 690, 620)}
+    if mode == "pizza":
+        P.circle(500, 470, 300, fill=(200, 120, 40), outline=YEL, w=8)
+        P.circle(500, 470, 260, fill=(220, 60, 40), outline=None)
+        for (x, y) in [(420, 360), (380, 520), (520, 600), (600, 380), (470, 470), (330, 420)]:
+            P.circle(x, y, 26, fill=(150, 20, 30), outline=None)
+        go = min(1.0, max(0.0, (t - 0.4) * 1.5))
+        a0, a1 = -0.45, 0.45
+        dx = 140 * go
+        P.poly([(500, 470), (500 + 320 * math.cos(a0), 470 + 320 * math.sin(a0)), (500 + 320 * math.cos(a1), 470 + 320 * math.sin(a1))], fill=(0, 0, 0), outline=None)
+        P.poly([(500 + dx, 470), (500 + dx + 300 * math.cos(a0), 470 + 300 * math.sin(a0)), (500 + dx + 300 * math.cos(a1), 470 + 300 * math.sin(a1))], fill=(220, 60, 40), outline=YEL, w=6)
+        P.text(500, 880, lab or "ONE SLICE GONE", 56, fill=YEL)
+        return {"pizza": (170, 140, 960, 800), "slice": (500, 300, 980, 640)}
+    if mode == "kuchi":
+        P.rect(140, 300, 420, 580, fill=None, outline=WHITE, w=22)
+        P.text(280, 660, "KUCHI = MOUTH", 34, fill=CY)
+        P.text(500, 440, ">", 90, fill=YEL)
+        r = min(1.0, t / 1.2)
+        P.rect(600, 300, 880, 580, fill=YEL if r > 0.9 else None, outline=YEL, w=22, r=140 * r)
+        if r > 0.9:
+            P.poly([(740, 440), (880, 370), (880, 510)], fill=(0, 0, 0), outline=None)
+        P.text(500, 840, lab or "SQUARE, ROUNDED OFF", 52, fill=YEL)
+        return {"square": (100, 260, 460, 700), "circle": (560, 260, 920, 620), "both": (80, 220, 940, 900)}
+    if mode == "paku":
+        P.text(500, 300, "PAKU", 150, fill=YEL)
+        P.text(500, 470, "PAKU", 150, fill=YEL if blink(t, 2) else (160, 140, 40))
+        _chomp(P, 500, 700, 110, t, speed=5)
+        if lab: P.text(500, 900, lab, 52, fill=CY)
+        return {"word": (150, 200, 850, 560), "chomp": (250, 380, 750, 860)}
+    if mode == "vandal":
+        P.line([(330, 200), (330, 760)], fill=YEL, w=70)
+        chip = t > 1.0
+        P.line([(330, 235), (560, 235)], fill=YEL, w=70)
+        P.line([(330, 470), (540, 470)], fill=YEL, w=70)
+        if not chip or blink(t, 1.5):
+            P.line([(560, 235), (640, 300), (640, 400), (560, 470)], fill=YEL if not chip else (120, 100, 30), w=70)
+        if chip:
+            for k in range(5):
+                P.rect(600 + k * 30, 560 + (k * 37) % 90 + t * 20 % 40, 620 + k * 30, 580 + (k * 37) % 90 + t * 20 % 40, fill=(120, 100, 30), outline=None)
+            P.text(800, 420, "= F", 120, fill=RED)
+        P.text(500, 900, lab or "CHIP OFF ONE PIECE", 52, fill=CY)
+        return {"letter": (220, 140, 720, 820), "both": (180, 120, 960, 960)}
+    if mode == "rename":
+        P.text(500, 300, "PUCK MAN", 120, fill=RED if t > 0.8 else YEL)
+        if t > 0.8: P.line([(170, 300), (830, 300)], fill=RED, w=12)
+        if t > 1.2: P.text(500, 540, "PAC-MAN", 130, fill=YEL)
+        P.text(500, 800, lab or "NEW NAME FOR AMERICA", 50, fill=CY)
+        return {"old": (120, 200, 880, 400), "new": (100, 440, 900, 640), "both": (60, 160, 940, 880)}
+    if mode == "record":
+        P.poly([(330, 200), (670, 200), (640, 420), (360, 420)], fill=(200, 160, 40), outline=YEL, w=6)
+        P.circle(500, 420, 90, fill=(200, 160, 40), outline=YEL, w=6)
+        P.rect(470, 500, 530, 600, fill=(200, 160, 40), outline=YEL, w=5)
+        P.rect(380, 600, 620, 660, fill=(120, 90, 30), outline=YEL, w=5, r=6)
+        _chomp(P, 500, 320, 60, t, col=(255, 240, 150))
+        P.text(500, 780, sc.get("num", "~293,000 MACHINES"), 58, fill=WHITE)
+        P.text(500, 880, lab or "GUINNESS RECORD", 52, fill=YEL)
+        return {"trophy": (150, 150, 850, 940), "num": (100, 720, 900, 940)}
+    return {}
+
+def hack_club(P, t, sc):
+    """Where the word hacker came from. mode train (model railroad with wires underneath), minutes (club minutes page dated APRIL 5, 1955,
+    highlighted line), dict (1959 dictionary entries HACK / HACKER), paper (Nov 20, 1963 newspaper, TELEPHONE HACKERS ACTIVE, with a phone),
+    split (builder vs break-in, two sides). label, date; parts layout/train/wires, page/line, page/hack/hacker, paper/headline/phone, left/right/both."""
+    mode = sc.get("mode", "train"); lab = sc.get("label")
+    if mode == "train":
+        P.rect(80, 260, 920, 520, fill=(20, 50, 30), outline=GREEN, w=6, r=10)
+        P.rect(80, 520, 920, 560, fill=(70, 50, 30), outline=METAL, w=4)
+        P.rect(170, 330, 830, 470, fill=None, outline=METAL, w=10, r=70)
+        P.rect(170, 330, 830, 470, fill=None, outline=(90, 70, 50), w=3, r=70)
+        x = 200 + (t * 140) % 560
+        for k in range(3):
+            P.rect(x - k * 70, 310, x - k * 70 + 60, 350, fill=(RED if k == 0 else CY), outline=WHITE, w=3, r=6)
+        P.poly([(360, 300), (420, 230), (480, 300)], fill=(40, 90, 50), outline=GREEN, w=3)
+        for k in range(9):
+            c = [RED, YEL, CY, GREEN][k % 4]
+            y0 = 580 + (k % 3) * 40
+            P.line([(120 + k * 90, 560), (150 + k * 90, y0 + 60), (110 + k * 90 + 60, 760), (200 + k * 80, 800)], fill=c, w=5)
+        for k in range(6):
+            P.rect(150 + k * 120, 810, 230 + k * 120, 870, fill=FILL2, outline=YEL if blink(t, 2, k * 0.2) else METAL, w=4, r=4)
+        P.text(500, 160, lab or "MIT MODEL RAILROAD CLUB", 46, fill=YEL)
+        return {"layout": (60, 100, 940, 600), "train": (150, 260, 850, 520), "wires": (80, 540, 920, 900)}
+    if mode == "minutes":
+        P.rect(170, 100, 830, 900, fill=(235, 230, 215), outline=YEL, w=5, r=6)
+        P.text(500, 170, "MINUTES", 50, fill=(30, 30, 30))
+        P.text(500, 230, sc.get("date", "APRIL 5, 1955"), 38, fill=(160, 30, 30))
+        for j in range(3): P.rect(230, 300 + j * 45, 770 - j * 60, 316 + j * 45, fill=(120, 120, 120), outline=None, r=6)
+        hl = t > 0.6
+        P.rect(210, 450, 790, 640, fill=(255, 240, 120) if hl else None, outline=None, r=8)
+        for i, ln in enumerate(["...ANYONE WORKING", "OR HACKING ON THE", "ELECTRICAL SYSTEM..."]):
+            P.text(500, 490 + i * 55, ln, 36, fill=(30, 30, 30))
+        for j in range(3): P.rect(230, 690 + j * 45, 770 - j * 80, 706 + j * 45, fill=(120, 120, 120), outline=None, r=6)
+        if lab: P.text(500, 960, lab, 50, fill=YEL)
+        return {"page": (140, 80, 860, 930), "line": (170, 260, 830, 700)}
+    if mode == "dict":
+        P.rect(120, 110, 880, 890, fill=(235, 230, 215), outline=YEL, w=5, r=6)
+        P.text(500, 180, "TMRC DICTIONARY, 1959", 38, fill=(30, 30, 30))
+        P.text(180, 290, "HACK:", 56, fill=(160, 30, 30), anchor="lm")
+        for i, ln in enumerate(["AN ARTICLE OR", "PROJECT WITHOUT", "CONSTRUCTIVE END"]):
+            P.text(180, 370 + i * 52, ln, 40, fill=(30, 30, 30), anchor="lm")
+        if t > 0.8:
+            P.text(180, 600, "HACKER:", 56, fill=(160, 30, 30), anchor="lm")
+            for i, ln in enumerate(["ONE WHO HACKS,", "OR MAKES THEM"]):
+                P.text(180, 680 + i * 52, ln, 40, fill=(30, 30, 30), anchor="lm")
+        if lab: P.text(500, 960, lab, 50, fill=YEL)
+        return {"page": (90, 80, 910, 920), "hack": (140, 240, 880, 540), "hacker": (140, 560, 880, 800)}
+    if mode == "paper":
+        P.rect(110, 120, 890, 880, fill=(225, 222, 210), outline=METAL, w=5, r=4)
+        P.text(500, 180, "THE TECH", 60, fill=(30, 30, 30))
+        P.text(500, 235, sc.get("date", "NOV 20, 1963"), 30, fill=(90, 90, 90))
+        P.line([(140, 265), (860, 265)], fill=(30, 30, 30), w=4)
+        P.text(500, 330, "TELEPHONE", 72, fill=(160, 30, 30))
+        P.text(500, 410, "HACKERS ACTIVE", 66, fill=(160, 30, 30))
+        for j in range(6): P.rect(150, 480 + j * 40, 480 - (j % 3) * 30, 494 + j * 40, fill=(130, 130, 130), outline=None, r=5)
+        P.rect(560, 500, 840, 760, fill=(30, 30, 30), outline=None, r=12)
+        P.rect(590, 520, 810, 560, fill=(60, 60, 60), outline=None, r=20)
+        P.circle(700, 660, 70, fill=(60, 60, 60), outline=WHITE if blink(t, 3) else METAL, w=4)
+        if lab: P.text(500, 960, lab, 50, fill=YEL)
+        return {"paper": (80, 90, 920, 910), "headline": (120, 270, 880, 460), "phone": (110, 280, 890, 820)}
+    if mode == "split":
+        P.rect(60, 200, 480, 760, fill=(10, 40, 25), outline=GREEN, w=6, r=16)
+        P.rect(520, 200, 940, 760, fill=(50, 10, 10), outline=RED, w=6, r=16)
+        P.text(270, 270, "BUILDER", 50, fill=GREEN)
+        P.text(730, 270, "BREAK-IN", 50, fill=RED)
+        # wrench
+        P.line([(170, 600), (330, 420)], fill=METAL, w=26); P.circle(345, 400, 50, fill=METAL, outline=None); P.circle(360, 385, 22, fill=(10, 40, 25), outline=None)
+        # lock
+        P.rect(640, 460, 820, 640, fill=(120, 30, 30), outline=RED, w=5, r=12)
+        P.rect(670, 360, 790, 480, fill=None, outline=METAL, w=18, r=60)
+        if blink(t, 1.5): P.circle(730, 540, 22, fill=DARK, outline=None)
+        P.text(500, 880, lab or "SAME WORD", 56, fill=YEL)
+        return {"left": (40, 180, 500, 780), "right": (500, 180, 960, 780), "both": (30, 150, 970, 940)}
+    return {}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name, arcade_name, hack_club]}
