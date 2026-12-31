@@ -2794,7 +2794,152 @@ def hack_club(P, t, sc):
         return {"left": (40, 180, 500, 780), "right": (500, 180, 960, 780), "both": (30, 150, 970, 940)}
     return {}
 
+def go_board(P, t, sc):
+    """Why Atari is called Atari. mode board (Go board, white stone almost surrounded, blinking last liberty), word (ATARI = CHECK),
+    names (SYZYGY crossed out TAKEN, then SENTE / ATARI / HANNE list with ATARI picked; all: true shows it finished; title), pong (Pong screen, paddles and ball),
+    coins (coin box overflowing with quarters). label; parts board/stone, word/check, old/list/pick, screen/ball, box/coins."""
+    mode = sc.get("mode", "board"); lab = sc.get("label")
+    if mode == "board":
+        P.rect(150, 150, 850, 850, fill=(150, 105, 50), outline=YEL, w=6, r=8)
+        for i in range(7):
+            P.line([(200 + i * 100, 200), (200 + i * 100, 800)], fill=(40, 25, 10), w=3)
+            P.line([(200, 200 + i * 100), (800, 200 + i * 100)], fill=(40, 25, 10), w=3)
+        P.circle(500, 500, 44, fill=WHITE, outline=METAL, w=3)
+        for (x, y) in [(400, 500), (500, 400), (500, 600)]:
+            P.circle(x, y, 44, fill=(20, 20, 20), outline=METAL, w=3)
+        if blink(t, 2): P.circle(600, 500, 46, fill=None, outline=RED, w=8)
+        if t > 1.2: P.circle(600, 500, 44, fill=(20, 20, 20), outline=METAL, w=3)
+        P.text(500, 940, lab or "ONE MOVE FROM CAPTURE", 50, fill=YEL)
+        return {"board": (100, 100, 900, 1000), "stone": (320, 320, 700, 680)}
+    if mode == "word":
+        P.text(500, 330, "ATARI", 190, fill=YEL)
+        if t > 0.7:
+            P.text(500, 540, "=", 110, fill=WHITE)
+            P.text(500, 720, "CHECK", 150, fill=RED if blink(t, 2) else (180, 60, 60))
+        if lab: P.text(500, 900, lab, 50, fill=CY)
+        return {"word": (100, 180, 900, 480), "check": (100, 450, 900, 960)}
+    if mode == "names":
+        if sc.get("all"): t = max(t, 2.0)
+        P.rect(130, 110, 870, 900, fill=(235, 230, 215), outline=YEL, w=5, r=6)
+        P.text(500, 180, sc.get("title", "COMPANY NAME"), 46, fill=(30, 30, 30))
+        P.text(500, 290, "SYZYGY", 90, fill=(160, 30, 30))
+        P.line([(230, 290), (770, 290)], fill=RED, w=12)
+        P.text(500, 380, "TAKEN", 50, fill=RED)
+        for i, nm in enumerate(["SENTE", "ATARI", "HANNE"]):
+            if t > 0.5 + i * 0.3: P.text(500, 520 + i * 110, nm, 76, fill=(30, 30, 30))
+        if t > 1.6: P.rect(300, 580, 700, 680, fill=None, outline=RED, w=8, r=40)
+        if lab: P.text(500, 960, lab, 50, fill=YEL)
+        return {"old": (150, 200, 850, 430), "list": (150, 440, 850, 880), "pick": (260, 540, 740, 720)}
+    if mode == "pong":
+        P.rect(150, 170, 850, 770, fill=DARK, outline=METAL, w=8, r=16)
+        for k in range(10): P.rect(495, 200 + k * 56, 505, 230 + k * 56, fill=WHITE, outline=None)
+        y1 = 470 + 150 * math.sin(t * 2.2); y2 = 470 + 150 * math.sin(t * 2.2 + 1.3)
+        P.rect(200, y1 - 50, 222, y1 + 50, fill=WHITE, outline=None)
+        P.rect(778, y2 - 50, 800, y2 + 50, fill=WHITE, outline=None)
+        ph = (t * 0.9) % 2; bx = 230 + 540 * (ph if ph < 1 else 2 - ph)
+        P.rect(bx - 12, 470 + 200 * math.sin(t * 3) - 12, bx + 12, 470 + 200 * math.sin(t * 3) + 12, fill=WHITE, outline=None)
+        P.text(400, 250, "3", 70, fill=WHITE); P.text(600, 250, "2", 70, fill=WHITE)
+        P.text(500, 880, lab or "PONG, 1972", 56, fill=YEL)
+        return {"screen": (120, 140, 880, 960), "ball": (300, 250, 700, 700)}
+    if mode == "coins":
+        P.rect(300, 300, 700, 700, fill=(40, 40, 50), outline=METAL, w=8, r=10)
+        P.rect(440, 330, 560, 350, fill=DARK, outline=None)
+        n = min(14, int(t * 8))
+        for k in range(n):
+            x = 330 + (k * 73) % 340; y = 690 - (k // 5) * 30 + (k % 3) * 6
+            P.circle(x, y, 30, fill=(200, 200, 210), outline=METAL, w=3)
+        for k in range(3):
+            yy = 760 + ((t * 300 + k * 120) % 200)
+            P.circle(380 + k * 120, yy, 28, fill=(200, 200, 210), outline=METAL, w=3)
+        P.text(500, 220, lab or "JAMMED WITH QUARTERS", 50, fill=YEL)
+        return {"box": (230, 150, 770, 760), "coins": (260, 560, 740, 1000)}
+    return {}
+
+def hanafuda(P, t, sc):
+    """Nintendo began as a card maker. mode card (flower card: red sun, hills, pine), shop (old Kyoto shop front, sign, year), name (NIN TEN DO
+    tiles + meaning with ?), ventures (taxi, hotel, rice bowl, each crossed out in turn), hand (Ultra Hand scissor arm grabbing a ball),
+    timeline (cards -> toy -> console). label, sign, year; parts card/sun, shop/sign, tiles/meaning, taxi/hotel/rice/all, hand/grip, row."""
+    mode = sc.get("mode", "card"); lab = sc.get("label")
+    if mode == "card":
+        sw = 6 * math.sin(t * 1.5)
+        P.rect(300 + sw, 140, 700 + sw, 800, fill=(240, 235, 220), outline=YEL, w=6, r=14)
+        P.circle(500 + sw, 380, 120, fill=(210, 40, 40), outline=None)
+        P.poly([(310 + sw, 620), (420 + sw, 480), (520 + sw, 600), (620 + sw, 500), (690 + sw, 620), (690 + sw, 790), (310 + sw, 790)], fill=(40, 40, 40), outline=None)
+        for (x, y) in [(380, 560), (450, 600), (600, 580)]:
+            P.circle(x + sw, y, 30, fill=(40, 120, 60), outline=None)
+        P.rect(330 + sw, 170, 380 + sw, 330, fill=(200, 60, 60), outline=None, r=6)
+        P.text(500, 900, lab or "HANAFUDA, FLOWER CARDS", 50, fill=YEL)
+        return {"card": (230, 100, 770, 960), "sun": (340, 220, 660, 540)}
+    if mode == "shop":
+        P.poly([(120, 330), (500, 160), (880, 330)], fill=(60, 40, 30), outline=METAL, w=5)
+        P.rect(170, 330, 830, 800, fill=(110, 75, 45), outline=METAL, w=5)
+        P.rect(300, 360, 700, 450, fill=(240, 235, 220), outline=YEL, w=5, r=4)
+        P.text(500, 405, sc.get("sign", "NINTENDO"), 56, fill=(160, 30, 30))
+        for k in range(4): P.rect(210 + k * 155, 500, 330 + k * 155, 780, fill=(70, 45, 25), outline=(150, 110, 70), w=4)
+        for k in range(3): P.rect(250 + k * 160, 640, 310 + k * 160, 720, fill=(240, 235, 220), outline=RED if blink(t, 2, k * 0.3) else METAL, w=3, r=4)
+        P.text(500, 900, lab or sc.get("year", "KYOTO, 1889"), 56, fill=YEL)
+        return {"shop": (80, 120, 920, 960), "sign": (260, 320, 740, 490)}
+    if mode == "name":
+        for i, s in enumerate(["NIN", "TEN", "DO"]):
+            P.rect(130 + i * 260, 220, 350 + i * 260, 440, fill=FILL2, outline=YEL, w=6, r=12)
+            P.text(240 + i * 260, 330, s, 76, fill=YEL)
+        if t > 0.6:
+            P.text(500, 560, "LEAVE LUCK", 70, fill=WHITE)
+            P.text(500, 650, "TO HEAVEN?", 70, fill=WHITE)
+        if t > 1.2: P.text(500, 790, "?", 120, fill=RED if blink(t, 2) else (160, 60, 60))
+        if lab: P.text(500, 920, lab, 50, fill=CY)
+        return {"tiles": (100, 180, 900, 480), "meaning": (100, 480, 900, 880)}
+    if mode == "ventures":
+        # taxi
+        P.rect(70, 420, 330, 560, fill=(220, 180, 40), outline=YEL, w=4, r=20)
+        P.rect(120, 360, 280, 430, fill=(220, 180, 40), outline=YEL, w=4, r=12)
+        P.rect(170, 330, 230, 360, fill=WHITE, outline=None, r=4)
+        P.circle(130, 570, 32, fill=DARK, outline=METAL, w=4); P.circle(270, 570, 32, fill=DARK, outline=METAL, w=4)
+        P.text(200, 680, "TAXIS", 44, fill=WHITE)
+        # hotel
+        P.rect(390, 260, 610, 600, fill=(60, 40, 80), outline=(255, 120, 200), w=5)
+        for r in range(3):
+            for c in range(3): P.rect(410 + c * 70, 290 + r * 90, 450 + c * 70, 340 + r * 90, fill=(255, 220, 120) if blink(t, 1, r + c) else DARK, outline=None)
+        P.text(500, 680, "HOTELS", 44, fill=WHITE)
+        # rice
+        P.circle(800, 480, 120, fill=None, outline=None)
+        P.poly([(680, 470), (920, 470), (880, 580), (720, 580)], fill=(200, 60, 60), outline=WHITE, w=4)
+        P.circle(800, 470, 110, fill=None, outline=None)
+        for k in range(9): P.circle(710 + k * 25, 450 - (k % 3) * 15, 22, fill=WHITE, outline=None)
+        P.text(800, 680, "RICE", 44, fill=WHITE)
+        for i, x in enumerate([200, 500, 800]):
+            if t > 0.6 + i * 0.4:
+                P.line([(x - 110, 320), (x + 110, 620)], fill=RED, w=14); P.line([(x + 110, 320), (x - 110, 620)], fill=RED, w=14)
+        P.text(500, 860, lab or "ALL FLOPPED", 56, fill=YEL)
+        return {"taxi": (40, 280, 360, 740), "hotel": (360, 220, 640, 740), "rice": (640, 300, 960, 740), "all": (20, 200, 980, 960)}
+    if mode == "hand":
+        ext = 0.5 + 0.5 * math.sin(t * 1.6)
+        n = 4; seg = 60 + 40 * ext; x = 160
+        P.rect(100, 440, 170, 560, fill=(220, 220, 230), outline=METAL, w=4, r=10)
+        for k in range(n):
+            P.line([(x, 470), (x + seg, 530)], fill=(240, 240, 250), w=14)
+            P.line([(x, 530), (x + seg, 470)], fill=(240, 240, 250), w=14)
+            x += seg
+        P.line([(x, 470), (x + 60, 440)], fill=(240, 240, 250), w=14); P.line([(x, 530), (x + 60, 560)], fill=(240, 240, 250), w=14)
+        P.circle(x + 110, 500, 50, fill=RED, outline=WHITE, w=4)
+        P.text(500, 760, lab or "ULTRA HAND, 1966", 58, fill=YEL)
+        return {"hand": (60, 300, 960, 860), "grip": (max(300, x - 160), 360, min(980, x + 200), 640)}
+    if mode == "timeline":
+        P.rect(80, 380, 260, 600, fill=(240, 235, 220), outline=YEL, w=5, r=10)
+        P.circle(170, 450, 40, fill=(210, 40, 40), outline=None)
+        P.text(170, 660, "1889", 44, fill=WHITE)
+        P.text(310, 490, ">", 70, fill=CY)
+        P.line([(370, 500), (430, 460), (490, 540), (550, 460), (610, 500)], fill=WHITE, w=12)
+        P.text(490, 660, "1966", 44, fill=WHITE)
+        P.text(660, 490, ">", 70, fill=CY)
+        P.rect(720, 400, 940, 560, fill=FILL2, outline=YEL if blink(t, 2) else CY, w=5, r=20)
+        P.circle(770, 480, 18, fill=CY, outline=None); P.circle(890, 480, 18, fill=RED, outline=None)
+        P.text(830, 660, "TODAY", 44, fill=WHITE)
+        P.text(500, 820, lab or "CARDS > TOYS > GAMES", 52, fill=YEL)
+        return {"row": (40, 300, 960, 900)}
+    return {}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name, arcade_name, hack_club]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name, arcade_name, hack_club, go_board, hanafuda]}
