@@ -2939,7 +2939,199 @@ def hanafuda(P, t, sc):
         return {"row": (40, 300, 960, 900)}
     return {}
 
+def _star(P, x, y, r, fill=YEL, outline=None, rot=0.0):
+    pts = []
+    for k in range(10):
+        a = -math.pi / 2 + rot + k * math.pi / 5
+        rr = r if k % 2 == 0 else r * 0.42
+        pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
+    P.poly(pts, fill=fill, outline=outline, w=3)
+
+def sony_name(P, t, sc):
+    """Where the name Sony came from. mode word (big SONY), shop (bomb-damaged department store with a radio repair sign),
+    rice (failed rice cooker, burnt/raw), longname (TOKYO TSUSHIN KOGYO; short: TOTSUKO?), taken (TTK and TOKYO TELETECH crossed out),
+    split (SONUS + SONNY), merge (SONNY loses an N -> SONY), radio (TR-55 pocket radio). label;
+    parts word, shop/sign, pot/rice, name/short, left/right/both, sonus/sonny/both, word/extra, radio/logo."""
+    mode = sc.get("mode", "word"); lab = sc.get("label")
+    if mode == "word":
+        g = 1 + 0.03 * math.sin(t * 2)
+        P.rect(160, 330, 840, 620, fill=FILL2, outline=CY, w=8, r=24)
+        P.text(500, 475, "SONY", int(190 * g), fill=WHITE)
+        P.text(500, 760, lab or "LATIN + SLANG", 60, fill=YEL)
+        return {"word": (120, 280, 880, 840)}
+    if mode == "shop":
+        P.rect(150, 220, 850, 820, fill=(40, 40, 46), outline=METAL, w=6)
+        P.line([(150, 220), (260, 160), (380, 230), (470, 150), (600, 240), (720, 170), (850, 220)], fill=METAL, w=6)
+        for r in range(3):
+            for c in range(4):
+                x0, y0 = 200 + c * 160, 270 + r * 120
+                P.rect(x0, y0, x0 + 100, y0 + 70, fill=DARK if (r + c) % 3 else (255, 220, 120), outline=METAL, w=3)
+        P.line([(560, 260), (600, 380), (570, 460), (620, 560)], fill=DARK, w=6)
+        P.rect(300, 640, 700, 720, fill=(240, 235, 220), outline=YEL, w=5, r=6)
+        P.text(500, 680, sc.get("sign", "RADIO REPAIR"), 46, fill=(160, 30, 30))
+        P.rect(440, 740, 560, 820, fill=(110, 75, 45), outline=METAL, w=3)
+        P.text(500, 900, lab or "TOKYO, 1945", 56, fill=YEL)
+        return {"shop": (100, 130, 900, 960), "sign": (260, 600, 740, 840)}
+    if mode == "rice":
+        for k in range(3):
+            y = 260 - ((t * 60 + k * 50) % 150)
+            P.line([(420 + k * 80, y + 60), (440 + k * 80, y + 30), (420 + k * 80, y)], fill=(200, 200, 210), w=6)
+        P.rect(300, 330, 700, 370, fill=(200, 200, 210), outline=METAL, w=4, r=14)
+        P.rect(320, 370, 680, 650, fill=(180, 180, 190), outline=METAL, w=6, r=30)
+        P.circle(500, 330, 28, fill=DARK, outline=METAL, w=4)
+        P.rect(200, 680, 480, 780, fill=(60, 30, 20), outline=RED, w=4, r=40)
+        P.text(340, 730, "BURNT", 44, fill=RED)
+        P.rect(520, 680, 800, 780, fill=WHITE, outline=CY, w=4, r=40)
+        P.text(660, 730, "RAW", 44, fill=DARK)
+        if t > 0.8:
+            P.line([(300, 350), (700, 650)], fill=RED, w=16); P.line([(700, 350), (300, 650)], fill=RED, w=16)
+        P.text(500, 880, lab or "FIRST PRODUCT FLOPPED", 50, fill=YEL)
+        return {"pot": (240, 160, 760, 700), "rice": (180, 640, 820, 940)}
+    if mode == "longname":
+        if not sc.get("short"):
+            for i, s in enumerate(["TOKYO", "TSUSHIN", "KOGYO"]):
+                P.text(500, 230 + i * 130, s, 110, fill=WHITE)
+        else:
+            P.text(500, 330, "TOKYO TSUSHIN KOGYO", 50, fill=METAL)
+            P.text(500, 480, "SHORT:", 60, fill=WHITE)
+        if sc.get("short"):
+            P.rect(230, 620, 770, 760, fill=FILL2, outline=RED if blink(t, 2) else YEL, w=6, r=18)
+            P.text(500, 690, "TOTSUKO?", 84, fill=YEL)
+        P.text(500, 880, lab or "SAY IT FAST", 56, fill=CY)
+        return {"name": (80, 140, 920, 520), "short": (200, 580, 800, 940)}
+    if mode == "taken":
+        for i, (s, who, sz) in enumerate([("TTK", "A RAILWAY", 110), ("TELETECH", "U.S. COMPANY", 64)]):
+            x = 270 + i * 460
+            P.rect(x - 200, 330, x + 200, 530, fill=FILL2, outline=CY, w=6, r=18)
+            P.text(x, 430, s, sz, fill=WHITE)
+            P.text(x, 600, who, 42, fill=METAL)
+            if t > 0.6 + i * 0.6:
+                P.line([(x - 190, 340), (x + 190, 520)], fill=RED, w=14)
+                P.text(x, 680, "TAKEN", 56, fill=RED)
+        P.text(500, 860, lab or "NAMES ALREADY USED", 54, fill=YEL)
+        return {"left": (40, 280, 500, 740), "right": (500, 280, 960, 740), "both": (30, 260, 970, 920)}
+    if mode == "split":
+        for i, (w, m1, m2, col) in enumerate([("SONUS", "LATIN:", "SOUND", CY), ("SONNY", "SLANG:", "YOUNG BOY", YEL)]):
+            x = 270 + i * 460
+            P.rect(x - 190, 300, x + 190, 480, fill=FILL2, outline=col, w=6, r=18)
+            P.text(x, 390, w, 84, fill=WHITE)
+            P.text(x, 560, m1, 44, fill=METAL); P.text(x, 630, m2, 50, fill=col)
+        P.text(500, 390, "+", 80, fill=GREEN if blink(t, 1.5) else WHITE)
+        if lab: P.text(500, 820, lab, 52, fill=YEL)
+        return {"sonus": (40, 240, 500, 700), "sonny": (500, 240, 960, 700), "both": (30, 220, 970, 900)}
+    if mode == "merge":
+        letters = "SONNY"; x0 = 500 - 2 * 160
+        for i, ch in enumerate(letters):
+            x = x0 + i * 160
+            drop = i == 3 and t > 0.7
+            P.text(x, 420 + (min(1, t - 0.7) * 130 if drop else 0), ch, 170, fill=RED if drop else WHITE)
+        if t > 0.7:
+            P.line([(x0 + 3 * 160 - 70, 340 + min(1, t - 0.7) * 130), (x0 + 3 * 160 + 70, 500 + min(1, t - 0.7) * 130)], fill=RED, w=14)
+        if t > 1.6:
+            P.rect(260, 700, 740, 860, fill=FILL2, outline=CY, w=6, r=20)
+            P.text(500, 780, "SONY", 110, fill=WHITE)
+        if lab: P.text(500, 930, lab, 48, fill=YEL)
+        return {"word": (100, 280, 900, 640), "extra": (440, 300, 760, 760), "all": (60, 240, 940, 960)}
+    if mode == "radio":
+        P.rect(300, 200, 700, 760, fill=(235, 230, 215), outline=METAL, w=6, r=30)
+        for r in range(6):
+            for c in range(6):
+                P.circle(390 + c * 44, 290 + r * 44, 12, fill=(120, 120, 110), outline=None)
+        P.rect(340, 580, 660, 640, fill=(200, 60, 60), outline=None, r=8)
+        P.text(500, 612, "SONY", 48, fill=WHITE)
+        P.circle(620, 700, 36, fill=(180, 170, 150), outline=METAL, w=4)
+        P.line([(500, 200), (500, 120 + 10 * math.sin(t * 3))], fill=METAL, w=8)
+        P.text(500, 860, lab or "TR-55, 1955", 60, fill=YEL)
+        return {"radio": (220, 100, 780, 940), "logo": (300, 520, 700, 700)}
+    return {}
+
+def samsung_stars(P, t, sc):
+    """Samsung began as a trading shop. mode shop (storefront, dried fish and noodles), stars (SAM = 3, SUNG = STAR, three stars),
+    meaning (three = big, plentiful, strong; star = shining forever), goods (sugar sack + wool yarn), tv (black-and-white TV with static),
+    logo (three-star emblem -> 1993 blue oval), phone (modern phone). label, sign; parts shop/sign/fish, stars/word, three/star,
+    sugar/wool/both, tv/screen, old/new/both, phone/screen."""
+    mode = sc.get("mode", "shop"); lab = sc.get("label")
+    if mode == "shop":
+        P.poly([(120, 300), (500, 160), (880, 300)], fill=(60, 40, 30), outline=METAL, w=5)
+        P.rect(160, 300, 840, 760, fill=(100, 70, 45), outline=METAL, w=5)
+        P.rect(250, 330, 750, 420, fill=(240, 235, 220), outline=YEL, w=5, r=4)
+        P.text(500, 375, sc.get("sign", "SAMSUNG"), 60, fill=(30, 60, 160))
+        for k in range(4):
+            x = 240 + k * 130; y = 500 + 8 * math.sin(t * 2 + k)
+            P.poly([(x - 50, y), (x, y - 26), (x + 40, y), (x, y + 26)], fill=(200, 170, 120), outline=WHITE, w=3)
+            P.poly([(x + 40, y), (x + 70, y - 24), (x + 70, y + 24)], fill=(200, 170, 120), outline=WHITE, w=3)
+            P.line([(x, 460), (x, 474)], fill=METAL, w=3)
+        P.rect(260, 600, 740, 740, fill=(70, 45, 25), outline=(150, 110, 70), w=4)
+        for k in range(12): P.line([(290 + k * 38, 620), (300 + k * 38, 720)], fill=(240, 220, 150), w=5)
+        P.text(500, 880, lab or "DAEGU, KOREA, 1938", 52, fill=YEL)
+        return {"shop": (80, 120, 920, 960), "sign": (220, 300, 780, 450), "fish": (160, 430, 840, 770)}
+    if mode == "stars":
+        for i in range(3):
+            on = t > 0.3 + i * 0.35
+            _star(P, 250 + i * 250, 300, 100, fill=YEL if on else FILL2, outline=YEL, rot=0.1 * math.sin(t * 2 + i))
+        P.text(500, 560, "SAM = THREE", 76, fill=WHITE)
+        P.text(500, 670, "SUNG = STAR", 76, fill=CY)
+        P.text(500, 840, lab or "THREE STARS", 60, fill=YEL)
+        return {"stars": (100, 160, 900, 440), "word": (80, 480, 920, 920)}
+    if mode == "meaning":
+        P.text(500, 180, "THREE =", 64, fill=CY)
+        for i, s in enumerate(["BIG", "PLENTIFUL", "STRONG"]):
+            if t > 0.3 + i * 0.3: P.text(500, 280 + i * 80, s, 60, fill=WHITE)
+        _star(P, 500, 620, 70, fill=YEL if blink(t, 1.5) else (200, 170, 50))
+        P.text(500, 760, "STAR = SHINING", 60, fill=YEL)
+        P.text(500, 840, "FOREVER", 60, fill=YEL)
+        if lab: P.text(500, 940, lab, 44, fill=METAL)
+        return {"three": (100, 120, 900, 500), "star": (100, 520, 900, 900)}
+    if mode == "goods":
+        P.poly([(150, 360), (430, 360), (460, 720), (120, 720)], fill=(235, 230, 215), outline=METAL, w=5)
+        P.line([(170, 360), (210, 320), (370, 320), (410, 360)], fill=METAL, w=6)
+        P.text(290, 540, "SUGAR", 60, fill=(120, 60, 40))
+        P.circle(720, 540, 160, fill=(170, 60, 80), outline=WHITE, w=5)
+        for k in range(6):
+            a = k * math.pi / 6 + t * 0.4
+            P.line([(720 - 150 * math.cos(a), 540 - 150 * math.sin(a)), (720 + 150 * math.cos(a), 540 + 150 * math.sin(a))], fill=(230, 140, 160), w=5)
+        P.line([(860, 600), (920, 700), (880, 780)], fill=(170, 60, 80), w=8)
+        P.text(290, 800, "1950s", 48, fill=WHITE); P.text(720, 800, "WOOL", 48, fill=WHITE)
+        P.text(500, 910, lab or "STILL NO ELECTRONICS", 50, fill=YEL)
+        return {"sugar": (80, 260, 500, 860), "wool": (520, 340, 940, 860), "both": (40, 240, 960, 960)}
+    if mode == "tv":
+        P.rect(220, 220, 780, 680, fill=(90, 60, 40), outline=METAL, w=6, r=30)
+        P.rect(270, 270, 640, 630, fill=DARK, outline=METAL, w=5, r=40)
+        import random
+        rng = random.Random(int(t * 12))
+        for k in range(90):
+            x = rng.randint(290, 615); y = rng.randint(290, 610); g = rng.randint(80, 240)
+            P.rect(x, y, x + 10, y + 6, fill=(g, g, g), outline=None)
+        for k in range(2): P.circle(710, 360 + k * 110, 30, fill=(60, 40, 30), outline=METAL, w=4)
+        P.line([(400, 220), (320, 100)], fill=METAL, w=6); P.line([(600, 220), (680, 100)], fill=METAL, w=6)
+        P.line([(300, 680), (280, 750)], fill=METAL, w=8); P.line([(700, 680), (720, 750)], fill=METAL, w=8)
+        P.text(500, 860, lab or "BLACK AND WHITE TV", 52, fill=YEL)
+        return {"tv": (180, 80, 820, 940), "screen": (250, 250, 660, 650)}
+    if mode == "logo":
+        P.rect(90, 300, 450, 620, fill=FILL2, outline=METAL, w=5, r=20)
+        for i in range(3): _star(P, 160 + i * 110, 430, 46, fill=YEL if blink(t, 1, i * 0.2) else (200, 170, 50))
+        P.text(270, 540, "SAMSUNG", 46, fill=WHITE)
+        P.text(270, 680, "UNTIL 1993", 40, fill=METAL)
+        P.text(500, 460, ">", 70, fill=CY)
+        a, b = P.p(560, 390), P.p(960, 530)
+        P.d.ellipse([a, b], fill=(20, 40, 160), outline=WHITE, width=P.w(4))
+        P.text(760, 460, "SAMSUNG", 54, fill=WHITE)
+        P.text(760, 680, "1993", 40, fill=METAL)
+        P.text(500, 860, lab or "THE STARS WENT AWAY", 52, fill=YEL)
+        return {"old": (60, 260, 480, 740), "new": (540, 300, 980, 740), "both": (40, 240, 980, 940)}
+    if mode == "phone":
+        P.rect(340, 140, 660, 820, fill=DARK, outline=METAL, w=8, r=44)
+        P.rect(365, 190, 635, 770, fill=(10, 30, 70), outline=CY, w=3, r=24)
+        P.circle(500, 165, 8, fill=METAL, outline=None)
+        for r in range(4):
+            for c in range(3):
+                P.rect(390 + c * 85, 230 + r * 95, 450 + c * 85, 290 + r * 95, fill=(40, 90, 160) if blink(t, 1, r * 0.2 + c * 0.1) else (30, 60, 120), outline=None, r=14)
+        P.text(500, 700, "SAMSUNG", 40, fill=WHITE)
+        P.text(500, 900, lab or "TODAY", 56, fill=YEL)
+        return {"phone": (280, 100, 720, 960), "screen": (340, 170, 660, 800)}
+    return {}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name, arcade_name, hack_club, go_board, hanafuda]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name, arcade_name, hack_club, go_board, hanafuda, sony_name, samsung_stars]}

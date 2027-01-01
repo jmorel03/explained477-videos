@@ -1,0 +1,16 @@
+{"voice": "am_michael", "speed": 1.15, "brand": "> @EXPLAINED477",
+ "hook": "SONY ISN'T A\nJAPANESE WORD",
+ "scenes": [
+  {"draw": "sony_name", "mode": "word", "cam": ["word"], "show": "THE NAME", "say": "Sony isn't a Japanese word. It's Latin mixed with American slang."},
+  {"draw": "sony_name", "mode": "shop", "cam": ["wide", "sign"], "show": "1945", "say": "Right after World War Two, an engineer named Masaru Ibuka opened a radio repair shop inside a bomb-damaged department store in Tokyo.", "tts": "Right after World War Two, an engineer named Mah sah roo Ee boo kah opened a radio repair shop inside a bomb-damaged department store in Tokyo."},
+  {"draw": "sony_name", "mode": "rice", "cam": ["pot", "rice"], "show": "FIRST FLOP", "say": "Their first product, an electric rice cooker, flopped. The rice came out burnt or undercooked."},
+  {"draw": "sony_name", "mode": "longname", "cam": ["name"], "show": "THE OLD NAME", "say": "In nineteen forty six, Ibuka and his partner Akio Morita founded a company called Tokyo Tsushin Kogyo. Try saying that three times fast.", "tts": "In nineteen forty six, Ee boo kah and his partner Ah kee oh Moh ree tah founded a company called Tokyo Tsoo sheen Koh gyoh. Try saying that three times fast."},
+  {"draw": "sony_name", "mode": "longname", "short": true, "cam": ["short"], "show": "TOO HARD", "say": "Even the short version, Totsuko, tripped people up when Morita visited America.", "tts": "Even the short version, Toe tsoo koh, tripped people up when Moh ree tah visited America."},
+  {"draw": "sony_name", "mode": "taken", "cam": ["left", "right"], "show": "TAKEN", "say": "They thought about the initials, T T K, but a railway company already used them. Tokyo Teletech? An American company had a name like that too.", "tts": "They thought about the initials, tee tee kay, but a railway company already used them. Tokyo Teletech? An American company had a name like that too."},
+  {"draw": "sony_name", "mode": "split", "cam": ["sonus"], "show": "SONUS", "say": "So they built a new word. First, sonus, the Latin word for sound, the root of sonic.", "tts": "So they built a new word. First, sonus, the Latin word for sound, the root of sonic."},
+  {"draw": "sony_name", "mode": "split", "cam": ["sonny", "both"], "show": "SONNY", "say": "Then sonny, nineteen fifties American slang for a young boy. Morita liked it for bright, energetic young people."},
+  {"draw": "sony_name", "mode": "merge", "cam": ["word", "all"], "show": "ONE N", "fx": "shake", "say": "But Morita said sonny, written in Japanese letters, would read like sohn nee, which sounds like losing money. So they dropped an N."},
+  {"draw": "sony_name", "mode": "radio", "cam": ["wide", "logo"], "show": "1955", "say": "The first product to carry the name was a pocket transistor radio in nineteen fifty five, the TR fifty five.", "tts": "The first product to carry the name was a pocket transistor radio in nineteen fifty five, the tee arr fifty five."},
+  {"draw": "big_text", "big": "1958", "sub": "HALF LATIN, HALF SLANG", "say": "Their bank wanted something longer, like Sony Electronic Industries. They said no, and in January nineteen fifty eight, the whole company became Sony."},
+  {"draw": "big_text", "big": "FOLLOW", "sub": "FOR MORE COMPUTER SECRETS", "say": "Follow for more computer secrets hiding in plain sight."}
+ ]}
