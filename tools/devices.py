@@ -3131,7 +3131,188 @@ def samsung_stars(P, t, sc):
         return {"phone": (280, 100, 720, 960), "screen": (340, 170, 660, 800)}
     return {}
 
+def _person(P, x, y, s=1.0, col=CY):
+    P.circle(x, y - 70 * s, 34 * s, fill=FILL2, outline=col, w=5)
+    P.rect(x - 50 * s, y - 30 * s, x + 50 * s, y + 90 * s, fill=FILL2, outline=col, w=5, r=int(30 * s))
+
+def xbox_name(P, t, sc):
+    """Why the Xbox is called Xbox. mode word (big XBOX, label), direct (Direct3D/DirectSound/DirectPlay/DirectInput -> DIRECTX),
+    team (four engineers + console idea, label), box (PC-style box labelled DIRECTX BOX), shorten (DIRECTX BOX, DIRECT crossed out -> XBOX),
+    names (rejected names list MARZ/VERV/FACE/11-X crossed out one by one), console (console + controller, label).
+    parts word; list/x; team/idea; box/label; long/short/both; list/top; console/pad."""
+    mode = sc.get("mode", "word"); lab = sc.get("label")
+    if mode == "word":
+        g = 1 + 0.03 * math.sin(t * 2)
+        P.rect(160, 330, 840, 620, fill=FILL2, outline=GREEN, w=8, r=24)
+        P.text(500, 475, sc.get("word", "XBOX"), int(170 * g), fill=WHITE)
+        P.text(500, 760, lab or "A PLACEHOLDER", 60, fill=YEL)
+        return {"word": (120, 280, 880, 840)}
+    if mode == "direct":
+        names = ["3D", "SOUND", "PLAY", "INPUT"]
+        for i, s in enumerate(names):
+            y = 200 + i * 105
+            P.text(350, y, "DIRECT", 58, fill=WHITE)
+            on = t > 0.3 + i * 0.25
+            P.text(640, y, s, 58, fill=CY if on else FILL2)
+        if t > 1.5:
+            P.line([(150, 650), (850, 650)], fill=METAL, w=4)
+            P.text(350, 750, "DIRECT", 80, fill=WHITE)
+            P.rect(560, 690, 700, 810, fill=FILL2, outline=YEL if blink(t, 1.5) else GREEN, w=6, r=14)
+            P.text(630, 750, "X", 90, fill=YEL)
+        P.text(500, 900, lab or "X = FILL IN THE BLANK", 50, fill=YEL)
+        return {"list": (100, 130, 900, 620), "x": (150, 600, 850, 960)}
+    if mode == "team":
+        for i in range(4):
+            _person(P, 200 + i * 200, 560 + 10 * math.sin(t * 2 + i), 1.0, col=[CY, GREEN, YEL, CY][i])
+        P.rect(330, 170, 670, 360, fill=FILL2, outline=YEL, w=5, r=30)
+        P.poly([(460, 360), (500, 420), (520, 360)], fill=FILL2, outline=YEL, w=5)
+        P.rect(400, 220, 600, 310, fill=DARK, outline=GREEN, w=4, r=10)
+        P.circle(440, 265, 10, fill=GREEN, outline=None); P.circle(560, 265, 10, fill=GREEN, outline=None)
+        P.text(500, 820, lab or "DIRECTX TEAM, 1998", 54, fill=YEL)
+        return {"team": (80, 400, 920, 900), "idea": (280, 130, 720, 450)}
+    if mode == "box":
+        P.rect(230, 300, 770, 620, fill=(30, 36, 34), outline=METAL, w=6, r=16)
+        for k in range(6): P.line([(280, 340 + k * 20), (460, 340 + k * 20)], fill=METAL, w=3)
+        P.rect(520, 340, 720, 380, fill=DARK, outline=METAL, w=3)
+        P.circle(700, 560, 22, fill=GREEN if blink(t, 1) else FILL2, outline=GREEN, w=3)
+        P.rect(290, 460, 640, 560, fill=FILL2, outline=CY, w=5, r=10)
+        P.text(465, 510, sc.get("tag", "DIRECTX BOX"), 46, fill=WHITE)
+        P.text(500, 760, lab or "A PC JUST FOR GAMES", 54, fill=YEL)
+        return {"box": (180, 240, 820, 680), "label": (260, 420, 680, 600)}
+    if mode == "shorten":
+        P.text(300, 330, "DIRECT", 100, fill=RED if t > 0.8 else WHITE)
+        P.text(710, 330, "X BOX", 100, fill=WHITE)
+        if t > 0.8:
+            P.line([(100, 330), (500, 330)], fill=RED, w=14)
+        if t > 1.5:
+            P.text(500, 520, "v", 70, fill=METAL)
+            P.rect(270, 600, 730, 760, fill=FILL2, outline=GREEN, w=7, r=20)
+            P.text(500, 680, "XBOX", 110, fill=WHITE)
+        P.text(500, 880, lab or "EMAIL SHORTHAND", 52, fill=YEL)
+        return {"long": (100, 230, 900, 440), "short": (220, 540, 780, 940), "both": (60, 200, 940, 960)}
+    if mode == "names":
+        items = sc.get("items", ["MARZ", "VERV", "FACE", "11-X"])
+        for i, s in enumerate(items):
+            y = 220 + i * 140
+            P.rect(260, y - 55, 740, y + 55, fill=FILL2, outline=CY, w=5, r=14)
+            P.text(500, y, s, 72, fill=WHITE)
+            if t > 0.6 + i * 0.45:
+                P.line([(270, y - 45), (730, y + 45)], fill=RED, w=12)
+        P.text(500, 860, lab or "REJECTED", 60, fill=RED)
+        return {"list": (120, 120, 880, 940), "top": (200, 120, 800, 460)}
+    if mode == "console":
+        P.rect(180, 240, 820, 520, fill=(25, 30, 28), outline=METAL, w=6, r=20)
+        P.circle(500, 380, 70, fill=DARK, outline=GREEN, w=6)
+        P.text(500, 382, "X", 70, fill=GREEN if blink(t, 1) else WHITE)
+        P.rect(230, 300, 380, 330, fill=DARK, outline=METAL, w=3)
+        P.poly([(330, 600), (670, 600), (740, 700), (690, 780), (600, 730), (400, 730), (310, 780), (260, 700)], fill=(30, 36, 34), outline=METAL, w=5)
+        for k, c in enumerate([GREEN, RED, CY, YEL]):
+            dx, dy = [(0, 30), (30, 0), (-30, 0), (0, -30)][k]
+            P.circle(610 + dx, 660 + dy, 14, fill=c, outline=None)
+        P.rect(360, 650, 420, 670, fill=METAL, outline=None); P.rect(380, 630, 400, 690, fill=METAL, outline=None)
+        P.text(500, 880, lab or "NOVEMBER 2001", 56, fill=YEL)
+        return {"console": (140, 180, 860, 560), "pad": (220, 560, 780, 820)}
+    return {}
+
+def canon_name(P, t, sc):
+    """Where the name Canon came from. mode word (big CANON, label), lab (small Tokyo workshop, label), goddess (many-armed Kannon with flames),
+    proto (KWANON prototype camera, PROTOTYPE stamp), sound (KWANON -> CANON), meaning (SCRIPTURE/RULE/STANDARD), tm (trademark certificate, year),
+    hansa (camera body with NIKKOR lens tag), rivals (CANON vs NIKON). parts word; lab/door; figure/arms; camera/stamp; old/new/both;
+    list; paper/year; body/lens; left/right/both."""
+    mode = sc.get("mode", "word"); lab = sc.get("label")
+    def cam(x, y, s, name, lens_tag=None):
+        P.rect(x - 220 * s, y - 90 * s, x + 220 * s, y + 90 * s, fill=(30, 30, 32), outline=METAL, w=6, r=int(16 * s))
+        P.rect(x - 220 * s, y - 90 * s, x + 220 * s, y - 40 * s, fill=(190, 190, 195), outline=METAL, w=4, r=int(12 * s))
+        P.rect(x - 170 * s, y - 130 * s, x - 100 * s, y - 90 * s, fill=(190, 190, 195), outline=METAL, w=4)
+        P.rect(x + 100 * s, y - 130 * s, x + 170 * s, y - 90 * s, fill=(190, 190, 195), outline=METAL, w=4)
+        P.circle(x, y + 20 * s, 80 * s, fill=(50, 50, 55), outline=METAL, w=5)
+        P.circle(x, y + 20 * s, 48 * s, fill=(20, 40, 60), outline=CY, w=4)
+        P.text(x, y - 65 * s, name, int(28 * s), fill=DARK)
+        if lens_tag:
+            P.rect(x - 110 * s, y + 130 * s, x + 110 * s, y + 190 * s, fill=FILL2, outline=YEL, w=4, r=10)
+            P.text(x, y + 160 * s, lens_tag, int(36 * s), fill=YEL)
+    if mode == "word":
+        g = 1 + 0.03 * math.sin(t * 2)
+        P.rect(160, 330, 840, 620, fill=FILL2, outline=RED, w=8, r=24)
+        P.text(500, 475, sc.get("word", "CANON"), int(160 * g), fill=WHITE)
+        P.text(500, 760, lab or "A GODDESS", 60, fill=YEL)
+        return {"word": (120, 280, 880, 840)}
+    if mode == "lab":
+        P.poly([(170, 330), (500, 200), (830, 330)], fill=(60, 45, 35), outline=METAL, w=5)
+        P.rect(210, 330, 790, 720, fill=(90, 70, 50), outline=METAL, w=5)
+        P.rect(260, 360, 740, 430, fill=(240, 235, 220), outline=YEL, w=4, r=4)
+        P.text(500, 395, sc.get("sign", "OPTICAL LAB"), 46, fill=(120, 30, 30))
+        P.rect(440, 560, 560, 720, fill=(60, 40, 25), outline=METAL, w=4)
+        for k in range(2):
+            x0 = 270 + k * 340
+            P.rect(x0, 480, x0 + 120, 580, fill=(255, 220, 120) if blink(t, 0.5, k * 0.3) else DARK, outline=METAL, w=3)
+        P.text(500, 860, lab or "TOKYO, 1933", 56, fill=YEL)
+        return {"lab": (120, 160, 880, 940), "door": (380, 440, 620, 760)}
+    if mode == "goddess":
+        cx, cy = 500, 470
+        n = 18
+        for k in range(n):
+            a = math.pi * (0.1 + 0.8 * k / (n - 1)) + math.pi
+            ww = 0.05 * math.sin(t * 2 + k * 0.5)
+            r1, r2 = 90, 250 + 20 * math.sin(k * 1.7)
+            P.line([(cx + r1 * math.cos(a + ww), cy + 60 + r1 * math.sin(a + ww)), (cx + r2 * math.cos(a + ww), cy + 60 + r2 * math.sin(a + ww))], fill=YEL, w=7)
+            P.circle(cx + r2 * math.cos(a + ww), cy + 60 + r2 * math.sin(a + ww), 12, fill=YEL, outline=None)
+        for k in range(14):
+            a = math.pi * (k / 13) + math.pi
+            fl = 330 + 25 * math.sin(t * 6 + k)
+            P.poly([(cx + 300 * math.cos(a - 0.08), cy + 60 + 300 * math.sin(a - 0.08)),
+                    (cx + fl * math.cos(a), cy + 60 + fl * math.sin(a)),
+                    (cx + 300 * math.cos(a + 0.08), cy + 60 + 300 * math.sin(a + 0.08))], fill=(255, 120, 40), outline=RED, w=3)
+        P.circle(cx, cy - 60, 50, fill=FILL2, outline=WHITE, w=5)
+        P.poly([(cx - 70, cy - 10), (cx + 70, cy - 10), (cx + 100, cy + 230), (cx - 100, cy + 230)], fill=FILL2, outline=WHITE, w=5)
+        P.circle(cx, cy - 120, 14, fill=YEL, outline=None)
+        P.text(500, 860, lab or "KANNON", 60, fill=YEL)
+        return {"figure": (250, 250, 750, 760), "arms": (140, 120, 860, 760)}
+    if mode == "proto":
+        cam(500, 440, 1.3, "KWANON")
+        if t > 0.8:
+            P.rect(290, 620, 710, 720, fill=None, outline=RED, w=7, r=8)
+            P.text(500, 670, "PROTOTYPE", 64, fill=RED)
+        P.text(500, 860, lab or "1934", 60, fill=YEL)
+        return {"camera": (160, 220, 840, 640), "stamp": (240, 580, 760, 940)}
+    if mode == "sound":
+        P.text(500, 280, "KWANON", 120, fill=WHITE)
+        P.text(500, 440, "v", 80, fill=METAL)
+        if t > 0.8:
+            P.rect(200, 520, 800, 700, fill=FILL2, outline=GREEN, w=7, r=20)
+            P.text(500, 610, "CANON", 120, fill=WHITE)
+        P.text(500, 840, lab or "SAY THEM OUT LOUD", 52, fill=YEL)
+        return {"old": (120, 180, 880, 380), "new": (160, 480, 840, 740), "both": (80, 160, 920, 920)}
+    if mode == "meaning":
+        P.text(500, 190, "CANON =", 80, fill=CY)
+        for i, s in enumerate(["SCRIPTURE", "A RULE", "A STANDARD"]):
+            if t > 0.3 + i * 0.35:
+                P.text(500, 330 + i * 120, s, 70, fill=YEL if i == 2 else WHITE)
+        P.text(500, 860, lab or "IN ENGLISH", 54, fill=METAL)
+        return {"list": (100, 120, 900, 700)}
+    if mode == "tm":
+        P.rect(230, 180, 770, 760, fill=(240, 235, 220), outline=YEL, w=6, r=10)
+        P.text(500, 260, "TRADEMARK", 52, fill=(120, 30, 30))
+        P.text(500, 400, "Canon", 110, fill=(20, 40, 120))
+        for k in range(4): P.line([(290, 500 + k * 40), (710, 500 + k * 40)], fill=(170, 165, 150), w=4)
+        P.circle(640, 680, 50, fill=(200, 40, 40) if t > 0.6 else (230, 200, 200), outline=(150, 20, 20), w=4)
+        P.text(500, 870, lab or sc.get("year", "1935"), 64, fill=YEL)
+        return {"paper": (180, 140, 820, 800), "year": (300, 800, 700, 940)}
+    if mode == "hansa":
+        cam(500, 400, 1.3, sc.get("name", "CANON"), lens_tag="NIKKOR" if t > 0.6 else None)
+        P.text(500, 860, lab or "LENS BY NIPPON KOGAKU", 46, fill=YEL)
+        return {"body": (160, 180, 840, 620), "lens": (320, 360, 680, 700)}
+    if mode == "rivals":
+        for i, (s, col) in enumerate([("CANON", RED), ("NIKON", YEL)]):
+            x = 270 + i * 460
+            P.rect(x - 175, 320, x + 175, 520, fill=FILL2, outline=col, w=7, r=18)
+            P.text(x, 420, s, 70, fill=WHITE)
+        P.text(500, 420, "VS", 60, fill=CY if blink(t, 1.5) else WHITE)
+        P.text(500, 760, lab or "RIVALS", 60, fill=YEL)
+        return {"left": (40, 260, 500, 580), "right": (500, 260, 960, 580), "both": (30, 240, 970, 860)}
+    return {}
+
 DEVICES = {f.__name__: f for f in [retro_pc, monitor, pc_tower, cpu_chip, ram_stick, psu, hdd, floppy_525, floppy_35,
                                     usb_floppy, usb_stick, earth, ruler, moth_logbook, room_computer, relay, ssd, storage_bar, dram_cell, power_button, keyboard, error_window, drive_letters, big_text,
                                     motherboard, gpu, cooler, flow, browser, netpath,
-                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name, arcade_name, hack_club, go_board, hanafuda, sony_name, samsung_stars]}
+                                    battery, phone, phone_back, disk_blocks, captcha, coffee_pot, inbox, spam_can, qr_code, bars, airflow, sizes, usb_plug, runes, router, brick_phone, mic_phone, wood_mouse, cookie, power_symbols, apple_logo, cmd_symbol, imac, start_menu, trojan_horse, usb_trident, rj45, honeycomb, menu_icons, bits_row, carbon_copy, pixel_grid, reply_subject, keypads, lock_screen, hash_sign, robot, firewall, cloud_net, santa_radar, human_computer, switchboard, ledger, linux_name, java_cup, cursor_arrow, fox_names, win_name, tukey_words, y2k_clock, mac_name, arcade_name, hack_club, go_board, hanafuda, sony_name, samsung_stars, xbox_name, canon_name]}
